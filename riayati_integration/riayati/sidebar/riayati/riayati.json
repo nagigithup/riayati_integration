@@ -2,7 +2,7 @@
  "name": "Riayati",
  "app": "riayati_integration",
  "owner": "Administrator",
- "modified": "2026-12-19 20:10:00.000000",
+ "modified": "2026-12-19 22:22:00.000000",
  "doctype": "Sidebar",
  "title": "Riayati",
  "module": "Riayati",
@@ -108,6 +108,24 @@
   {
    "label": "Riayati Access Log",
    "link_to": "Riayati Access Log",
+   "type": "Link",
+   "link_type": "DocType"
+  },
+  {
+   "label": "Riayati Message Monitor",
+   "link_to": "riayati-message-monitor",
+   "type": "Link",
+   "link_type": "Page"
+  },
+  {
+   "label": "Riayati Message Profile",
+   "link_to": "Riayati Message Profile",
+   "type": "Link",
+   "link_type": "DocType"
+  },
+  {
+   "label": "Riayati Simulation Settings",
+   "link_to": "Riayati Simulation Settings",
    "type": "Link",
    "link_type": "DocType"
   }

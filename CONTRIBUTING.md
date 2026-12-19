@@ -1,6 +1,6 @@
 # Contributing
 
-Use a feature branch based on `version-16`. Keep this package independent of site-specific apps. Limit changes to local readiness checks. Include tests and update the Arabic catalog and both readmes when changing user-facing behavior.
+Use a feature branch based on `version-16`. Keep this package independent of site-specific apps. Keep readiness and synthetic simulation offline. Include tests and update the Arabic catalog and both readmes when changing user-facing behavior.
 
 ## Acceptance checklist
 
@@ -13,6 +13,8 @@ Run integration checks on a disposable, isolated synthetic site. Use this checkl
 5. Exercise all twelve checks with absent, inaccessible and conflicting evidence. Cover code rights, effective dates, expired and overlapping editions, explicit absence and every severity. Compare dashboard denominators to independently counted fixtures.
 6. Use a synthetic dental stub with primary and permanent teeth, multiple surfaces, cancellations, wrong facility and adapter failures. Repeat without any adapter. Confirm no network calls or payload logging.
 7. Review English and Arabic, RTL, desktop and narrow widths, empty states, date boundaries, links and drill-down permissions. Measure query volume and response time on increasing synthetic cohorts.
+8. For 0.3.0 follow the [simulation guide](HL7.md) on a fresh isolated site and repeat two upgrades from 0.2.1 with retained records. Verify all four new permission models. Exercise missing switches, conflicting scopes, disabled profiles, retries, terminal states, malformed replies and every negative fixture.
+9. Race duplicate creates and two transitions on the same sequence in separate transactions. Interrupt between state and history writes and confirm rollback. Compare preview fingerprints across retries and confirm no message bytes reach logs, queues, audit rows, files or external services. Reconcile the monitor and both language layouts with a separate ledger count.
 
 ## Automated checks
 
@@ -24,12 +26,15 @@ ruff check .
 ruff format --check .
 ```
 
+Optionally run `python tests/independent_hl7.py` in a separate environment containing this package, hl7 0.6.1 and hl7apy 1.3.5. Pass an existing empty directory to write the synthetic ADT and ACK examples locally. Keep the examples outside the repository.
+
 For integration tests, use a disposable local MariaDB site with testing already enabled, setup completed in English, two synthetic companies, the Other gender and all three dependencies plus this app installed. Do not enable tests on a production site. From the bench root run the following with your disposable site name.
 
 ```sh
 cd sites
 ../env/bin/python ../apps/riayati_integration/tests/integration.py riayati-qa.localhost -v
 ../env/bin/python ../apps/riayati_integration/tests/phase2.py riayati-qa.localhost -v
+../env/bin/python ../apps/riayati_integration/tests/simulation.py riayati-qa.localhost -v
 ```
 
 The runner creates synthetic fixtures, blocks non-loopback socket connections during the test run, suppresses email and queued jobs, and rolls back each case. Keep the site disposable even with rollback. Independent audit decisions can survive rollback. Verify the workspace, settings and reports for all three roles. Check the disabled state before enabling local review.

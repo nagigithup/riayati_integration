@@ -22,6 +22,8 @@ def prepare_upgrade():
 
 def finish_upgrade():
     frappe.db.add_unique(acl.GRANT, ["facility", "user"], "riayati_facility_user")
+    frappe.db.add_unique(acl.PROFILE, ["facility", "event_code"], "riayati_sim_profile")
+    frappe.db.add_unique(acl.ATTEMPT, ["message", "step_no"], "riayati_sim_step")
     for report in ("Riayati Readiness", "Riayati Findings"):
         if frappe.db.exists("Report", report):
             frappe.db.set_value(

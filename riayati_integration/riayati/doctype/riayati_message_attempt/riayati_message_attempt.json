@@ -1,0 +1,113 @@
+{
+ "doctype": "DocType",
+ "name": "Riayati Message Attempt",
+ "module": "Riayati",
+ "issingle": 0,
+ "autoname": "hash",
+ "allow_rename": 0,
+ "fields": [
+  {
+   "fieldname": "facility",
+   "label": "Facility",
+   "fieldtype": "Link",
+   "options": "Riayati Facility Mapping",
+   "reqd": 1,
+   "in_list_view": 1,
+   "search_index": 1,
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "message",
+   "label": "Message",
+   "fieldtype": "Link",
+   "options": "Riayati Message",
+   "reqd": 1,
+   "in_list_view": 1,
+   "search_index": 1,
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "step_no",
+   "label": "Timeline sequence",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "transition",
+   "label": "Operation",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "status",
+   "label": "Message status",
+   "fieldtype": "Select",
+   "options": "Draft\nValidation Failed\nReady\nQueued\nSimulated Accepted\nSimulated Rejected\nRetry Pending\nFailed\nCancelled",
+   "reqd": 1,
+   "search_index": 1,
+   "in_list_view": 1,
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "attempt_no",
+   "label": "Attempt number",
+   "fieldtype": "Int",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "outcome",
+   "label": "Simulation outcome",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "ack_code",
+   "label": "Simulated ACK",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "next_retry",
+   "label": "Retry available at",
+   "fieldtype": "Datetime",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "findings",
+   "label": "Validation findings",
+   "fieldtype": "Long Text",
+   "read_only": 1,
+   "no_copy": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "Riayati Manager",
+   "read": 1
+  }
+ ],
+ "field_order": [
+  "facility",
+  "message",
+  "step_no",
+  "transition",
+  "status",
+  "attempt_no",
+  "outcome",
+  "ack_code",
+  "next_retry",
+  "findings"
+ ],
+ "owner": "Administrator",
+ "modified": "2026-12-19 22:22:00.000000"
+}

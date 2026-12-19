@@ -1,6 +1,12 @@
 # Security boundaries
 
-0.2.1 is intended for isolated offline development. Use synthetic data only. Isolate mail, integrations, telemetry, workers and backups independently. The app contains no transport. Keep identifiers, evidence references, small cohorts, logs and backups private.
+Version 0.3.0 is for isolated offline simulation. Use synthetic data only. Isolate mail, integrations, telemetry, workers and backups independently. The app contains no transport. Keep identifiers, evidence references, small cohorts, logs and backups private.
+
+## Simulation
+
+The queue is database-only. Require a disposable local test site, explicit site flag, administrator switch, synthetic facility, enabled profile and facility Manager grant. No real patient identifiers, raw input messages, endpoint names or credentials belong in this feature. Demo fixtures have a separate switch. Restrict configuration and session access even in development. Switching off simulation blocks the service and previews. Historical metadata remains subject to document grants. See the [offline boundaries](HL7.md).
+
+Use site-specific flags and loopback-only services. A site name or flag cannot attest to the physical isolation of a machine. Never mark a production or clinical site as an isolated test system. Either production_site or is_production blocks simulation when set. The [demo reset](DEMO.md) checks the exact local site, operator, facility, grant, switches and expected series. Reset appends a new run. Protect previous history and control disk growth locally.
 
 ## Optional providers
 

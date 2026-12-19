@@ -1,0 +1,51 @@
+{
+ "doctype": "DocType",
+ "name": "Riayati Simulation Settings",
+ "module": "Riayati",
+ "issingle": 1,
+ "autoname": "",
+ "allow_rename": 0,
+ "fields": [
+  {
+   "fieldname": "simulation_enabled",
+   "label": "Enable isolated simulation",
+   "fieldtype": "Check",
+   "default": "0"
+  },
+  {
+   "fieldname": "demo_enabled",
+   "label": "Allow demonstration fixtures",
+   "fieldtype": "Check",
+   "default": "0"
+  },
+  {
+   "fieldname": "retry_limit",
+   "label": "Maximum retries",
+   "fieldtype": "Int",
+   "default": "2",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "backoff_seconds",
+   "label": "Initial delay in seconds",
+   "fieldtype": "Int",
+   "default": "30",
+   "non_negative": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "Riayati Administrator",
+   "read": 1,
+   "write": 1
+  }
+ ],
+ "field_order": [
+  "simulation_enabled",
+  "demo_enabled",
+  "retry_limit",
+  "backoff_seconds"
+ ],
+ "owner": "Administrator",
+ "modified": "2026-12-19 22:22:00.000000"
+}

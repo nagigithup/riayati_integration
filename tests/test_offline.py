@@ -26,7 +26,7 @@ class Offline(unittest.TestCase):
 
     def test_metadata(self):
         docs = [json.loads(p.read_text()) for p in Path("riayati_integration").rglob("*.json")]
-        self.assertEqual(sum(d["doctype"] == "DocType" for d in docs), 13)
+        self.assertEqual(sum(d["doctype"] == "DocType" for d in docs), 17)
         for doc in docs:
             if doc["doctype"] == "DocType":
                 self.assertEqual(doc["field_order"], [x["fieldname"] for x in doc["fields"]])

@@ -322,3 +322,141 @@ Review dental findings,مراجعة نتائج فحص الأسنان
 Assessed dental encounters,زيارات الأسنان المقيّمة
 Unassessed dental encounters,زيارات الأسنان غير المقيّمة
 Each reason counts affected encounters once. A visit can have several reasons. Numbering is reviewed separately from code coverage.,تُحسب كل زيارة مرة واحدة لكل سبب وقد تشمل عدة أسباب. يُراجع الترقيم بصورة منفصلة عن تغطية الرموز.
+A04,A04 · تسجيل
+A04 · Outpatient registration,A04 · تسجيل مريض خارجي
+A08,A08 · تحديث
+A08 · Current visit update,A08 · تحديث الزيارة الحالية
+ACK scenario,سيناريو إشعار الاستلام
+ADT event,حدث ADT
+All ADT events,جميع أحداث ADT
+All statuses,جميع الحالات
+Allow demonstration fixtures,السماح ببيانات العرض التوضيحي
+Application error,خطأ في التطبيق
+Application rejection,رفض من التطبيق
+Attempt number,رقم المحاولة
+Builder revision,إصدار مولّد الرسائل
+Cancel,إلغاء
+Cancel this simulated message?,هل تريد إلغاء رسالة المحاكاة هذه؟
+Cancelled,ملغاة
+"Check simulation settings, facility access and filters.",راجع إعدادات المحاكاة وصلاحيات المنشأة وعوامل التصفية.
+Check the attending license and its authority.,تحقّق من ترخيص الطبيب المعالج والجهة المانحة له.
+"Check the date, timezone and visit chronology.",تحقّق من التاريخ والمنطقة الزمنية وتسلسل أحداث الزيارة.
+"Check the event, enabled profile and builder version.",تحقّق من الحدث والملف المفعّل وإصدار مولّد الرسائل.
+"Choose a supported event, case, scenario and series from 1 to 9999.",اختر حدثاً وحالة وسيناريو مدعومة ورقم سلسلة بين 1 و9999.
+Choose a valid message status.,اختر حالة رسالة صالحة.
+Choose zero to five retries and a delay of 1 to 3600 seconds.,اختر من صفر إلى خمس إعادات للمحاولة ومهلة بين ثانية و3600 ثانية.
+Confirm the dental numbering reference without converting the source tooth.,تأكّد من مرجع ترقيم الأسنان دون تحويل رقم السن الأصلي.
+Correct the format or remove control characters.,صحّح التنسيق أو أزل محارف التحكّم.
+Create draft,إنشاء مسودة
+Draft,مسودة
+Duplicate message,رسالة مكرّرة
+Enable demonstration fixtures on the isolated site.,فعّل بيانات العرض التوضيحي على الموقع المعزول.
+Enable isolated simulation,تفعيل المحاكاة المعزولة
+Existing message opened.,تم فتح الرسالة الموجودة.
+Failed,فشلت
+GCC identity and opt-out,هوية خليجية ورفض إتاحة الاطلاع
+Generation time (UTC),وقت الإنشاء بالتوقيت العالمي المنسّق
+Hide preview,إخفاء المعاينة
+Idempotency key,مفتاح منع التكرار
+Inconsistent visit,بيانات زيارة غير متّسقة
+Initial delay in seconds,المهلة الأولى بالثواني
+Invalid identifier,معرّف غير صالح
+Invalid identity,هوية غير صالحة
+Invalid simulated reply. Inspect the ACK structure.,ردّ المحاكاة غير صالح. راجع بنية إشعار الاستلام.
+Loading messages…,جارٍ تحميل الرسائل…
+Loading timeline…,جارٍ تحميل التسلسل الزمني…
+MSH-9 · Enable the matching ADT 4.2 profile for this facility.,MSH-9 · فعّل ملف ADT 4.2 المطابق لهذه المنشأة.
+Malformed acknowledgement,إشعار استلام غير سليم
+"Match the visit to the same facility, MRN and practitioner.",طابق الزيارة مع المنشأة ورقم الملف الطبي والممارس نفسه.
+Maximum retries,الحد الأقصى لإعادة المحاولة
+Message,الرسالة
+Message control ID,معرّف التحكّم بالرسالة
+Message profile,ملف مواصفات الرسالة
+Message status,حالة الرسالة
+Message timeline,التسلسل الزمني للرسالة
+Message type,نوع الرسالة
+Mismatched control ID,معرّف تحكّم غير مطابق
+Missing identity,الهوية مفقودة
+Missing mandatory field,حقل إلزامي مفقود
+Missing practitioner license,ترخيص الممارس مفقود
+Missing visit decision,قرار الزيارة مفقود
+New demonstration messages: {0},رسائل العرض التوضيحي الجديدة: {0}
+Next,التالي
+No messages match these filters.,لا توجد رسائل تطابق عوامل التصفية.
+OFFLINE SIMULATION MODE,وضع المحاكاة دون اتصال
+Operation,العملية
+Passport example,مثال جواز السفر
+Preview HL7,معاينة HL7
+Preview is unavailable. Review the profile and settings.,المعاينة غير متاحة. راجع ملف المواصفات والإعدادات.
+Previous,السابق
+"Provide a valid synthetic Emirates ID, GCC ID or passport.",أدخل بيانات اصطناعية صالحة لهوية إماراتية أو خليجية أو جواز سفر.
+Queue,إضافة إلى قائمة الانتظار
+Queued,في قائمة الانتظار
+Ready,جاهزة
+Record the viewing decision for this visit.,سجّل قرار إتاحة الاطلاع لهذه الزيارة.
+Requeue retry,إعادة الإدراج للمحاولة
+Resolve the conflicting diagnosis type length in the profile before simulation.,احسم التعارض في طول حقل نوع التشخيص في المواصفات قبل المحاكاة.
+Retries,إعادات المحاولة
+Retry Pending,بانتظار إعادة المحاولة
+Retry available at,موعد إتاحة إعادة المحاولة
+Retry available at {0},يمكن إعادة المحاولة في {0}
+Retry limit reached,تم بلوغ الحد الأقصى لإعادة المحاولة
+Reuse a series to reopen the same case. Choose a new number for a new run.,أعد استخدام السلسلة لفتح الحالة نفسها. اختر رقماً جديداً لتشغيل مستقل.
+Review the supported code system and synthetic reference.,راجع نظام الترميز المدعوم والمرجع الاصطناعي.
+Riayati Message,رسالة رعايتي
+Riayati Message Attempt,محاولة رسالة رعايتي
+Riayati Message Monitor,مراقب رسائل رعايتي
+Riayati Message Profile,ملف مواصفات رسالة رعايتي
+Riayati Simulation Settings,إعدادات محاكاة رعايتي
+Run demonstration,تشغيل العرض التوضيحي
+Select a message to inspect its timeline.,اختر رسالة لعرض تسلسلها الزمني.
+Select a synthetic facility first.,اختر منشأة اصطناعية أولاً.
+Select a synthetic facility with a SIM- license.,اختر منشأة اصطناعية يبدأ ترخيصها بالبادئة SIM-.
+Series {0},السلسلة {0}
+Shorten the encoded field to the documented limit.,اختصر الحقل المرمّز إلى الحد الموثّق.
+Simulate once,محاكاة مرة واحدة
+Simulated ACK,إشعار استلام محاكى
+Simulated Accepted,قُبلت في المحاكاة
+Simulated Rejected,رُفضت في المحاكاة
+Simulated duplicate. Inspect the original control ID.,تكرار محاكى. راجع معرّف التحكّم الأصلي.
+Simulated error. Check the identifier and authority.,خطأ محاكى. تحقّق من المعرّف والجهة المانحة.
+Simulated error. Review the required patient name.,خطأ محاكى. راجع اسم المريض المطلوب.
+Simulated scenario: {0} · Retry limit: {1},سيناريو المحاكاة: {0} · حد إعادة المحاولة: {1}
+Simulation attempts,محاولات المحاكاة
+Simulation is disabled. Use an isolated test site.,المحاكاة معطّلة. استخدم موقع اختبار معزولاً.
+Simulation outcome,نتيجة المحاكاة
+Simulation queue,قائمة انتظار المحاكاة
+Simulation requires an explicitly isolated local test site.,تتطلب المحاكاة موقع اختبار محلياً معزولاً بإعداد صريح.
+Snapshot fingerprint,بصمة بيانات الرسالة
+Specification version,إصدار المواصفات
+Successful acceptance,قبول ناجح
+Supply the required synthetic field.,أكمل الحقل الاصطناعي المطلوب.
+Synthetic case,الحالة الاصطناعية
+Synthetic messages only. No external delivery or official acknowledgement.,رسائل اصطناعية فقط. لا يوجد إرسال خارجي أو إشعار استلام رسمي.
+Synthetic outpatient,مريض خارجي اصطناعي
+Synthetic series,سلسلة اصطناعية
+Temporary failure,فشل مؤقت
+The message changed. Refresh the timeline.,تغيّرت الرسالة. حدّث التسلسل الزمني.
+The simulated reply does not reference this message.,ردّ المحاكاة لا يشير إلى هذه الرسالة.
+The snapshot changed. Create a new series.,تغيّرت بيانات الرسالة. أنشئ سلسلة جديدة.
+This operation is unavailable in the current state.,هذه العملية غير متاحة في الحالة الحالية.
+Timeline sequence,ترتيب الحدث زمنياً
+Timeout,انتهاء المهلة
+Timeout then acceptance,انتهاء المهلة ثم القبول
+Total generated,إجمالي الرسائل المنشأة
+Unconfirmed dental numbering,ترقيم أسنان غير مؤكّد
+Unresolved diagnosis type,نوع التشخيص غير محسوم
+Unsupported ADT profile.,ملف مواصفات ADT غير مدعوم.
+Unsupported terminology,مصطلحات غير مدعومة
+Use a valid identifier for the selected type.,استخدم معرّفاً صالحاً للنوع المحدد.
+Validate,تحقّق
+Validate a complete message before preview.,تحقّق من رسالة مكتملة قبل المعاينة.
+Validation Failed,فشل التحقّق
+Validation findings,نتائج التحقّق
+"Visit with kin, allergy and procedure",زيارة تشمل قريباً وحساسية وإجراءً
+Wait for the retry delay.,انتظر حتى تنتهي مهلة إعادة المحاولة.
+Reset Demo,إعادة ضبط العرض
+Current demo,العرض الحالي
+Show all runs,عرض كل الجولات
+Start a new six-message run? Previous runs remain in history.,هل تريد بدء جولة جديدة من ست رسائل؟ ستبقى الجولات السابقة في السجل.
+The demonstration changed. Refresh the monitor.,تغيّر العرض التجريبي. حدّث شاشة المراقبة.

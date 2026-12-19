@@ -41,6 +41,10 @@ _protected = (
     "Riayati Patient Consent",
     "Riayati Identity Event",
     "Riayati Access Log",
+    "Riayati Simulation Settings",
+    "Riayati Message Profile",
+    "Riayati Message",
+    "Riayati Message Attempt",
     "Riayati Code System",
     "Riayati Code Mapping",
 )

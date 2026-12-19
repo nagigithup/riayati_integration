@@ -1,0 +1,117 @@
+.ryt-sim {
+	--rs-border: 1px solid var(--border-color);
+	--rs-accent: var(--teal-600, #087d79);
+	padding: var(--padding-md, 16px);
+	padding-bottom: 72px;
+	font-variant-numeric: tabular-nums;
+	overflow-wrap: anywhere;
+}
+.ryt-sim :is(.rs-banner, .rs-head, .rs-actions, .rs-error) {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+.ryt-sim :is(.rs-head, .rs-banner) {
+	justify-content: space-between;
+}
+.ryt-sim :is(.rs-panel, .rs-counts > div, .rs-banner) {
+	background: var(--card-bg);
+	border: var(--rs-border);
+	border-radius: var(--border-radius-lg);
+	padding: 14px;
+	min-width: 0;
+}
+.ryt-sim .rs-banner {
+	border-inline-start: 4px solid var(--rs-accent);
+	margin-block-end: 16px;
+}
+.ryt-sim .rs-banner strong {
+	color: var(--rs-accent);
+	letter-spacing: 0.03em;
+}
+.ryt-sim :is(.rs-counts, .rs-grid) {
+	display: grid;
+	gap: 12px;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	margin-block-end: 14px;
+}
+.ryt-sim .rs-counts strong {
+	display: block;
+	font-size: 1.5rem;
+}
+.ryt-sim .rs-grid {
+	grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+}
+.ryt-sim .rs-panel {
+	scroll-margin-top: 90px;
+}
+.ryt-sim .rs-message.btn {
+	display: grid;
+	gap: 6px;
+	width: 100%;
+	height: auto;
+	text-align: start;
+	white-space: normal;
+	border: var(--rs-border);
+	padding: 12px;
+	margin-block: 8px;
+	color: var(--text-color);
+}
+.ryt-sim .rs-message:is(:hover, [aria-pressed="true"]) {
+	border-color: var(--rs-accent);
+	background: var(--control-bg);
+}
+.ryt-sim .rs-history {
+	list-style: none;
+	padding-inline-start: 14px;
+	border-inline-start: var(--rs-border);
+}
+.ryt-sim .rs-history li {
+	position: relative;
+	padding-block: 10px;
+}
+.ryt-sim .rs-history li::before {
+	content: "";
+	position: absolute;
+	inset-inline-start: -19px;
+	inset-block-start: 17px;
+	border-radius: 50%;
+	width: 9px;
+	height: 9px;
+	background: var(--rs-accent);
+}
+.ryt-sim .rs-error {
+	margin-block-start: 6px;
+	color: var(--red-600);
+}
+.ryt-sim pre {
+	white-space: pre;
+	overflow-x: auto;
+	text-align: left;
+	background: var(--control-bg);
+	color: var(--text-color);
+	padding: 12px;
+	margin-block: 12px;
+}
+.ryt-sim code {
+	unicode-bidi: isolate;
+	justify-self: start;
+}
+.ryt-sim p {
+	margin-block: 8px;
+}
+@media (max-width: 850px) {
+	.ryt-sim {
+		padding-inline: 8px;
+	}
+	.ryt-sim .rs-grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.ryt-sim .rs-counts {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.ryt-sim .rs-actions .btn {
+		min-height: 38px;
+	}
+}

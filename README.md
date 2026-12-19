@@ -2,14 +2,16 @@
 
 [العربية](README_AR.md) · [Requirements register](REQUIREMENTS.md) · [Security](SECURITY.md) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md)
 
-**0.2.1 provides offline readiness checks for Frappe Healthcare v16.** It builds on [0.1.0](https://github.com/nagigithup/riayati_integration/tree/1d4407d4dfd2b36f8acdadf61959b33163e94a45). Use only synthetic records in isolated development. This unofficial app has no MOHAP affiliation, certification, submissions, live lookup, SSO or messaging. Its internal checks cannot establish legal or clinical compliance.
+**0.3.0 · offline HL7 simulation for Frappe Healthcare v16.** Read the [simulation guide](HL7.md) and [versioned field register](MESSAGE_SPEC.md). Use the [six-message demonstration guide](DEMO.md) for a walkthrough.
+
+The application includes the earlier readiness checks. It builds on [0.1.0](https://github.com/nagigithup/riayati_integration/tree/1d4407d4dfd2b36f8acdadf61959b33163e94a45). Use only synthetic records in isolated development. This unofficial app has no MOHAP affiliation, certification, submissions, live lookup, SSO or external messaging. Its internal checks cannot establish legal or clinical compliance.
 
 ## Install or upgrade locally
 
-Use a MariaDB Bench with Python 3.14, Frappe, ERPNext and Healthcare v16. The development environment uses Frappe 16.63.2, ERPNext 16.62.0 and Healthcare 16.9.0. For a new local bench, fetch this release from the bench root.
+Use a MariaDB Bench with Python 3.14, Frappe, ERPNext and Healthcare v16. The development environment uses Frappe 16.63.2, ERPNext 16.62.0 and Healthcare 16.9.0. The following command selects the 0.3.0 release.
 
 ```sh
-bench get-app --branch v0.2.1 https://github.com/nagigithup/riayati_integration.git
+bench get-app --branch v0.3.0 https://github.com/nagigithup/riayati_integration.git
 ```
 
 If the app already exists, back up the site and preserve local changes before updating the checkout to the release tag.
@@ -85,6 +87,8 @@ Existing 0.2.0 sites can migrate in place. Update the local provider separately 
 For an authorized clinician, a compatible chart can show **Riayati Readiness** on a saved encounter. The dialog checks that visit only. Save draft chart edits first. The dashboard counts visits separately from coding references. A visit can have complete procedure coding and still lack a confirmed tooth mapping. Click a reason to review the permitted encounters.
 
 ## Verification and limits
+
+Version 0.3.0 adds four DocTypes. Run the migration on an isolated site to install them. Simulation and demonstration fixtures default to off. Tests covered a fresh install, two migrations from the published 0.2.1 baseline, all 17 permission models, concurrent requests, rollback, the nine-state lifecycle and all eleven response scenarios. Two independent parsers checked synthetic A04, A08 and ACK messages. English and Arabic browser checks covered desktop and mobile. See [verification details](PHASE_3B_PLAN.md).
 
 For 0.2.1 we tested the consumer alone, with a local provider and with its switches disabled. Two migrations from a synthetic 0.2.0 site preserved the original fields of 88 records across 11 tables. Tests included assigned practitioners, revoked grants, submitted visits, mapping dates and overlapping versions. We reconciled the dashboard with the source entries and checked English and Arabic on desktop and mobile.
 

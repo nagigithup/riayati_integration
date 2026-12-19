@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0 · 2026-12-19
+
+- Added a synthetic-only ADT A04 and A08 builder, field findings, manual queue, simulated responses and bounded retries.
+- Added four DocTypes and the bilingual Riayati Message Monitor. Simulation and demo switches are off by default.
+- Recorded published field definitions and open profile conflicts. No live transport or Healthcare event hooks.
+- Added a dedicated demo reset that preserves history and requires the named operator, facility and isolated site. See the [English](DEMO.md) and [Arabic](DEMO_AR.md) walkthroughs.
+- Verified migration from 0.2.1. Run a site migration and clear the Desk cache to load the new records and monitor. This release carries no official certification.
+
 ## 0.2.1 · 2026-12-19
 
 - Added optional encounter review and dental reason filters to the bilingual dashboard and findings report. A readable empty visit, a restricted source and an unavailable adapter have distinct results.

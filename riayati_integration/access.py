@@ -22,8 +22,26 @@ CODE = "Riayati Code Mapping"
 ADMIN = "Riayati Administrator"
 MANAGER = "Riayati Manager"
 REVIEWER = "Riayati Reviewer"
-ADMIN_ONLY = {GRANT, SETTINGS, LOG}
-SCOPED = {IDENTITY, PROVIDER, VISIT, ISSUE, CONSENT, EVENT, CODE, SYSTEM, ASSIGNMENT}
+SIMULATION = "Riayati Simulation Settings"
+PROFILE = "Riayati Message Profile"
+MESSAGE = "Riayati Message"
+ATTEMPT = "Riayati Message Attempt"
+LEDGER = {MESSAGE, ATTEMPT}
+ADMIN_ONLY = {GRANT, SETTINGS, LOG, SIMULATION}
+SCOPED = {
+    PROFILE,
+    MESSAGE,
+    ATTEMPT,
+    IDENTITY,
+    PROVIDER,
+    VISIT,
+    ISSUE,
+    CONSENT,
+    EVENT,
+    CODE,
+    SYSTEM,
+    ASSIGNMENT,
+}
 PROTECTED = ADMIN_ONLY | SCOPED | {FACILITY}
 
 
@@ -84,6 +102,8 @@ def _allowed(doc, ptype, user):
     if kind == ASSIGNMENT and administrator(user):
         return True
     if kind in (ASSIGNMENT, EVENT) and ptype not in (None, "select", "read"):
+        return False
+    if kind in LEDGER and ptype not in (None, "select", "read"):
         return False
     if kind == CONSENT and ptype == "write":
         return False

@@ -1,0 +1,16 @@
+{
+ "doctype": "Page",
+ "title": "Riayati Message Monitor",
+ "name": "riayati-message-monitor",
+ "page_name": "riayati-message-monitor",
+ "module": "Riayati",
+ "roles": [
+  {
+   "role": "Riayati Manager"
+  }
+ ],
+ "standard": "Yes",
+ "system_page": 0,
+ "owner": "Administrator",
+ "modified": "2026-12-19 22:22:00.000000"
+}

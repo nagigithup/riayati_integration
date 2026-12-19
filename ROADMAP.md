@@ -12,6 +12,10 @@ Phase 2 adds facility grants and shared-company routing, consent history, access
 
 The optional provider contract supports a single saved visit, practitioner and facility authorization, local coding keys and independently confirmed numbering references. Dashboard reasons distinguish empty visits, unavailable providers and restricted sources. The original FDI number stays in the chart. The [setup guide](DENTAL.md) describes the checks and their limits.
 
+## 0.3.0 · Phase 3B · Offline simulation
+
+The [offline message engine](HL7.md) exercises two documented outpatient events using generated examples. Its isolated queue records validation, simulation, failure and manual retry decisions. The [profile register](MESSAGE_SPEC.md) tracks field limits and contradictions. The [demonstration](DEMO.md) covers six cases. Verification included fresh installation, upgrades, role and facility checks, ledger reconciliation and two independent HL7 parsers.
+
 ## Decisions before any connectivity
 
 Confirm the facility profile, applicable security controls, consent and exception procedures, identity correction and reversal rules, accepted editions and terminology rights. Resolve dental numbering and clinical requirements. Establish audit review, retention and independent protection. Assess loading on high-volume cohorts and obtain operational sign-off.
