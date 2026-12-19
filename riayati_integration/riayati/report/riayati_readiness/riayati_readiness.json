@@ -1,0 +1,20 @@
+{
+ "doctype": "Report",
+ "report_name": "Riayati Readiness",
+ "ref_doctype": "Riayati Facility Mapping",
+ "report_type": "Script Report",
+ "is_standard": "Yes",
+ "roles": [
+  {
+   "role": "Riayati Manager"
+  },
+  {
+   "role": "Riayati Reviewer"
+  }
+ ],
+ "add_total_row": 0,
+ "name": "Riayati Readiness",
+ "module": "Riayati",
+ "owner": "Administrator",
+ "modified": "2026-12-19 00:00:00.000000"
+}

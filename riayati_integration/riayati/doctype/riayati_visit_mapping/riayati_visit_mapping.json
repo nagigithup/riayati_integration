@@ -1,0 +1,70 @@
+{
+ "doctype": "DocType",
+ "issingle": 0,
+ "autoname": "hash",
+ "permissions": [
+  {
+   "role": "Riayati Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1
+  }
+ ],
+ "fields": [
+  {
+   "fieldname": "facility",
+   "label": "Facility",
+   "fieldtype": "Link",
+   "reqd": 1,
+   "unique": 0,
+   "options": "Riayati Facility Mapping",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "encounter",
+   "label": "Encounter",
+   "fieldtype": "Link",
+   "reqd": 1,
+   "unique": 1,
+   "options": "Patient Encounter",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "visit_id",
+   "label": "Visit identifier",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "unique": 1,
+   "no_copy": 1,
+   "print_hide": 1
+  },
+  {
+   "fieldname": "identity",
+   "label": "Identity",
+   "fieldtype": "Link",
+   "reqd": 1,
+   "unique": 0,
+   "options": "Riayati Patient Identity"
+  },
+  {
+   "fieldname": "provider",
+   "label": "Provider",
+   "fieldtype": "Link",
+   "reqd": 1,
+   "unique": 0,
+   "options": "Riayati Practitioner Mapping"
+  }
+ ],
+ "field_order": [
+  "facility",
+  "encounter",
+  "visit_id",
+  "identity",
+  "provider"
+ ],
+ "allow_rename": 0,
+ "name": "Riayati Visit Mapping",
+ "module": "Riayati",
+ "owner": "Administrator",
+ "modified": "2026-12-19 00:00:00.000000"
+}

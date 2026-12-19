@@ -1,0 +1,110 @@
+{
+ "doctype": "DocType",
+ "issingle": 0,
+ "autoname": "hash",
+ "permissions": [
+  {
+   "role": "Riayati Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1
+  }
+ ],
+ "fields": [
+  {
+   "fieldname": "facility",
+   "label": "Facility",
+   "fieldtype": "Link",
+   "reqd": 1,
+   "unique": 0,
+   "options": "Riayati Facility Mapping",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "patient",
+   "label": "Patient",
+   "fieldtype": "Link",
+   "reqd": 1,
+   "unique": 0,
+   "options": "Patient",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "mrn",
+   "label": "Medical record number",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "unique": 1,
+   "no_copy": 1,
+   "print_hide": 1
+  },
+  {
+   "fieldname": "nationality",
+   "label": "Nationality",
+   "fieldtype": "Link",
+   "reqd": 1,
+   "unique": 0,
+   "options": "Country"
+  },
+  {
+   "fieldname": "id_kind",
+   "label": "Identity type",
+   "fieldtype": "Select",
+   "reqd": 1,
+   "unique": 0,
+   "options": "Emirates ID\nPassport\nGCC\nException",
+   "default": "Emirates ID"
+  },
+  {
+   "fieldname": "identifier",
+   "label": "Identity number",
+   "fieldtype": "Data",
+   "reqd": 0,
+   "unique": 0,
+   "no_copy": 1,
+   "print_hide": 1
+  },
+  {
+   "fieldname": "issuer",
+   "label": "Issuer",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "unique": 0,
+   "no_copy": 1,
+   "print_hide": 1
+  },
+  {
+   "fieldname": "exception_reason",
+   "label": "Exception reason code",
+   "fieldtype": "Data",
+   "reqd": 0,
+   "unique": 0,
+   "no_copy": 1,
+   "print_hide": 1
+  },
+  {
+   "fieldname": "verified",
+   "label": "Verified",
+   "fieldtype": "Check",
+   "reqd": 0,
+   "unique": 0,
+   "in_list_view": 1
+  }
+ ],
+ "field_order": [
+  "facility",
+  "patient",
+  "mrn",
+  "nationality",
+  "id_kind",
+  "identifier",
+  "issuer",
+  "exception_reason",
+  "verified"
+ ],
+ "allow_rename": 0,
+ "name": "Riayati Patient Identity",
+ "module": "Riayati",
+ "owner": "Administrator",
+ "modified": "2026-12-19 00:00:00.000000"
+}

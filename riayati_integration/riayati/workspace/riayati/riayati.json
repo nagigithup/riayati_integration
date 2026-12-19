@@ -1,0 +1,73 @@
+{
+ "doctype": "Workspace",
+ "title": "Riayati",
+ "label": "Riayati",
+ "public": 1,
+ "roles": [
+  {
+   "role": "Riayati Manager"
+  },
+  {
+   "role": "Riayati Reviewer"
+  }
+ ],
+ "content": "[{\"id\": \"item0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Riayati Readiness\", \"col\": 4}}, {\"id\": \"item1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Riayati Settings\", \"col\": 4}}, {\"id\": \"item2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Riayati Facility Mapping\", \"col\": 4}}, {\"id\": \"item3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Riayati Practitioner Mapping\", \"col\": 4}}, {\"id\": \"item4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Riayati Patient Identity\", \"col\": 4}}, {\"id\": \"item5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Riayati Visit Mapping\", \"col\": 4}}, {\"id\": \"item6\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Riayati Readiness Issue\", \"col\": 4}}]",
+ "shortcuts": [
+  {
+   "label": "Riayati Readiness",
+   "link_to": "Riayati Readiness",
+   "type": "Report",
+   "doc_view": "List",
+   "is_query_report": 1,
+   "report_ref_doctype": "Riayati Facility Mapping"
+  },
+  {
+   "label": "Riayati Settings",
+   "link_to": "Riayati Settings",
+   "type": "DocType",
+   "doc_view": "List",
+   "is_query_report": 0
+  },
+  {
+   "label": "Riayati Facility Mapping",
+   "link_to": "Riayati Facility Mapping",
+   "type": "DocType",
+   "doc_view": "List",
+   "is_query_report": 0
+  },
+  {
+   "label": "Riayati Practitioner Mapping",
+   "link_to": "Riayati Practitioner Mapping",
+   "type": "DocType",
+   "doc_view": "List",
+   "is_query_report": 0
+  },
+  {
+   "label": "Riayati Patient Identity",
+   "link_to": "Riayati Patient Identity",
+   "type": "DocType",
+   "doc_view": "List",
+   "is_query_report": 0
+  },
+  {
+   "label": "Riayati Visit Mapping",
+   "link_to": "Riayati Visit Mapping",
+   "type": "DocType",
+   "doc_view": "List",
+   "is_query_report": 0
+  },
+  {
+   "label": "Riayati Readiness Issue",
+   "link_to": "Riayati Readiness Issue",
+   "type": "DocType",
+   "doc_view": "List",
+   "is_query_report": 0
+  }
+ ],
+ "icon": "healthcare",
+ "name": "Riayati",
+ "module": "Riayati",
+ "owner": "Administrator",
+ "modified": "2026-12-19 00:00:00.000000",
+ "app": "riayati_integration"
+}

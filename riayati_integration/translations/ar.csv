@@ -1,0 +1,63 @@
+Riayati Settings,إعدادات رعايتي
+Enable offline review,تفعيل المراجعة المحلية
+Default facility,المنشأة الافتراضية
+Riayati Facility Mapping,ربط منشأة رعايتي
+Company,الشركة
+Facility license,ترخيص المنشأة
+MRN authority,جهة إصدار الرقم الطبي
+Riayati Practitioner Mapping,ربط ممارس رعايتي
+Facility,المنشأة
+Practitioner,الممارس
+License number,رقم الترخيص
+Licensing authority,جهة الترخيص
+Specialty code,رمز التخصص
+Valid from,ساري من
+Valid until,ساري حتى
+Authorized,مصرح له
+Riayati Patient Identity,هوية مريض رعايتي
+Patient,المريض
+Medical record number,رقم الملف الطبي
+Nationality,الجنسية
+Identity type,نوع الهوية
+Emirates ID,الهوية الإماراتية
+Passport,جواز السفر
+GCC,هوية خليجية
+Exception,استثناء
+Identity number,رقم الهوية
+Issuer,جهة الإصدار
+Exception reason code,رمز سبب الاستثناء
+Verified,تم التحقق
+Riayati Visit Mapping,ربط زيارة رعايتي
+Encounter,الزيارة
+Visit identifier,معرف الزيارة
+Identity,الهوية
+Provider,مقدم الخدمة
+Riayati Readiness Issue,ملاحظة جاهزية رعايتي
+Category,الفئة
+Clinical coding,الترميز الطبي
+Dental coding,ترميز الأسنان
+Identity review,مراجعة الهوية
+Resolution,المعالجة
+Open,مفتوحة
+Resolved,تمت المعالجة
+Riayati Readiness,جاهزية رعايتي
+Riayati,رعايتي
+Measure,المؤشر
+Count,العدد
+Offline review is disabled.,المراجعة المحلية معطلة.
+Review the linked records and required identity fields.,راجع السجلات المرتبطة وحقول الهوية المطلوبة.
+Mapping identifiers cannot be changed.,لا يمكن تغيير معرفات الربط.
+Invalid identifier format.,صيغة المعرف غير صحيحة.
+Missing default facility,المنشأة الافتراضية غير محددة
+Patients needing identity review,مرضى يحتاجون مراجعة الهوية
+Incomplete demographics,بيانات سكانية ناقصة
+Practitioners without active authorization,ممارسون دون تصريح سار
+Visits without mapping,زيارات بلا ربط
+Duplicate identity groups,مجموعات هويات مكررة
+Open clinical coding issues (manual),ملاحظات الترميز الطبي المفتوحة يدوياً
+Open dental coding issues (manual),ملاحظات ترميز الأسنان المفتوحة يدوياً
+Open identity issues (manual),ملاحظات الهوية المفتوحة يدوياً
+Riayati Integration,تكامل رعايتي
+Riayati Manager,مدير رعايتي
+Riayati Reviewer,مراجع رعايتي
+Home,الرئيسية

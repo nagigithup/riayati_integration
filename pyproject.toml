@@ -1,0 +1,18 @@
+[project]
+name = "riayati_integration"
+dynamic = ["version"]
+readme = "README.md"
+authors = [{ name = "Nagi Albashra", email = "137625184+nagigithup@users.noreply.github.com" }]
+description = "Unofficial offline readiness tools for Frappe Healthcare"
+requires-python = ">=3.14,<3.15"
+license = {file="LICENSE"}
+[build-system]
+requires = ["flit_core>=3.9,<4"]
+build-backend = "flit_core.buildapi"
+[tool.bench.frappe-dependencies]
+frappe = ">=16.0.0,<17.0.0"
+erpnext = ">=16.0.0,<17.0.0"
+healthcare = ">=16.0.0,<17.0.0"
+
+[tool.ruff]
+line-length = 110

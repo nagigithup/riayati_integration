@@ -1,0 +1,21 @@
+{
+ "name": "Riayati",
+ "app": "riayati_integration",
+ "owner": "Administrator",
+ "modified": "2026-12-19 00:00:00.000000",
+ "doctype": "Desktop Icon",
+ "label": "Riayati",
+ "standard": 1,
+ "icon": "healthcare",
+ "icon_type": "Link",
+ "link_type": "Workspace Sidebar",
+ "link_to": "Riayati",
+ "roles": [
+  {
+   "role": "Riayati Manager"
+  },
+  {
+   "role": "Riayati Reviewer"
+  }
+ ]
+}

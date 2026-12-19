@@ -1,0 +1,62 @@
+{
+ "name": "Riayati",
+ "app": "riayati_integration",
+ "owner": "Administrator",
+ "modified": "2026-12-19 00:00:00.000000",
+ "doctype": "Sidebar",
+ "title": "Riayati",
+ "module": "Riayati",
+ "header_icon": "heart-pulse",
+ "items": [
+  {
+   "label": "Home",
+   "type": "Link",
+   "link_type": "Workspace",
+   "link_to": "Riayati",
+   "icon": "home"
+  },
+  {
+   "label": "Riayati Readiness",
+   "type": "Link",
+   "link_type": "Report",
+   "link_to": "Riayati Readiness"
+  },
+  {
+   "label": "Riayati Settings",
+   "type": "Link",
+   "link_type": "DocType",
+   "link_to": "Riayati Settings"
+  },
+  {
+   "label": "Riayati Facility Mapping",
+   "type": "Link",
+   "link_type": "DocType",
+   "link_to": "Riayati Facility Mapping"
+  },
+  {
+   "label": "Riayati Practitioner Mapping",
+   "type": "Link",
+   "link_type": "DocType",
+   "link_to": "Riayati Practitioner Mapping"
+  },
+  {
+   "label": "Riayati Patient Identity",
+   "type": "Link",
+   "link_type": "DocType",
+   "link_to": "Riayati Patient Identity"
+  },
+  {
+   "label": "Riayati Visit Mapping",
+   "type": "Link",
+   "link_type": "DocType",
+   "link_to": "Riayati Visit Mapping"
+  },
+  {
+   "label": "Riayati Readiness Issue",
+   "type": "Link",
+   "link_type": "DocType",
+   "link_to": "Riayati Readiness Issue"
+  }
+ ],
+ "standard": 1
+}

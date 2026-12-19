@@ -1,0 +1,63 @@
+{
+ "doctype": "DocType",
+ "issingle": 0,
+ "autoname": "hash",
+ "permissions": [
+  {
+   "role": "Riayati Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1
+  }
+ ],
+ "fields": [
+  {
+   "fieldname": "facility",
+   "label": "Facility",
+   "fieldtype": "Link",
+   "options": "Riayati Facility Mapping",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "encounter",
+   "label": "Encounter",
+   "fieldtype": "Link",
+   "reqd": 0,
+   "unique": 0,
+   "options": "Patient Encounter",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "category",
+   "label": "Category",
+   "fieldtype": "Select",
+   "reqd": 1,
+   "unique": 0,
+   "options": "Clinical coding\nDental coding\nIdentity review",
+   "default": "Clinical coding",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "resolution",
+   "label": "Resolution",
+   "fieldtype": "Select",
+   "reqd": 1,
+   "unique": 0,
+   "options": "Open\nResolved",
+   "default": "Open",
+   "in_list_view": 1
+  }
+ ],
+ "field_order": [
+  "facility",
+  "encounter",
+  "category",
+  "resolution"
+ ],
+ "allow_rename": 0,
+ "name": "Riayati Readiness Issue",
+ "module": "Riayati",
+ "owner": "Administrator",
+ "modified": "2026-12-19 00:00:00.000000"
+}

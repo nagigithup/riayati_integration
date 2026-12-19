@@ -1,0 +1,45 @@
+{
+ "doctype": "DocType",
+ "issingle": 1,
+ "autoname": "",
+ "permissions": [
+  {
+   "role": "Riayati Manager",
+   "read": 1,
+   "write": 1,
+   "create": 0
+  },
+  {
+   "role": "Riayati Reviewer",
+   "read": 1
+  }
+ ],
+ "fields": [
+  {
+   "fieldname": "review_enabled",
+   "label": "Enable offline review",
+   "fieldtype": "Check",
+   "reqd": 0,
+   "unique": 0,
+   "default": "0"
+  },
+  {
+   "fieldname": "default_facility",
+   "label": "Default facility",
+   "fieldtype": "Link",
+   "reqd": 0,
+   "unique": 0,
+   "options": "Riayati Facility Mapping",
+   "mandatory_depends_on": "eval:doc.review_enabled"
+  }
+ ],
+ "field_order": [
+  "review_enabled",
+  "default_facility"
+ ],
+ "allow_rename": 0,
+ "name": "Riayati Settings",
+ "module": "Riayati",
+ "owner": "Administrator",
+ "modified": "2026-12-19 00:00:00.000000"
+}

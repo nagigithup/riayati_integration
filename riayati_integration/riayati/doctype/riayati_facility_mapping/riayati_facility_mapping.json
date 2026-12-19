@@ -1,0 +1,66 @@
+{
+ "doctype": "DocType",
+ "issingle": 0,
+ "autoname": "hash",
+ "permissions": [
+  {
+   "role": "Riayati Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1
+  },
+  {
+   "role": "Riayati Reviewer",
+   "select": 1,
+   "report": 1
+  },
+  {
+   "role": "Riayati Manager",
+   "permlevel": 1,
+   "read": 1,
+   "write": 1
+  }
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "label": "Company",
+   "fieldtype": "Link",
+   "reqd": 1,
+   "unique": 1,
+   "options": "Company",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "license_no",
+   "label": "Facility license",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "unique": 1,
+   "permlevel": 1,
+   "no_copy": 1,
+   "print_hide": 1
+  },
+  {
+   "fieldname": "authority",
+   "label": "MRN authority",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "unique": 1,
+   "permlevel": 1,
+   "no_copy": 1,
+   "print_hide": 1
+  }
+ ],
+ "field_order": [
+  "company",
+  "license_no",
+  "authority"
+ ],
+ "allow_rename": 0,
+ "name": "Riayati Facility Mapping",
+ "module": "Riayati",
+ "owner": "Administrator",
+ "modified": "2026-12-19 00:00:00.000000"
+}
