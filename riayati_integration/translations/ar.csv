@@ -460,3 +460,43 @@ Current demo,العرض الحالي
 Show all runs,عرض كل الجولات
 Start a new six-message run? Previous runs remain in history.,هل تريد بدء جولة جديدة من ست رسائل؟ ستبقى الجولات السابقة في السجل.
 The demonstration changed. Refresh the monitor.,تغيّر العرض التجريبي. حدّث شاشة المراقبة.
+R01,نتيجة R01
+Message event,حدث الرسالة
+Review the result version.,راجع إصدار النتيجة.
+"Review the value, unit and reference range.",راجع القيمة والوحدة والمجال المرجعي.
+Preliminary heart rate,معدل القلب الأولي
+Final heart rate,معدل القلب النهائي
+Corrected heart rate,معدل القلب المصحّح
+Preliminary,أولية
+Final,نهائية
+Active,نشط
+Unsupported message profile.,ملف مواصفات الرسالة غير مدعوم.
+MSH-9 · Enable the matching 4.2 profile for this facility.,MSH-9 · فعّل ملف الإصدار 4.2 المطابق لهذه المنشأة.
+Use the clinical exercise for result revisions.,استخدم التمرين السريري لمراجعة إصدارات النتائج.
+Complete the previous result first.,أكمل النتيجة السابقة أولاً.
+Review the previous result.,راجع النتيجة السابقة.
+General practice consultation,استشارة طب عام
+Primary assessment · synthetic fatigue,التقييم الأولي · إرهاق افتراضي
+Secondary assessment · seasonal sensitivity,التقييم الثانوي · حساسية موسمية
+Heart rate,معدل ضربات القلب
+Laboratory order · synthetic panel,طلب مختبر · مجموعة فحوص افتراضية
+Laboratory result · sample analyte,نتيجة مختبر · مادة تحليل افتراضية
+"Radiology · synthetic report, no images",الأشعة · تقرير افتراضي دون صور
+Prescription · example medication,وصفة · دواء افتراضي
+Pollen sensitivity · sneezing,حساسية حبوب اللقاح · عطاس
+Procedure · outpatient examination,الإجراء · فحص في العيادة الخارجية
+"Dental example · planned sealant, FDI",مثال أسنان · تغطية وقائية مخططة بترقيم FDI
+Clinical note · measurements reviewed,ملاحظة سريرية · تمت مراجعة القياسات
+Referral · allergy review,إحالة · مراجعة الحساسية
+Follow-up date,تاريخ المتابعة
+Review the clinical document.,راجع المستند السريري.
+Internal only · mapping pending,للاستخدام الداخلي · الربط قيد التأكيد
+Choose a series from 1 to 9999.,اختر سلسلة من 1 إلى 9999.
+All message types,جميع أنواع الرسائل
+R01 · Vital results,R01 · نتائج العلامات الحيوية
+Clinical results,النتائج السريرية
+LOCAL DEMONSTRATION — SYNTHETIC DATA,عرض محلي — بيانات اصطناعية
+Only the heart rate uses ORU R01. Other sections are internal examples.,يستخدم معدل القلب فقط رسالة ORU R01. بقية الأقسام أمثلة داخلية.
+Document version {0},إصدار المستند {0}
+Preliminary preview,معاينة أولية
+Generate and simulate · {0},إنشاء ومحاكاة · {0}

@@ -1,5 +1,7 @@
 # Riayati requirements register
 
+The [clinical register](CLINICAL.md) records ORU 4.2 field decisions, the MDM version discrepancy, the missing standalone ORM profile and deferred C-CDA templates.
+
 Public material reviewed 19 December 2026 for the offline 0.3.0 simulator. See the [versioned ADT register](MESSAGE_SPEC.md) for field positions, evidence, segment usage and provisional choices. Start with the MOHAP [resource index](https://mohap.gov.ae/en/riayati/resources) and [specifications](https://mohap.gov.ae/en/riayati/resources?page=2). The publication list alone cannot establish the contractual versions or implementation profile for a particular facility. Reconfirm with the onboarding team before any exchange design.
 
 **Confirmed** means the named document expressly describes the rule within its scope. **Conditional** requires a specific profile, organization, patient circumstance or event. **Unverified** marks a gap or interpretation requiring an answer. Each implementation choice is a local check. No severity is a MOHAP classification.

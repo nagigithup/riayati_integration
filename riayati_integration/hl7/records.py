@@ -8,7 +8,10 @@ from frappe import _
 
 from .. import access as acl
 from ..base import Scoped, fixed, require
-from .adt import EVENTS, VERSION
+from . import adt
+from ..clinical import model
+
+PROFILES = {**dict.fromkeys(adt.EVENTS, adt.VERSION), "R01": model.VERSION}
 
 _writing = ContextVar("riayati_simulation_write", default=None)
 
@@ -49,9 +52,12 @@ class Settings(Scoped):
 class Profile(Scoped):
     def validate(self):
         if self.is_new():
-            self.specification = VERSION
+            self.specification = PROFILES.get(self.event_code)
         fixed(self, "event_code", "specification")
-        require(self.event_code in EVENTS and self.specification == VERSION, _("Unsupported ADT profile."))
+        require(
+            self.event_code in PROFILES and self.specification == PROFILES[self.event_code],
+            _("Unsupported message profile."),
+        )
         if self.enabled:
             require(isolated(), _("Simulation requires an explicitly isolated local test site."))
             facility = acl.linked(acl.FACILITY, self.facility, lock=True)

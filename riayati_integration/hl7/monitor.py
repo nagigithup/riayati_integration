@@ -10,8 +10,9 @@ from .. import access as acl
 from .. import audit
 from ..base import require
 from ..readiness import bounds
-from . import ack, adt, synthetic
-from .records import isolated, synthetic_facility
+from . import ack, synthetic
+from ..clinical import context
+from .records import PROFILES, isolated, synthetic_facility
 from .service import ACTIONS, STATES, can_reset, latest_run, message_for, scope
 
 PAGE_SIZE = 30
@@ -19,6 +20,8 @@ PAGE_SIZE = 30
 
 def reasons():
     return {
+        "revision": _("Review the result version."),
+        "measurement": _("Review the value, unit and reference range."),
         "ack_required": _("Simulated error. Review the required patient name."),
         "ack_invalid": _("Simulated error. Check the identifier and authority."),
         "ack_duplicate": _("Simulated duplicate. Inspect the original control ID."),
@@ -45,6 +48,9 @@ def reasons():
 
 def cases():
     return {
+        "pulse_preliminary": _("Preliminary heart rate"),
+        "pulse_final": _("Final heart rate"),
+        "pulse_corrected": _("Corrected heart rate"),
         "standard": _("Synthetic outpatient"),
         "passport": _("Passport example"),
         "gcc": _("GCC identity and opt-out"),
@@ -131,7 +137,7 @@ def overview(
     if demo_only and series:
         filters.append(["series_no", "=", series])
     if event:
-        require(event in adt.EVENTS, _("Unsupported ADT profile."))
+        require(event in PROFILES, _("Unsupported message profile."))
         filters.append(["event_code", "=", event])
     if status:
         require(status in STATES, _("Choose a valid message status."))
@@ -165,6 +171,7 @@ def overview(
     for row in rows:
         row["example"] = examples.get(row.case_key, "")
     return {
+        "clinical": bool(settings.demo_enabled and context.configured(facility)),
         "reset_allowed": reset,
         "active_run": series,
         "counts": {r.status: int(r.total) for r in groups},

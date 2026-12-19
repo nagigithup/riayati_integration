@@ -13,7 +13,8 @@ from .. import access as acl
 from .. import audit
 from ..base import require
 from . import ack, adt, synthetic
-from .records import isolated, persist, policy, synthetic_facility
+from ..clinical import context, model
+from .records import PROFILES, isolated, persist, policy, synthetic_facility
 
 STATES = (
     "Draft",
@@ -87,7 +88,7 @@ def profile_for(source, event, *, lock):
     if not name:
         return None
     profile = acl.linked(acl.PROFILE, name, source.name, lock=lock)
-    if profile.specification != adt.VERSION or not profile.enabled or profile.event_code not in adt.EVENTS:
+    if not profile.enabled or profile.specification != PROFILES.get(event) or profile.event_code != event:
         return None
     return profile
 
@@ -96,23 +97,35 @@ def digest(text):
     return sha256(text.encode("utf-8")).hexdigest()
 
 
+def revision(event):
+    return model.REVISION if event == "R01" else adt.REVISION
+
+
 def render(doc, source, settings, *, lock=False):
     result = adt.Result()
     profile = profile_for(source, doc.event_code, lock=lock)
-    if not profile or profile.name != doc.profile or doc.revision != adt.REVISION:
+    if not profile or profile.name != doc.profile or doc.revision != revision(doc.event_code):
         result.issue("MSH-9", "profile")
     if not synthetic_facility(source):
         result.issue("MSH-4", "facility")
-    if doc.case_key not in synthetic.CASES or doc.sim_scenario not in ack.SCENARIOS:
+    if (
+        doc.case_key not in (model.CASES if doc.event_code == "R01" else synthetic.CASES)
+        or doc.sim_scenario not in ack.SCENARIOS
+    ):
         result.issue("MSH-9", "profile")
     if doc.case_key != "standard" and not settings.demo_enabled:
         result.issue("MSH-9", "demo")
     if result.findings:
         return result
-    snapshot = synthetic.snapshot(
-        source.license_no, doc.event_code, doc.case_key, doc.series_no, doc.sim_scenario
-    )
-    result = adt.build(snapshot, doc.control_id, datetime.fromisoformat(doc.generated_utc))
+    at = datetime.fromisoformat(doc.generated_utc)
+    if doc.event_code == "R01":
+        report = context.resolve(source, settings)[model.CASES.index(doc.case_key)]
+        result = model.build(report, doc.series_no, doc.control_id, at)
+    else:
+        snapshot = synthetic.snapshot(
+            source.license_no, doc.event_code, doc.case_key, doc.series_no, doc.sim_scenario
+        )
+        result = adt.build(snapshot, doc.control_id, at)
     if doc.artifact_digest and digest(result.wire) != doc.artifact_digest:
         result.issue("MSH-10", "changed")
         result.wire = ""
@@ -150,9 +163,9 @@ def record(doc, operation, state, *, outcome="", code="", findings=None, due=Non
 
 
 def create(source, settings, event, case, scenario, series, *, reserved=False):
-    require(event in adt.EVENTS, _("MSH-9 · Enable the matching ADT 4.2 profile for this facility."))
+    require(event in PROFILES, _("MSH-9 · Enable the matching 4.2 profile for this facility."))
     require(
-        case in synthetic.CASES
+        case in (model.CASES if event == "R01" else synthetic.CASES)
         and scenario in ack.SCENARIOS
         and isinstance(series, int)
         and (10000 <= series <= 2147483647 if reserved else 1 <= series <= 9999),
@@ -161,19 +174,42 @@ def create(source, settings, event, case, scenario, series, *, reserved=False):
     require(synthetic_facility(source), _("Select a synthetic facility with a SIM- license."))
     if case != "standard" and not settings.demo_enabled:
         acl.deny(acl.MESSAGE, "Create")
-    key = digest(json.dumps([source.name, event, case, scenario, series, adt.REVISION]))
+    if event == "R01":
+        context.resolve(source, settings)
+        require(scenario == "success", _("Use the clinical exercise for result revisions."))
+        pos = model.CASES.index(case)
+        if pos:
+            previous = frappe.db.get_value(
+                acl.MESSAGE,
+                {
+                    "facility": source.name,
+                    "event_code": event,
+                    "series_no": series,
+                    "revision": model.REVISION,
+                    "case_key": model.CASES[pos - 1],
+                },
+                ["name", "status"],
+                as_dict=True,
+                for_update=True,
+            )
+            require(
+                previous and previous.status == "Simulated Accepted", _("Complete the previous result first.")
+            )
+            prior = message_for(source, previous.name, lock=True)
+            require(not render(prior, source, settings, lock=True).findings, _("Review the previous result."))
+    key = digest(json.dumps([source.name, event, case, scenario, series, revision(event)]))
     existing = frappe.db.get_value(acl.MESSAGE, {"request_key": key}, "name", for_update=True)
     if existing:
         return message_for(source, existing, lock=True), False
     profile = profile_for(source, event, lock=True)
-    require(profile, _("MSH-9 · Enable the matching ADT 4.2 profile for this facility."))
+    require(profile, _("MSH-9 · Enable the matching 4.2 profile for this facility."))
     doc = frappe.new_doc(acl.MESSAGE)
     doc.update(
         {
             "facility": source.name,
             "event_code": event,
             "profile": profile.name,
-            "revision": adt.REVISION,
+            "revision": revision(event),
             "case_key": case,
             "series_no": series,
             "sim_scenario": scenario,

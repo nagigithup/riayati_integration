@@ -29,3 +29,7 @@ Repeated checks for the same target are coalesced per request. The request hook 
 This is application-level logging. It cannot ensure delivery on process or database failure, independently detect administrator tampering, or cover arbitrary SQL, framework logs and unrelated apps. Establish monitored storage, retention, access review, backup recovery and incident handling before any operational use. See [requirements 01–04](REQUIREMENTS.md).
 
 Report security concerns privately to the repository owner using GitHub private vulnerability reporting when available. Otherwise request a private contact method without posting details publicly. Provide affected versions and a minimal synthetic reproduction. Never send real identifiers, credentials, logs, databases or private configuration.
+
+## Clinical training
+
+The [separate clinical gate](CLINICAL.md) is for a disposable, newly populated training site. Only the named practitioner with a Manager grant can reconstruct the pinned examples. Clinical roles in the host system have their own permissions. Never add clinical roles to an existing user for a demonstration on a shared clinical site. The binding, identity, clinical fixtures and local visit policy belong solely in the isolated installation.

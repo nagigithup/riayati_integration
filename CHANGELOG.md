@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.0 · 2026-12-19
+
+- Added a separate synthetic-only clinical training gate, scoped Healthcare fixture, twelve internal sections and three result revisions.
+- Added ORU R01 for a single vital sign to the existing simulator, history, preview and bilingual monitor. No clinical transport. Migrate the message and profile metadata and clear Desk cache.
+
 ## 0.3.0 · 2026-12-19
 
 - Added a synthetic-only ADT A04 and A08 builder, field findings, manual queue, simulated responses and bounded retries.

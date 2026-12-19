@@ -65,8 +65,9 @@ frappe.pages["riayati-message-monitor"].on_page_load = function (wrapper) {
 	);
 	const to = field("to_date", __("To date"), "Date", frappe.datetime.get_today());
 	const event = field("event", __("Message type"), "Select", "", [
-		{ value: "", label: __("All ADT events") },
+		{ value: "", label: __("All message types") },
 		...events,
+		{ value: "R01", label: __("R01 · Vital results") },
 	]);
 	const status = field("status", __("Message status"), "Select", "", []);
 	const state = (value) => options.states.find((x) => x.value === value)?.label || value;
@@ -129,7 +130,7 @@ frappe.pages["riayati-message-monitor"].on_page_load = function (wrapper) {
 					fieldtype: "Select",
 					label: __("ADT event"),
 					options: events,
-					default: event.get_value() || "A04",
+					default: event.get_value() === "A08" ? "A08" : "A04",
 					reqd: 1,
 				},
 				{
@@ -245,13 +246,100 @@ frappe.pages["riayati-message-monitor"].on_page_load = function (wrapper) {
 			if (ticket === selection) panel.text(unavailable());
 		}
 	}
+	async function clinical(key) {
+		const view = new frappe.ui.Dialog({
+			title: __("Clinical results"),
+			size: "large",
+			fields: [
+				{ fieldname: "series", fieldtype: "Int", label: __("Synthetic series"), default: 1 },
+				{ fieldname: "body", fieldtype: "HTML" },
+			],
+		});
+		dialog = view;
+		const body = view.fields_dict.body.$wrapper.addClass("ryt-sim");
+		let request = 0;
+		const load = async (version = 0) => {
+			const ticket = ++request;
+			const series = view.get_value("series");
+			if (!series) return body.text(__("Choose a series from 1 to 9999."));
+			const args = { facility: key, series };
+			body.empty();
+			try {
+				const data = await frappe.xcall("riayati_integration.clinical.api.review", {
+					...args, version,
+				});
+				if (ticket !== request || dialog !== view) return;
+				add(body, "strong", __("LOCAL DEMONSTRATION — SYNTHETIC DATA"));
+				add(body, "p", __("Only the heart rate uses ORU R01. Other sections are internal examples."), "text-muted");
+				const bar = add(body, "div", "", "rs-actions");
+				for (const revision of data.versions)
+					button(bar, revision.version + " · " + revision.status, () => load(revision.version));
+				add(body, "h5", data.selected ? __("Document version {0}", [data.selected]) : __("Preliminary preview"));
+				if (data.selected) {
+					const message = data.versions[data.selected - 1].message;
+					button(bar, __("Preview HL7"), async () => {
+						try {
+							const result = await call("service.preview", { facility: key, message });
+							if (ticket === request && dialog === view)
+								wire.empty().text(result.wire.replaceAll("\r", "\n")).show();
+						} catch {
+							wire.hide().empty();
+						}
+					});
+				}
+				const wire = add(body, "pre", "").attr("dir", "ltr").hide();
+				if (data.next_status)
+					button(bar, __("Generate and simulate · {0}", [data.next_status]), async function () {
+						$(this).prop("disabled", true);
+						try {
+							const item = await frappe.xcall("riayati_integration.clinical.api.generate", {
+								...args, version: data.versions.length + 1,
+							});
+							if (ticket !== request || dialog !== view) return;
+							frappe.show_alert(state(item.status));
+							await load();
+						} catch {
+							if (ticket === request) body.text(unavailable());
+						}
+					}, "btn-primary");
+				for (const row of data.rows) {
+					const line = add(body, "div", "", "rs-clinical");
+					add(line, "strong", row.label);
+					const values = add(line, "span", "");
+					for (const item of [row.value, row.status, row.order].filter(Boolean)) {
+						if (values.children().length) values.append(" · ");
+						add(values, "bdi", item);
+					}
+					add(line, "small", row.projection, "text-muted");
+					if (row.mapping)
+						add(line, "code", [row.mapping.system, row.mapping.edition, row.mapping.code, row.mapping.version].join(" · "));
+				}
+			} catch {
+				if (ticket === request) body.text(unavailable());
+			}
+		};
+		await view.set_value("series", 1);
+		view.fields_dict.series.df.onchange = () => load();
+		view.onhide = () => {
+			request++;
+			body.empty();
+			if (dialog === view) {
+				dialog = null;
+				refresh();
+			}
+		};
+		view.show();
+		await load();
+	}
 	function render(data, selected) {
 		output.empty();
+		if (data.clinical)
+			button(tools, __("Clinical results"), () => clinical(current()), "rs-demo-tools btn-default");
 		if (data.reset_allowed) {
 			const key = current();
 			const id = generation;
 			const controls = add(tools, "div", "", "rs-actions rs-demo-tools");
-			if (data.active_run)
+			if (data.active_run && event.get_value() !== "R01")
 				button(controls, demoOnly ? __("Show all runs") : __("Current demo"), () => {
 					demoOnly = !demoOnly;
 					refresh();
@@ -329,7 +417,7 @@ frappe.pages["riayati-message-monitor"].on_page_load = function (wrapper) {
 				event: event.get_value() || "",
 				status: status.get_value() || "",
 				start,
-				demo_only: Number(demoOnly),
+				demo_only: Number(demoOnly && event.get_value() !== "R01"),
 			});
 			if (generation === id) render(data, selected);
 		} catch {

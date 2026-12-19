@@ -1,5 +1,7 @@
 # Offline HL7 engine · 0.3.0
 
+This page describes the original ADT cases. The separately enabled [clinical exercise](CLINICAL.md) uses pinned synthetic Healthcare fixtures and adds ORU R01.
+
 [العربية](HL7_AR.md) · [Versioned register and field matrix](MESSAGE_SPEC.md) · [Requirements](REQUIREMENTS.md)
 
 Follow the [presentation guide](DEMO.md) to rehearse the six examples. The monitor labels every session **OFFLINE SIMULATION MODE**. A simulated acceptance has no external effect. No clinical system, live service, credentials, listener, worker or sandbox is involved.

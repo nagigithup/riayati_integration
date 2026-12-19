@@ -115,3 +115,10 @@
 		min-height: 38px;
 	}
 }
+.ryt-sim .rs-clinical {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+	gap: 6px;
+	padding-block: 10px;
+	border-bottom: var(--rs-border);
+}

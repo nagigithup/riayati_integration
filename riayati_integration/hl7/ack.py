@@ -34,7 +34,7 @@ def receive(raw: str, event: str, control: str) -> Outcome:
         return malformed
     header, msa = rows[:2]
     if (
-        event not in EVENTS
+        event not in (*EVENTS, "R01")
         or len(header) != 12
         or header[:3] != ["MSH", DELIMITERS, "SIMULATOR"]
         or any(header[i] for i in (3, 4, 5, 7))
@@ -66,6 +66,8 @@ def simulate(wire, scenario, attempt, at):
     if len(header) != 18 or header[:3] != ["MSH", DELIMITERS, "OFFLINE"] or header[10:12] != ["T", "2.5.1"]:
         return Outcome("malformed")
     event = next((e for e in EVENTS if header[8] == f"ADT^{e}^ADT_A01"), None)
+    if header[8] == "ORU^R01^ORU_R01":
+        event = "R01"
     if not event or not re.fullmatch(r"[A-Z0-9]{1,20}", header[9]):
         return Outcome("malformed")
     control = header[9]

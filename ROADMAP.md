@@ -16,6 +16,10 @@ The optional provider contract supports a single saved visit, practitioner and f
 
 The [offline message engine](HL7.md) exercises two documented outpatient events using generated examples. Its isolated queue records validation, simulation, failure and manual retry decisions. The [profile register](MESSAGE_SPEC.md) tracks field limits and contradictions. The [demonstration](DEMO.md) covers six cases. Verification included fresh installation, upgrades, role and facility checks, ledger reconciliation and two independent HL7 parsers.
 
+## 0.4.0 · Clinical training
+
+The [clinical exercise](CLINICAL.md) generates a bounded vital ORU. Laboratory, imaging and other document models remain local while ordering, reporting and template profiles are confirmed.
+
 ## Decisions before any connectivity
 
 Confirm the facility profile, applicable security controls, consent and exception procedures, identity correction and reversal rules, accepted editions and terminology rights. Resolve dental numbering and clinical requirements. Establish audit review, retention and independent protection. Assess loading on high-volume cohorts and obtain operational sign-off.
