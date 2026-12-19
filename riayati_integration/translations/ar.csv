@@ -61,3 +61,226 @@ Riayati Integration,تكامل رعايتي
 Riayati Manager,مدير رعايتي
 Riayati Reviewer,مراجع رعايتي
 Home,الرئيسية
+Riayati Administrator,مسؤول إعدادات رعايتي
+Riayati Access Log,سجل الوصول إلى رعايتي
+Riayati Code Mapping,ربط رموز رعايتي
+Riayati Code System,نظام ترميز رعايتي
+Riayati Dashboard,لوحة متابعة رعايتي
+Riayati Encounter Assignment,إسناد زيارة رعايتي
+Riayati Facility Access,صلاحيات منشآت رعايتي
+Riayati Findings,نتائج مراجعة رعايتي
+Riayati Identity Event,حدث هوية رعايتي
+Riayati Patient Consent,موافقة مريض رعايتي
+A primary identity already exists for this patient at this facility.,لهذا المريض هوية أساسية في هذه المنشأة بالفعل.
+Access decision,قرار الوصول
+Access level,مستوى الصلاحية
+Action,الإجراء
+Active authorization today,تصريح ساري اليوم
+Actor,المستخدم المنفذ
+All checks,جميع الفحوص
+Allergies,الحساسيات
+Allergy,الحساسية
+Allergy review,مراجعة الحساسية
+An existing record binds this encounter to a different facility.,يربط سجل قائم هذه الزيارة بمنشأة أخرى.
+An issuer is required for this identifier.,جهة الإصدار مطلوبة لهذا المعرّف.
+Approved,معتمد
+Assessing local records…,جارٍ تقييم السجلات المحلية…
+Assign the matching Riayati role before enabling access.,عيّن دور رعايتي المناسب قبل تفعيل الوصول.
+"Authorization requires an active practitioner, enabled user and current license.",يتطلب التصريح ممارساً نشطاً وحساباً مفعّلاً وترخيصاً سارياً.
+Birth order,ترتيب الولادة
+Blocking,مانعة
+CDT,ترميز طب الأسنان (CDT)
+CPT,ترميز الإجراءات الطبية (CPT)
+Caregiver viewing,اطلاع مقدم الرعاية
+Changed fields,الحقول المعدّلة
+Check,الفحص
+Choose valid dates.,اختر تواريخ صحيحة.
+Clear verification before correcting an identity.,ألغِ التحقق قبل تصحيح الهوية.
+Clinical notes,الملاحظات السريرية
+Code system,نظام الترميز
+Confirm usage rights before enabling a code system.,أكّد حقوق الاستخدام قبل تفعيل نظام الترميز.
+Confirm usage rights before entering mappings.,أكّد حقوق الاستخدام قبل إدخال روابط الرموز.
+Confirmed externally,مؤكد خارج التطبيق
+Consent,الموافقة
+Consent check,فحص الموافقة
+Consent history,سجل قرارات الموافقة
+Consent purpose,غرض الموافقة
+Consent scope,نطاق الموافقة
+Consent status by encounter,حالة الموافقة حسب الزيارة
+Correction or review reason code,رمز سبب التصحيح أو المراجعة
+DOH Drug Code,رمز دواء دائرة الصحة
+Decision,القرار
+Decision maker,صاحب القرار
+Declined,مرفوضة
+Dental assessment,تقييم الأسنان
+Dental finding,ملاحظة سنية
+Dental procedure,إجراء أسنان
+Dental procedures,إجراءات الأسنان
+Diagnosis,التشخيص
+Digital,رقمي
+Duplicate identity groups: {0} · Visits without mapping: {1},مجموعات الهويات المكررة: {0} · الزيارات بلا ربط: {1}
+Edit the existing facility grant for this user.,عدّل صلاحية المنشأة الحالية لهذا المستخدم.
+Edition,الإصدار
+Effective from,تاريخ السريان
+Emergency,طوارئ
+Enable local dental adapter,تفعيل موصّل الأسنان المحلي
+Enable this edition before approving mappings.,فعّل هذا الإصدار قبل اعتماد ربط الرموز.
+Enabled,مفعّل
+Encounter date,تاريخ الزيارة
+Encounter information,معلومات الزيارة
+Encounters,الزيارات
+Enter a correction or review reason code.,أدخل رمز سبب التصحيح أو المراجعة.
+Event type,نوع الحدث
+Expired,منتهية الصلاحية
+Expires on,تاريخ انتهاء الصلاحية
+Facility display name,اسم عرض المنشأة
+Facility identification,تعريف المنشأة
+From date,من تاريخ
+Granted,ممنوحة
+Guardian,ولي الأمر
+Guardian or representative reference,مرجع ولي الأمر أو الممثل
+ICD,التصنيف الدولي للأمراض (ICD)
+ICD-10-CM,التصنيف الدولي للأمراض (ICD-10-CM)
+Identity circumstances,ظروف الهوية
+Informational,للعلم
+Internal offline checks only. These results do not establish MOHAP compliance.,فحوص محلية داخلية فقط. لا تثبت هذه النتائج الامتثال لمتطلبات وزارة الصحة ووقاية المجتمع.
+Internal record reference,مرجع السجل الداخلي
+LOINC,رموز الملاحظات السريرية (LOINC)
+Laboratory,المختبر
+Local consent policy,سياسة الموافقة المحلية
+Local document reference,مرجع المستند المحلي
+Local key,المفتاح المحلي
+Local review,المراجعة المحلية
+Local severity when a check fails,درجة الخطورة المحلية عند عدم اجتياز الفحص
+Manager,مدير
+Manual issues,ملاحظات يدوية
+Mapped checks among assessed checks,الفحوص المرتبطة برموز من الفحوص المقيّمة
+Mapping version,إصدار الربط
+Maternal identity,هوية الأم
+Medication,الدواء
+Medication identifier,معرّف الدواء
+Medication review,مراجعة الأدوية
+Medications,الأدوية
+Meets local decision policy,يستوفي سياسة القرار المحلية
+Merge review,مراجعة الدمج
+Needs review,يحتاج إلى مراجعة
+New identity type,نوع الهوية الجديد
+Newborn,حديث الولادة
+None,لا يوجد
+None known,لا توجد حساسية معروفة
+None reported,لم يُبلّغ عن أي منها
+Not applicable,لا ينطبق
+Off,معطل
+Only findings you are authorized to open are shown.,تظهر فقط النتائج المصرح لك بفتحها.
+Optional dental integration,تكامل الأسنان الاختياري
+Other,أخرى
+Outstanding issues by severity,الملاحظات المفتوحة حسب درجة الخطورة
+Paper,ورقي
+Passed,اجتاز الفحص
+Patient context,حالة المريض
+Patient demographics,البيانات الديموغرافية للمريض
+Patient identity,هوية المريض
+Practitioner credentials,مؤهلات الممارس وترخيصه
+Practitioners,الممارسون
+Previous decision,القرار السابق
+Previous identity type,نوع الهوية السابق
+Procedure,الإجراء الطبي
+Procedure review,مراجعة الإجراءات الطبية
+Procedures,الإجراءات الطبية
+Proposed,مقترح
+Provide a different identity and a review reason code.,حدّد هوية مختلفة ورمز سبب المراجعة.
+Provide a local guardian or representative reference.,أدخل مرجعاً محلياً لولي الأمر أو الممثل.
+Readiness by check,الجاهزية حسب الفحص
+Reason code,رمز السبب
+Record decision,توثيق القرار
+Record new decision,تسجيل قرار جديد
+Recorded,مسجّل
+Recorded at,وقت التسجيل
+Recorded by,سجّله
+Refresh,تحديث
+Rejected,مرفوض
+Related identity,الهوية المرتبطة
+Remove existing Riayati document shares before applying facility permissions.,ألغِ مشاركات مستندات رعايتي القائمة قبل تطبيق صلاحيات المنشأة.
+Representation and evidence,التمثيل والإثبات
+Representative,الممثل
+Require a visit-specific decision,اشتراط قرار خاص بالزيارة
+Require evidence reference,اشتراط مرجع إثبات
+Require grant,اشتراط الموافقة الصريحة
+Resource type,نوع المورد
+Review unavailable. Check your access and filters.,المراجعة غير متاحة. تحقق من صلاحياتك وعوامل التصفية.
+Reviewer,مراجع
+SNOMED CT,المصطلحات السريرية (SNOMED CT)
+Select a facility first.,اختر منشأة أولاً.
+Severity,درجة الخطورة
+Source publisher,ناشر المصدر
+Standard,اعتيادي
+Submitted and consistently mapped,زيارات معتمدة ومربوطة بشكل متسق
+Supporting documentation,المستندات الداعمة
+Target code,الرمز المستهدف
+Terminology,المصطلحات
+The end date precedes the start date.,تاريخ الانتهاء يسبق تاريخ البدء.
+This edition already exists at this facility.,هذا الإصدار موجود بالفعل في هذه المنشأة.
+This mapping version already exists.,إصدار الربط هذا موجود بالفعل.
+To date,إلى تاريخ
+UAE Drug List,قائمة الأدوية الإماراتية
+UCUM,الرمز الموحد لوحدات القياس (UCUM)
+Unassessed,غير مقيّم
+Unconfirmed,غير مؤكد
+Unidentified,مجهول الهوية
+Unit,الوحدة
+Unknown,غير معروف
+Unverified,غير متحقق منه
+Unverified includes unsettled rules or ambiguous evidence. Unassessed includes disabled checks and inaccessible sources.,تشمل النتائج غير المتحقق منها القواعد غير المحسومة والأدلة الملتبسة. وتشمل النتائج غير المقيّمة الفحوص المعطلة والمصادر غير المتاحة.
+Usage rights confirmed,تم تأكيد حقوق الاستخدام
+Use a document type and an opaque local reference.,استخدم نوع المستند ومرجعاً محلياً لا يكشف أي معلومات شخصية.
+"Use a reference to a protected local archive. Do not enter a name, file URL or clinical text.",استخدم مرجعاً لأرشيف محلي محمي. لا تُدخل اسماً أو رابط ملف أو نصاً سريرياً.
+User,المستخدم
+Verified identities,الهويات المتحقق منها
+View findings,عرض النتائج
+Visit evidence,توثيق الزيارة
+Visitor,زائر
+Vital sign,علامة حيوية
+Vital signs,العلامات الحيوية
+Warning,تحذير
+Withdrawn,مسحوبة
+You do not have access to this Riayati operation.,ليست لديك صلاحية تنفيذ هذه العملية في رعايتي.
+{0} encounters,عدد الزيارات {0}
+{0} of {1},{0} من {1}
+Allowed,مسموح
+Denied,مرفوض
+Permission,الصلاحية
+Request,طلب
+Read,قراءة
+Write,كتابة
+Update,تعديل
+Create,إنشاء
+List,قائمة
+Preview,معاينة
+Select,اختيار
+Delete,حذف
+Share,مشاركة
+Attach,إرفاق
+Link,ربط
+Findings,النتائج
+Readiness,الجاهزية
+Dental,الأسنان
+Created,تم الإنشاء
+Corrected,تم التصحيح
+Local allergy keys,مفاتيح الحساسية المحلية
+Enter one local key per line for this visit. Omit clinical text.,أدخل مفتاحاً محلياً واحداً في كل سطر لهذه الزيارة دون نصوص سريرية.
+Provide local allergy keys for this visit.,أدخل مفاتيح الحساسية المحلية لهذه الزيارة.
+Suggested review,المراجعة المقترحة
+"Review names, birth date, sex, identity verification and duplicate flags.",راجع الأسماء وتاريخ الميلاد والجنس والتحقق من الهوية ومؤشرات التكرار.
+"Check practitioner status, user access and license validity today.",تحقق من حالة الممارس وصلاحية المستخدم وسريان الترخيص اليوم.
+"Review company, facility license and MRN authority.",راجع الشركة وترخيص المنشأة وجهة إصدار رقم الملف الطبي.
+"Check submission, date and links to the correct identity and practitioner.",تحقق من اعتماد الزيارة وتاريخها وربطها بالهوية والممارس الصحيحين.
+Check diagnoses and approved mappings for the encounter date.,تحقق من التشخيصات والروابط المعتمدة في تاريخ الزيارة.
+Review visible vital signs linked to this encounter.,راجع العلامات الحيوية المتاحة المرتبطة بهذه الزيارة.
+Review visit allergy keys and their mappings.,راجع مفاتيح الحساسية للزيارة وربطها بالرموز.
+"Check medication keys, review status and approved mappings.",تحقق من مفاتيح الأدوية وحالة المراجعة والروابط المعتمدة.
+"Check procedure keys, review status and approved mappings.",تحقق من مفاتيح الإجراءات وحالة المراجعة والروابط المعتمدة.
+Review the encounter comment and visible linked clinical notes.,راجع تعليق الزيارة والملاحظات السريرية المرتبطة المتاحة.
+"Check purpose, scope, decision, dates and evidence against local policy.",تحقق من الغرض والنطاق والقرار والتواريخ والإثباتات وفق السياسة المحلية.
+"Review tooth, surface, treatment status and dental mappings.",راجع السن والسطح وحالة العلاج وربط رموز الأسنان.
+"Check rule settings, source access and available visit evidence.",تحقق من إعدادات القاعدة وإمكانية الوصول للمصدر والأدلة المتاحة للزيارة.
+Review the open manual issue.,راجع الملاحظة اليدوية المفتوحة.

@@ -9,65 +9,115 @@
   },
   {
    "role": "Riayati Reviewer"
+  },
+  {
+   "role": "Riayati Administrator"
   }
  ],
- "content": "[{\"id\": \"item0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Riayati Readiness\", \"col\": 4}}, {\"id\": \"item1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Riayati Settings\", \"col\": 4}}, {\"id\": \"item2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Riayati Facility Mapping\", \"col\": 4}}, {\"id\": \"item3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Riayati Practitioner Mapping\", \"col\": 4}}, {\"id\": \"item4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Riayati Patient Identity\", \"col\": 4}}, {\"id\": \"item5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Riayati Visit Mapping\", \"col\": 4}}, {\"id\": \"item6\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Riayati Readiness Issue\", \"col\": 4}}]",
+ "content": "[{\"id\": \"item0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Riayati Dashboard\", \"col\": 4}}, {\"id\": \"item1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Riayati Readiness\", \"col\": 4}}, {\"id\": \"item2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Riayati Findings\", \"col\": 4}}, {\"id\": \"item3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Riayati Facility Mapping\", \"col\": 4}}, {\"id\": \"item4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Riayati Practitioner Mapping\", \"col\": 4}}, {\"id\": \"item5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Riayati Patient Identity\", \"col\": 4}}, {\"id\": \"item6\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Riayati Identity Event\", \"col\": 4}}, {\"id\": \"item7\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Riayati Encounter Assignment\", \"col\": 4}}, {\"id\": \"item8\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Riayati Visit Mapping\", \"col\": 4}}, {\"id\": \"item9\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Riayati Patient Consent\", \"col\": 4}}, {\"id\": \"item10\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Riayati Readiness Issue\", \"col\": 4}}, {\"id\": \"item11\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Riayati Code System\", \"col\": 4}}, {\"id\": \"item12\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Riayati Code Mapping\", \"col\": 4}}, {\"id\": \"item13\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Riayati Settings\", \"col\": 4}}, {\"id\": \"item14\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Riayati Facility Access\", \"col\": 4}}, {\"id\": \"item15\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Riayati Access Log\", \"col\": 4}}]",
  "shortcuts": [
+  {
+   "label": "Riayati Dashboard",
+   "link_to": "riayati-dashboard",
+   "type": "Page"
+  },
   {
    "label": "Riayati Readiness",
    "link_to": "Riayati Readiness",
    "type": "Report",
-   "doc_view": "List",
    "is_query_report": 1,
    "report_ref_doctype": "Riayati Facility Mapping"
   },
   {
-   "label": "Riayati Settings",
-   "link_to": "Riayati Settings",
-   "type": "DocType",
-   "doc_view": "List",
-   "is_query_report": 0
+   "label": "Riayati Findings",
+   "link_to": "Riayati Findings",
+   "type": "Report",
+   "is_query_report": 1,
+   "report_ref_doctype": "Riayati Facility Mapping"
   },
   {
    "label": "Riayati Facility Mapping",
    "link_to": "Riayati Facility Mapping",
    "type": "DocType",
-   "doc_view": "List",
-   "is_query_report": 0
+   "doc_view": "List"
   },
   {
    "label": "Riayati Practitioner Mapping",
    "link_to": "Riayati Practitioner Mapping",
    "type": "DocType",
-   "doc_view": "List",
-   "is_query_report": 0
+   "doc_view": "List"
   },
   {
    "label": "Riayati Patient Identity",
    "link_to": "Riayati Patient Identity",
    "type": "DocType",
-   "doc_view": "List",
-   "is_query_report": 0
+   "doc_view": "List"
+  },
+  {
+   "label": "Riayati Identity Event",
+   "link_to": "Riayati Identity Event",
+   "type": "DocType",
+   "doc_view": "List"
+  },
+  {
+   "label": "Riayati Encounter Assignment",
+   "link_to": "Riayati Encounter Assignment",
+   "type": "DocType",
+   "doc_view": "List"
   },
   {
    "label": "Riayati Visit Mapping",
    "link_to": "Riayati Visit Mapping",
    "type": "DocType",
-   "doc_view": "List",
-   "is_query_report": 0
+   "doc_view": "List"
+  },
+  {
+   "label": "Riayati Patient Consent",
+   "link_to": "Riayati Patient Consent",
+   "type": "DocType",
+   "doc_view": "List"
   },
   {
    "label": "Riayati Readiness Issue",
    "link_to": "Riayati Readiness Issue",
    "type": "DocType",
-   "doc_view": "List",
-   "is_query_report": 0
+   "doc_view": "List"
+  },
+  {
+   "label": "Riayati Code System",
+   "link_to": "Riayati Code System",
+   "type": "DocType",
+   "doc_view": "List"
+  },
+  {
+   "label": "Riayati Code Mapping",
+   "link_to": "Riayati Code Mapping",
+   "type": "DocType",
+   "doc_view": "List"
+  },
+  {
+   "label": "Riayati Settings",
+   "link_to": "Riayati Settings",
+   "type": "DocType",
+   "doc_view": "List"
+  },
+  {
+   "label": "Riayati Facility Access",
+   "link_to": "Riayati Facility Access",
+   "type": "DocType",
+   "doc_view": "List"
+  },
+  {
+   "label": "Riayati Access Log",
+   "link_to": "Riayati Access Log",
+   "type": "DocType",
+   "doc_view": "List"
   }
  ],
  "icon": "healthcare",
  "name": "Riayati",
  "module": "Riayati",
  "owner": "Administrator",
- "modified": "2026-12-19 00:00:00.000000",
+ "modified": "2026-12-19 20:10:00.000000",
  "app": "riayati_integration"
 }

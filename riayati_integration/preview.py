@@ -1,24 +1,28 @@
-"""Local, non-whitelisted mapping check. Never builds a wire message."""
+"""Manager-only local mapping preview."""
 
 import frappe
 from frappe.utils import today
 
-from .base import linked, require
+from . import access as acl
+from .base import require
 from .rules import active
 
 
 def check_visit(mapping_name):
-    frappe.only_for("Riayati Manager")
-    settings = frappe.get_single("Riayati Settings")
-    require(settings.review_enabled)
-    mapping = linked("Riayati Visit Mapping", mapping_name)
-    require(mapping.facility == settings.default_facility)
-    visit = linked("Patient Encounter", mapping.encounter)
-    provider = linked("Riayati Practitioner Mapping", mapping.provider)
-    identity = linked("Riayati Patient Identity", mapping.identity)
-    facility = linked("Riayati Facility Mapping", mapping.facility)
-    patient = linked("Patient", identity.patient)
-    practitioner = linked("Healthcare Practitioner", provider.practitioner)
+    if not isinstance(mapping_name, str):
+        acl.deny(acl.VISIT)
+    facility_id = frappe.db.get_value(acl.VISIT, mapping_name, "facility")
+    acl.authorize(facility_id, kind=acl.VISIT, action="Preview")
+    settings = frappe.get_single(acl.SETTINGS)
+    require(settings.review_enabled and settings.default_facility == facility_id)
+    mapping = acl.linked(acl.VISIT, mapping_name, facility_id)
+    facility = acl.linked(acl.FACILITY, facility_id)
+    acl.source_scope(facility, "Patient Encounter", mapping.encounter)
+    visit = acl.linked("Patient Encounter", mapping.encounter)
+    provider = acl.linked(acl.PROVIDER, mapping.provider, facility_id)
+    identity = acl.linked(acl.IDENTITY, mapping.identity, facility_id)
+    patient = acl.linked("Patient", identity.patient)
+    practitioner = acl.linked("Healthcare Practitioner", provider.practitioner)
     return {
         "same_facility": mapping.facility == provider.facility == identity.facility
         and visit.company == facility.company,

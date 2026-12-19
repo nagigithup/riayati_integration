@@ -40,7 +40,7 @@ def identity(facility, person, mrn, **kw):
         facility=facility.name,
         patient=person.name,
         mrn=mrn,
-        nationality="United Arab Emirates",
+        nationality=kw.pop("nationality", "United Arab Emirates"),
         **(fields | kw),
     )
 
@@ -94,8 +94,10 @@ class TestIntegration(unittest.TestCase):
             row.save()
         self.assertEqual(str(person.reload().modified), str(source))
         with self.assertRaises(frappe.ValidationError):
-            identity(self.a, person, "TEST-003", id_kind="Exception", exception_reason="TEST")
-        exc = identity(self.a, person, "TEST-004", id_kind="Exception", exception_reason="TEST", verified=0)
+            identity(self.a, patient("Invalid"), "TEST-003", id_kind="Exception", exception_reason="TEST")
+        exc = identity(
+            self.a, patient("Exception"), "TEST-004", id_kind="Exception", exception_reason="TEST", verified=0
+        )
         self.assertFalse(exc.identifier)
 
     def test_duplicate_and_facility_scope(self):
@@ -153,10 +155,10 @@ class TestIntegration(unittest.TestCase):
         )
         source = visit.modified
         fields = dict(facility=self.a.name, encounter=visit.name, visit_id="TEST-V", provider=mapping.name)
-        for row in (wrong, other):
-            with self.assertRaises(frappe.ValidationError):
+        for row, error in ((wrong, frappe.ValidationError), (other, frappe.PermissionError)):
+            with self.assertRaises(error):
                 insert("Riayati Visit Mapping", identity=row.name, **fields)
-        with self.assertRaises(frappe.ValidationError):
+        with self.assertRaises(frappe.PermissionError):
             insert(
                 "Riayati Readiness Issue",
                 facility=self.b.name,
@@ -190,18 +192,24 @@ class TestIntegration(unittest.TestCase):
         reviewer = user("reviewer", "Riayati Reviewer")
         outsider = user("other", "Employee")
         record = identity(self.a, patient("Private"), "TEST-MRN")
+        for account, level in ((manager, "Manager"), (reviewer, "Reviewer")):
+            insert(
+                "Riayati Facility Access", user=account, access_level=level, facility=self.a.name, enabled=1
+            )
         for account in (manager, reviewer):
             frappe.set_user(account)
             # A Desk request has a single user. Reset request-scoped app and permission caches.
             frappe.local.request_cache.clear()
             self.assertTrue(frappe.db.exists("Sidebar", "Riayati"))
             self.assertIn("/desk/riayati", [app["route"] for app in get_apps()])
-            self.assertTrue(frappe.has_permission("Riayati Settings", "read"))
-            self.assertEqual(bool(frappe.has_permission("Riayati Settings", "write")), account == manager)
+            self.assertFalse(frappe.has_permission("Riayati Settings", "read"))
+            self.assertFalse(frappe.has_permission("Riayati Settings", "write"))
             page = desktop.get_desktop_page(json.dumps(dict(name="Riayati", title="Riayati", public=1)))
             links = {i["link_to"] for i in page["shortcuts"]["items"]}
             self.assertIn("Riayati Readiness", links)
-            self.assertIn("Riayati Settings", links)
+            self.assertNotIn("Riayati Settings", links)
+            with self.assertRaises(frappe.PermissionError):
+                execute({"facility": self.b.name})
             self.assertEqual("Riayati Patient Identity" in links, account == manager)
             rows = query_report.run("Riayati Readiness", filters={})["result"]
             self.assertEqual(len(rows), 8)
@@ -234,7 +242,7 @@ class TestIntegration(unittest.TestCase):
             self.assertEqual(frappe._("Riayati Readiness", lang=lang), expected)
 
 
-if __name__ == "__main__":
+def run():
     site = sys.argv.pop(1)
     if not site.endswith(".localhost") or "/" in site:
         raise SystemExit("Use a local test site")
@@ -259,3 +267,7 @@ if __name__ == "__main__":
             unittest.main()
         finally:
             frappe.destroy()
+
+
+if __name__ == "__main__":
+    run()

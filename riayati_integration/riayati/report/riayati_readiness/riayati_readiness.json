@@ -16,5 +16,7 @@
  "name": "Riayati Readiness",
  "module": "Riayati",
  "owner": "Administrator",
- "modified": "2026-12-19 00:00:00.000000"
+ "modified": "2026-12-19 20:10:00.000000",
+ "prepared_report": 0,
+ "disable_prepared_report_automation": 1
 }

@@ -47,17 +47,26 @@
    "options": "Open\nResolved",
    "default": "Open",
    "in_list_view": 1
+  },
+  {
+   "fieldname": "severity",
+   "label": "Severity",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "options": "Blocking\nWarning\nInformational\nUnverified",
+   "default": "Warning"
   }
  ],
  "field_order": [
   "facility",
   "encounter",
   "category",
-  "resolution"
+  "resolution",
+  "severity"
  ],
  "allow_rename": 0,
  "name": "Riayati Readiness Issue",
  "module": "Riayati",
  "owner": "Administrator",
- "modified": "2026-12-19 00:00:00.000000"
+ "modified": "2026-12-19 20:10:00.000000"
 }

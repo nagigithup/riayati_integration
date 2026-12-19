@@ -1,0 +1,99 @@
+{
+ "doctype": "DocType",
+ "name": "Riayati Identity Event",
+ "module": "Riayati",
+ "autoname": "hash",
+ "fields": [
+  {
+   "fieldname": "facility",
+   "label": "Facility",
+   "fieldtype": "Link",
+   "reqd": 1,
+   "in_list_view": 1,
+   "search_index": 1,
+   "options": "Riayati Facility Mapping"
+  },
+  {
+   "fieldname": "identity",
+   "label": "Identity",
+   "fieldtype": "Link",
+   "reqd": 1,
+   "search_index": 1,
+   "options": "Riayati Patient Identity"
+  },
+  {
+   "fieldname": "related_identity",
+   "label": "Related identity",
+   "fieldtype": "Link",
+   "options": "Riayati Patient Identity"
+  },
+  {
+   "fieldname": "event_type",
+   "label": "Event type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "options": "Created\nCorrected\nVerified\nMerge review"
+  },
+  {
+   "fieldname": "old_kind",
+   "label": "Previous identity type",
+   "fieldtype": "Select",
+   "options": "Emirates ID\nPassport\nGCC\nException"
+  },
+  {
+   "fieldname": "new_kind",
+   "label": "New identity type",
+   "fieldtype": "Select",
+   "options": "Emirates ID\nPassport\nGCC\nException"
+  },
+  {
+   "fieldname": "reason_code",
+   "label": "Reason code",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "merge_state",
+   "label": "Merge review",
+   "fieldtype": "Select",
+   "options": "None\nProposed\nRejected\nConfirmed externally"
+  },
+  {
+   "fieldname": "recorded_by",
+   "label": "Recorded by",
+   "fieldtype": "Link",
+   "read_only": 1,
+   "no_copy": 1,
+   "options": "User"
+  },
+  {
+   "fieldname": "recorded_at",
+   "label": "Recorded at",
+   "fieldtype": "Datetime",
+   "read_only": 1,
+   "no_copy": 1,
+   "in_list_view": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "Riayati Manager",
+   "read": 1
+  }
+ ],
+ "sort_field": "recorded_at",
+ "sort_order": "DESC",
+ "field_order": [
+  "facility",
+  "identity",
+  "related_identity",
+  "event_type",
+  "old_kind",
+  "new_kind",
+  "reason_code",
+  "merge_state",
+  "recorded_by",
+  "recorded_at"
+ ],
+ "owner": "Administrator",
+ "modified": "2026-12-19 20:10:00.000000"
+}

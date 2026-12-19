@@ -26,7 +26,7 @@ class Offline(unittest.TestCase):
 
     def test_metadata(self):
         docs = [json.loads(p.read_text()) for p in Path("riayati_integration").rglob("*.json")]
-        self.assertEqual(sum(d["doctype"] == "DocType" for d in docs), 6)
+        self.assertEqual(sum(d["doctype"] == "DocType" for d in docs), 13)
         for doc in docs:
             if doc["doctype"] == "DocType":
                 self.assertEqual(doc["field_order"], [x["fieldname"] for x in doc["fields"]])
@@ -48,15 +48,16 @@ class Offline(unittest.TestCase):
         labels = {"Riayati", "Riayati Integration", "Riayati Manager", "Riayati Reviewer"}
         for path in root.rglob("*.json"):
             doc = json.loads(path.read_text())
-            labels.add(doc["name"])
+            labels.add(doc.get("title") or doc["name"])
             for field in doc.get("fields", []) + doc.get("items", []) + doc.get("shortcuts", []):
                 labels.add(field["label"])
                 if field.get("fieldtype") == "Select":
-                    labels.update(field["options"].splitlines())
+                    labels.update(filter(None, field["options"].splitlines()))
         for path in root.rglob("*.py"):
             for node in ast.walk(ast.parse(path.read_text())):
                 if isinstance(node, ast.Call) and getattr(node.func, "id", None) == "_":
-                    labels.add(ast.literal_eval(node.args[0]))
+                    if isinstance(node.args[0], ast.Constant):
+                        labels.add(ast.literal_eval(node.args[0]))
         self.assertFalse(labels - translations.keys())
         for key in labels:
             self.assertTrue(translations[key] and translations[key] != key)

@@ -1,10 +1,21 @@
-# Security
+# Security boundaries
 
-Version 0.1.0 is experimental and intended for isolated local testing with synthetic data. Do not use it for real patients, live credentials, clinical decisions or submissions.
+0.2.0 is intended for isolated offline development. Use synthetic data only. Isolate mail, integrations, telemetry, workers and backups independently. The app contains no transport. Keep identifiers, evidence references, small cohorts, logs and backups private.
 
-- Managers are trusted site-wide. Raw identifiers are stored in the local database. Protect files, logs and backups.
-- Reviewers see counts for the configured facility. Small groups may reveal information. Treat counts and facility references as sensitive.
-- Turning off review stops the report and preview. It leaves existing documents and manager access in place.
-- The application has no outbound transport. Independently isolate mail, notifications, integrations, telemetry and workers in the test environment.
+## Authorization
 
-Report security concerns privately to the repository owner using GitHub private vulnerability reporting when available. If unavailable, request a private contact method without describing the vulnerability in public. Provide affected versions, expected and actual behavior, and a minimal synthetic reproduction. Never send real identifiers, credentials, logs, database files or private site configuration.
+- Require a named system user, suitable Riayati role and active facility grant for review. Keep the provisioning role and the Frappe Administrator account tightly restricted. Review grants on each change in responsibility.
+- Manager access includes raw integration identifiers within the granted facility. Aggregate access may include patients without individual source-document access. Small populations can be identifiable. Authorize reviewers accordingly.
+- Native Healthcare permissions remain independent. The app guards its own queries, forms, reports, links and entry points. Review native roles, exports, custom permissions, scripts, integrations and any legacy cached reports separately. Use separate sites for organizations requiring tenant isolation.
+- The review switch leaves document access in place. Revoke grants to remove facility access. Existing shares block upgrade. Ordinary document sharing and direct attachments are denied for Riayati records. Use only opaque references to protected archives.
+- Trusted server code, database owners and infrastructure administrators can bypass Frappe permissions. Never expose unrestricted database access or generic server scripting to reviewers. A dental adapter runs trusted local code and must check the original source permissions itself.
+
+## Audit
+
+Application permission decisions include actor, time, operation, result, resource type and, where available and permitted, opaque facility and record keys. List events can span several grants. Denied events omit target identifiers. Changed records include field names only. Record no clinical payloads, patient names, MRNs, raw credentials, file URLs or narrative in logs.
+
+Repeated checks for the same target are coalesced per request. The request hook writes decisions through a separate MariaDB connection so a rollback can leave a denial trail. Changes are recorded with the document transaction. Independent decision rows may remain after a rolled-back fixture. Audit rows and identity history are server-created, with no ordinary edit or delete path. Consent and assignments are append-only.
+
+This is application-level logging. It cannot ensure delivery on process or database failure, independently detect administrator tampering, or cover arbitrary SQL, framework logs and unrelated apps. Establish monitored storage, retention, access review, backup recovery and incident handling before any operational use. See [requirements 01–04](REQUIREMENTS.md).
+
+Report security concerns privately to the repository owner using GitHub private vulnerability reporting when available. Otherwise request a private contact method without posting details publicly. Provide affected versions and a minimal synthetic reproduction. Never send real identifiers, credentials, logs, databases or private configuration.

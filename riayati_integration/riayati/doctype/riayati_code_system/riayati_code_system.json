@@ -1,0 +1,82 @@
+{
+ "doctype": "DocType",
+ "name": "Riayati Code System",
+ "module": "Riayati",
+ "autoname": "hash",
+ "fields": [
+  {
+   "fieldname": "facility",
+   "label": "Facility",
+   "fieldtype": "Link",
+   "reqd": 1,
+   "in_list_view": 1,
+   "search_index": 1,
+   "options": "Riayati Facility Mapping"
+  },
+  {
+   "fieldname": "terminology",
+   "label": "Terminology",
+   "fieldtype": "Select",
+   "reqd": 1,
+   "in_list_view": 1,
+   "options": "ICD\nICD-10-CM\nCPT\nCDT\nLOINC\nSNOMED CT\nUCUM\nUAE Drug List\nDOH Drug Code\nMedication identifier\nOther",
+   "default": "ICD"
+  },
+  {
+   "fieldname": "edition",
+   "label": "Edition",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "publisher",
+   "label": "Source publisher",
+   "fieldtype": "Data",
+   "reqd": 1
+  },
+  {
+   "fieldname": "rights_confirmed",
+   "label": "Usage rights confirmed",
+   "fieldtype": "Check",
+   "default": "0"
+  },
+  {
+   "fieldname": "enabled",
+   "label": "Enabled",
+   "fieldtype": "Check",
+   "default": "0"
+  },
+  {
+   "fieldname": "valid_from",
+   "label": "Valid from",
+   "fieldtype": "Date"
+  },
+  {
+   "fieldname": "valid_until",
+   "label": "Valid until",
+   "fieldtype": "Date"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "Riayati Manager",
+   "read": 1,
+   "create": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "terminology,edition",
+ "field_order": [
+  "facility",
+  "terminology",
+  "edition",
+  "publisher",
+  "rights_confirmed",
+  "enabled",
+  "valid_from",
+  "valid_until"
+ ],
+ "owner": "Administrator",
+ "modified": "2026-12-19 20:10:00.000000"
+}

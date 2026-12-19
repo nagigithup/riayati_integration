@@ -1,0 +1,19 @@
+{
+ "doctype": "Page",
+ "title": "Riayati Dashboard",
+ "name": "riayati-dashboard",
+ "page_name": "riayati-dashboard",
+ "module": "Riayati",
+ "roles": [
+  {
+   "role": "Riayati Manager"
+  },
+  {
+   "role": "Riayati Reviewer"
+  }
+ ],
+ "standard": "Yes",
+ "system_page": 0,
+ "owner": "Administrator",
+ "modified": "2026-12-19 20:10:00.000000"
+}

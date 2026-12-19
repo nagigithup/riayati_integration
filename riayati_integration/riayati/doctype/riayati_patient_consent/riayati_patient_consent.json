@@ -1,0 +1,167 @@
+{
+ "doctype": "DocType",
+ "name": "Riayati Patient Consent",
+ "module": "Riayati",
+ "autoname": "hash",
+ "fields": [
+  {
+   "fieldname": "facility",
+   "label": "Facility",
+   "fieldtype": "Link",
+   "reqd": 1,
+   "in_list_view": 1,
+   "search_index": 1,
+   "options": "Riayati Facility Mapping"
+  },
+  {
+   "fieldname": "identity",
+   "label": "Identity",
+   "fieldtype": "Link",
+   "reqd": 1,
+   "search_index": 1,
+   "options": "Riayati Patient Identity"
+  },
+  {
+   "fieldname": "patient",
+   "label": "Patient",
+   "fieldtype": "Link",
+   "reqd": 1,
+   "search_index": 1,
+   "options": "Patient"
+  },
+  {
+   "fieldname": "encounter",
+   "label": "Encounter",
+   "fieldtype": "Link",
+   "search_index": 1,
+   "options": "Patient Encounter"
+  },
+  {
+   "fieldname": "purpose",
+   "label": "Consent purpose",
+   "fieldtype": "Select",
+   "reqd": 1,
+   "options": "Caregiver viewing\nLocal review\nOther",
+   "default": "Caregiver viewing"
+  },
+  {
+   "fieldname": "scope",
+   "label": "Consent scope",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "default": "Local"
+  },
+  {
+   "fieldname": "status",
+   "label": "Decision",
+   "fieldtype": "Select",
+   "reqd": 1,
+   "in_list_view": 1,
+   "options": "\nGranted\nDeclined\nWithdrawn\nExpired"
+  },
+  {
+   "fieldname": "effective_from",
+   "label": "Effective from",
+   "fieldtype": "Date",
+   "reqd": 1,
+   "default": "Today"
+  },
+  {
+   "fieldname": "expires_on",
+   "label": "Expires on",
+   "fieldtype": "Date"
+  },
+  {
+   "fieldname": "representation",
+   "label": "Representation and evidence",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "represented_by",
+   "label": "Decision maker",
+   "fieldtype": "Select",
+   "reqd": 1,
+   "options": "Patient\nGuardian\nRepresentative",
+   "default": "Patient"
+  },
+  {
+   "fieldname": "representative",
+   "label": "Guardian or representative reference",
+   "fieldtype": "Data",
+   "print_hide": 1
+  },
+  {
+   "fieldname": "evidence_type",
+   "label": "Supporting documentation",
+   "fieldtype": "Select",
+   "options": "\nPaper\nDigital\nOther"
+  },
+  {
+   "fieldname": "evidence_reference",
+   "label": "Local document reference",
+   "fieldtype": "Data",
+   "print_hide": 1,
+   "description": "Use a reference to a protected local archive. Do not enter a name, file URL or clinical text."
+  },
+  {
+   "fieldname": "history",
+   "label": "Consent history",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "previous_consent",
+   "label": "Previous decision",
+   "fieldtype": "Link",
+   "read_only": 1,
+   "no_copy": 1,
+   "options": "Riayati Patient Consent"
+  },
+  {
+   "fieldname": "recorded_by",
+   "label": "Recorded by",
+   "fieldtype": "Link",
+   "read_only": 1,
+   "no_copy": 1,
+   "options": "User"
+  },
+  {
+   "fieldname": "recorded_at",
+   "label": "Recorded at",
+   "fieldtype": "Datetime",
+   "read_only": 1,
+   "no_copy": 1,
+   "in_list_view": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "Riayati Manager",
+   "read": 1,
+   "create": 1
+  }
+ ],
+ "sort_field": "recorded_at",
+ "sort_order": "DESC",
+ "field_order": [
+  "facility",
+  "identity",
+  "patient",
+  "encounter",
+  "purpose",
+  "scope",
+  "status",
+  "effective_from",
+  "expires_on",
+  "representation",
+  "represented_by",
+  "representative",
+  "evidence_type",
+  "evidence_reference",
+  "history",
+  "previous_consent",
+  "recorded_by",
+  "recorded_at"
+ ],
+ "owner": "Administrator",
+ "modified": "2026-12-19 20:10:00.000000"
+}

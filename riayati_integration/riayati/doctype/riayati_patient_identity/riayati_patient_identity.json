@@ -42,9 +42,10 @@
    "fieldname": "nationality",
    "label": "Nationality",
    "fieldtype": "Link",
-   "reqd": 1,
+   "reqd": 0,
    "unique": 0,
-   "options": "Country"
+   "options": "Country",
+   "mandatory_depends_on": "eval:doc.id_kind!='Exception'"
   },
   {
    "fieldname": "id_kind",
@@ -68,10 +69,11 @@
    "fieldname": "issuer",
    "label": "Issuer",
    "fieldtype": "Data",
-   "reqd": 1,
+   "reqd": 0,
    "unique": 0,
    "no_copy": 1,
-   "print_hide": 1
+   "print_hide": 1,
+   "mandatory_depends_on": "eval:doc.id_kind == \"Passport\" || doc.id_kind == \"GCC\""
   },
   {
    "fieldname": "exception_reason",
@@ -80,7 +82,8 @@
    "reqd": 0,
    "unique": 0,
    "no_copy": 1,
-   "print_hide": 1
+   "print_hide": 1,
+   "mandatory_depends_on": "eval:doc.id_kind == \"Exception\""
   },
   {
    "fieldname": "verified",
@@ -89,6 +92,56 @@
    "reqd": 0,
    "unique": 0,
    "in_list_view": 1
+  },
+  {
+   "fieldname": "special",
+   "label": "Identity circumstances",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "patient_context",
+   "label": "Patient context",
+   "fieldtype": "Select",
+   "reqd": 1,
+   "options": "Standard\nNewborn\nVisitor\nEmergency\nUnidentified\nOther",
+   "default": "Standard"
+  },
+  {
+   "fieldname": "mother_identity",
+   "label": "Maternal identity",
+   "fieldtype": "Link",
+   "options": "Riayati Patient Identity"
+  },
+  {
+   "fieldname": "birth_order",
+   "label": "Birth order",
+   "fieldtype": "Int",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "review",
+   "label": "Identity review",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "change_reason",
+   "label": "Correction or review reason code",
+   "fieldtype": "Data",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "merge_target",
+   "label": "Related identity",
+   "fieldtype": "Link",
+   "options": "Riayati Patient Identity"
+  },
+  {
+   "fieldname": "merge_state",
+   "label": "Merge review",
+   "fieldtype": "Select",
+   "reqd": 1,
+   "options": "None\nProposed\nRejected\nConfirmed externally",
+   "default": "None"
   }
  ],
  "field_order": [
@@ -100,11 +153,19 @@
   "identifier",
   "issuer",
   "exception_reason",
-  "verified"
+  "verified",
+  "special",
+  "patient_context",
+  "mother_identity",
+  "birth_order",
+  "review",
+  "change_reason",
+  "merge_target",
+  "merge_state"
  ],
  "allow_rename": 0,
  "name": "Riayati Patient Identity",
  "module": "Riayati",
  "owner": "Administrator",
- "modified": "2026-12-19 00:00:00.000000"
+ "modified": "2026-12-19 20:35:00.000000"
 }

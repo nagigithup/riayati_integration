@@ -1,13 +1,15 @@
 # Roadmap
 
-## Current release
+## Published 0.1.0
 
-Version 0.1.0 supports synthetic local data review only. It provides no live or sandbox connection.
+The offline foundation provides six mapping and configuration documents, manual issues, readiness counts and local preview. Existing keys and source records remain in place.
 
-## Recommended next phase
+## 0.2.0 · Offline clinical readiness
 
-Validate field definitions and identity exceptions with authorized stakeholders. Document consent, access boundaries, retention, audit requirements, licensing, interface versions and onboarding prerequisites. Review whether one Company per facility and site-wide steward roles fit the intended deployments. Define acceptance tests for corrections, cancellations, duplicate resolution and expired credentials.
+Phase 2 adds facility grants and shared-company routing, consent history, access logging, identity events, versioned coding, twelve local checks, a dental extension point and a bilingual dashboard. Review the [requirements register](REQUIREMENTS.md), permission changes and [acceptance checklist](CONTRIBUTING.md) when upgrading. Synthetic verification covers fresh installation, upgrade, repeated migrations, permission boundaries and English and Arabic Desk screens.
 
-## Later, subject to authorization
+## Decisions before any connectivity
 
-Design a separate sandbox plan using synthetic records. Agree on message profiles, acknowledgements, failure handling and replay safeguards before developing any transport. No connection, approval or certification is implied.
+Confirm the facility profile, applicable security controls, consent and exception procedures, identity correction and reversal rules, accepted editions and terminology rights. Resolve dental numbering and clinical requirements. Establish audit review, retention and independent protection. Assess loading on high-volume cohorts and obtain operational sign-off.
+
+If separately authorized, plan an isolated synthetic sandbox with agreed interface versions, acknowledgements, failure handling and replay safeguards. No transport, SSO or live connection is included.

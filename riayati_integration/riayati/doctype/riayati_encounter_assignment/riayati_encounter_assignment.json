@@ -1,0 +1,62 @@
+{
+ "doctype": "DocType",
+ "name": "Riayati Encounter Assignment",
+ "module": "Riayati",
+ "autoname": "hash",
+ "fields": [
+  {
+   "fieldname": "facility",
+   "label": "Facility",
+   "fieldtype": "Link",
+   "reqd": 1,
+   "in_list_view": 1,
+   "search_index": 1,
+   "options": "Riayati Facility Mapping"
+  },
+  {
+   "fieldname": "encounter",
+   "label": "Encounter",
+   "fieldtype": "Link",
+   "search_index": 1,
+   "options": "Patient Encounter",
+   "unique": 1,
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "recorded_by",
+   "label": "Recorded by",
+   "fieldtype": "Link",
+   "read_only": 1,
+   "no_copy": 1,
+   "options": "User"
+  },
+  {
+   "fieldname": "recorded_at",
+   "label": "Recorded at",
+   "fieldtype": "Datetime",
+   "read_only": 1,
+   "no_copy": 1,
+   "in_list_view": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "Riayati Administrator",
+   "read": 1,
+   "create": 1
+  },
+  {
+   "role": "Riayati Manager",
+   "read": 1
+  }
+ ],
+ "field_order": [
+  "facility",
+  "encounter",
+  "recorded_by",
+  "recorded_at"
+ ],
+ "owner": "Administrator",
+ "modified": "2026-12-19 20:10:00.000000"
+}

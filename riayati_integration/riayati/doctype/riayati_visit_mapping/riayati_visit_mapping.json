@@ -53,6 +53,51 @@
    "reqd": 1,
    "unique": 0,
    "options": "Riayati Practitioner Mapping"
+  },
+  {
+   "fieldname": "evidence",
+   "label": "Visit evidence",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "allergy_review",
+   "label": "Allergy review",
+   "fieldtype": "Select",
+   "reqd": 1,
+   "options": "Unassessed\nNone known\nRecorded",
+   "default": "Unassessed"
+  },
+  {
+   "fieldname": "allergy_keys",
+   "fieldtype": "Small Text",
+   "label": "Local allergy keys",
+   "description": "Enter one local key per line for this visit. Omit clinical text.",
+   "depends_on": "eval:doc.allergy_review=='Recorded'",
+   "print_hide": 1
+  },
+  {
+   "fieldname": "medication_review",
+   "label": "Medication review",
+   "fieldtype": "Select",
+   "reqd": 1,
+   "options": "Unassessed\nNone reported\nRecorded",
+   "default": "Unassessed"
+  },
+  {
+   "fieldname": "procedure_review",
+   "label": "Procedure review",
+   "fieldtype": "Select",
+   "reqd": 1,
+   "options": "Unassessed\nNone reported\nRecorded",
+   "default": "Unassessed"
+  },
+  {
+   "fieldname": "dental_review",
+   "label": "Dental assessment",
+   "fieldtype": "Select",
+   "reqd": 1,
+   "options": "Unassessed\nNot applicable\nRecorded",
+   "default": "Unassessed"
   }
  ],
  "field_order": [
@@ -60,11 +105,17 @@
   "encounter",
   "visit_id",
   "identity",
-  "provider"
+  "provider",
+  "evidence",
+  "allergy_review",
+  "allergy_keys",
+  "medication_review",
+  "procedure_review",
+  "dental_review"
  ],
  "allow_rename": 0,
  "name": "Riayati Visit Mapping",
  "module": "Riayati",
  "owner": "Administrator",
- "modified": "2026-12-19 00:00:00.000000"
+ "modified": "2026-12-19 20:35:00.000000"
 }

@@ -1,0 +1,90 @@
+{
+ "doctype": "DocType",
+ "name": "Riayati Code Mapping",
+ "module": "Riayati",
+ "autoname": "hash",
+ "fields": [
+  {
+   "fieldname": "facility",
+   "label": "Facility",
+   "fieldtype": "Link",
+   "reqd": 1,
+   "in_list_view": 1,
+   "search_index": 1,
+   "options": "Riayati Facility Mapping"
+  },
+  {
+   "fieldname": "category",
+   "label": "Category",
+   "fieldtype": "Select",
+   "reqd": 1,
+   "in_list_view": 1,
+   "options": "Diagnosis\nMedication\nProcedure\nDental procedure\nDental finding\nVital sign\nUnit\nAllergy\nLaboratory\nOther",
+   "default": "Diagnosis"
+  },
+  {
+   "fieldname": "source_key",
+   "label": "Local key",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "code_system",
+   "label": "Code system",
+   "fieldtype": "Link",
+   "reqd": 1,
+   "options": "Riayati Code System"
+  },
+  {
+   "fieldname": "target_code",
+   "label": "Target code",
+   "fieldtype": "Data",
+   "reqd": 1
+  },
+  {
+   "fieldname": "mapping_version",
+   "label": "Mapping version",
+   "fieldtype": "Data",
+   "reqd": 1
+  },
+  {
+   "fieldname": "approved",
+   "label": "Approved",
+   "fieldtype": "Check",
+   "default": "0"
+  },
+  {
+   "fieldname": "valid_from",
+   "label": "Valid from",
+   "fieldtype": "Date"
+  },
+  {
+   "fieldname": "valid_until",
+   "label": "Valid until",
+   "fieldtype": "Date"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "Riayati Manager",
+   "read": 1,
+   "create": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "source_key,mapping_version",
+ "field_order": [
+  "facility",
+  "category",
+  "source_key",
+  "code_system",
+  "target_code",
+  "mapping_version",
+  "approved",
+  "valid_from",
+  "valid_until"
+ ],
+ "owner": "Administrator",
+ "modified": "2026-12-19 20:10:00.000000"
+}

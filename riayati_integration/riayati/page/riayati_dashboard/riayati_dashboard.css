@@ -1,0 +1,139 @@
+.riayati-review {
+	--rv-accent: var(--teal-600, #087d79);
+	padding: var(--padding-md, 16px);
+	padding-bottom: 64px;
+	color: var(--text-color);
+	font-variant-numeric: tabular-nums;
+}
+.riayati-review :is(.rv-intro, .rv-line) {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+.riayati-review .rv-intro {
+	margin-block-end: 14px;
+}
+.riayati-review :is(h3, h4, p) {
+	margin: 0;
+	line-height: 1.5;
+}
+.riayati-review .rv-metrics,
+.riayati-review .rv-groups {
+	display: grid;
+	gap: 14px;
+	margin-block-end: 14px;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.riayati-review .rv-groups {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.riayati-review :is(.rv-panel, .rv-empty) {
+	background: var(--card-bg);
+	border: 1px solid var(--border-color);
+	border-radius: var(--border-radius-lg);
+	padding: 18px;
+	min-width: 0;
+}
+.riayati-review .rv-empty {
+	text-align: center;
+	padding-block: 48px;
+}
+.riayati-review .rv-label {
+	font-weight: 500;
+}
+.riayati-review .rv-number {
+	display: block;
+	font-size: var(--text-2xl, 24px);
+	margin-block: 8px;
+}
+.riayati-review .rv-track {
+	height: 6px;
+	background: var(--control-bg);
+	border-radius: 6px;
+	margin-block-end: 6px;
+}
+.riayati-review .rv-fill {
+	height: 100%;
+	background: var(--rv-accent);
+	border-radius: inherit;
+}
+.riayati-review .rv-line {
+	width: 100%;
+	padding-block: 8px;
+	padding-inline: 0;
+	background: transparent;
+	border: 0;
+	border-bottom: 1px solid var(--border-color);
+	color: inherit;
+}
+.riayati-review .rv-line:last-child {
+	border: 0;
+}
+.riayati-review .rv-dot::before {
+	content: "";
+	margin-inline-end: 8px;
+	display: inline-block;
+	border-radius: 50%;
+	background: var(--rv-dot, var(--gray-500));
+	width: 8px;
+	height: 8px;
+}
+.riayati-review :is(.rv-blocking, .rv-declined) {
+	--rv-dot: var(--red-500);
+}
+.riayati-review :is(.rv-warning, .rv-withdrawn) {
+	--rv-dot: var(--orange-500);
+}
+.riayati-review .rv-informational {
+	--rv-dot: var(--blue-500);
+}
+.riayati-review .rv-granted {
+	--rv-dot: var(--rv-accent);
+}
+.riayati-review .rv-scroll {
+	overflow-x: auto;
+	margin-block: 14px;
+}
+.riayati-review table {
+	margin: 0;
+	white-space: nowrap;
+}
+.riayati-review :is(td, th) {
+	text-align: end;
+	font-weight: 400;
+	color: inherit;
+}
+.riayati-review th:first-child {
+	text-align: start;
+}
+.riayati-review thead {
+	background: var(--control-bg);
+}
+.riayati-review .rv-link {
+	background: transparent;
+	padding: 0;
+	border: 0;
+	color: var(--text-color);
+	text-decoration: underline;
+}
+.riayati-review button.rv-line:hover,
+.riayati-review .rv-link:hover {
+	color: var(--rv-accent);
+	background: var(--control-bg);
+}
+@media (max-width: 900px) {
+	.riayati-review .rv-metrics {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+@media (max-width: 600px) {
+	.riayati-review .rv-metrics,
+	.riayati-review .rv-groups {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.riayati-review .rv-panel {
+		padding: 12px;
+	}
+}

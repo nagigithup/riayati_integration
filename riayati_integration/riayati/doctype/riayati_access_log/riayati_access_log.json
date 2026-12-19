@@ -1,0 +1,81 @@
+{
+ "doctype": "DocType",
+ "name": "Riayati Access Log",
+ "module": "Riayati",
+ "autoname": "hash",
+ "fields": [
+  {
+   "fieldname": "facility",
+   "label": "Facility",
+   "fieldtype": "Link",
+   "reqd": 0,
+   "in_list_view": 1,
+   "search_index": 1,
+   "options": "Riayati Facility Mapping"
+  },
+  {
+   "fieldname": "actor",
+   "label": "Actor",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "options": "User"
+  },
+  {
+   "fieldname": "action",
+   "label": "Action",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "options": "Permission\nRequest\nRead\nWrite\nUpdate\nCreate\nList\nPreview\nSelect\nDelete\nShare\nAttach\nLink\nFindings\nReadiness\nDental"
+  },
+  {
+   "fieldname": "decision",
+   "label": "Access decision",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "options": "Allowed\nDenied"
+  },
+  {
+   "fieldname": "resource_type",
+   "label": "Resource type",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "resource_key",
+   "label": "Internal record reference",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "changed_fields",
+   "label": "Changed fields",
+   "fieldtype": "Small Text"
+  },
+  {
+   "fieldname": "recorded_at",
+   "label": "Recorded at",
+   "fieldtype": "Datetime",
+   "read_only": 1,
+   "no_copy": 1,
+   "in_list_view": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "Riayati Administrator",
+   "read": 1
+  }
+ ],
+ "sort_field": "recorded_at",
+ "sort_order": "DESC",
+ "field_order": [
+  "facility",
+  "actor",
+  "action",
+  "decision",
+  "resource_type",
+  "resource_key",
+  "changed_fields",
+  "recorded_at"
+ ],
+ "owner": "Administrator",
+ "modified": "2026-12-19 20:10:00.000000"
+}

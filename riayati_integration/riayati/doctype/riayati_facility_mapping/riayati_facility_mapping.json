@@ -7,7 +7,6 @@
    "role": "Riayati Manager",
    "read": 1,
    "write": 1,
-   "create": 1,
    "report": 1
   },
   {
@@ -20,6 +19,19 @@
    "permlevel": 1,
    "read": 1,
    "write": 1
+  },
+  {
+   "role": "Riayati Administrator",
+   "read": 1,
+   "create": 1,
+   "write": 1,
+   "report": 1
+  },
+  {
+   "role": "Riayati Administrator",
+   "read": 1,
+   "write": 1,
+   "permlevel": 1
   }
  ],
  "fields": [
@@ -28,9 +40,10 @@
    "label": "Company",
    "fieldtype": "Link",
    "reqd": 1,
-   "unique": 1,
+   "unique": 0,
    "options": "Company",
-   "in_list_view": 1
+   "in_list_view": 1,
+   "search_index": 1
   },
   {
    "fieldname": "license_no",
@@ -51,16 +64,184 @@
    "permlevel": 1,
    "no_copy": 1,
    "print_hide": 1
+  },
+  {
+   "fieldname": "facility_label",
+   "label": "Facility display name",
+   "fieldtype": "Data",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "consent_policy",
+   "label": "Local consent policy",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "consent_mode",
+   "label": "Consent check",
+   "fieldtype": "Select",
+   "reqd": 1,
+   "options": "Unconfirmed\nRecord decision\nRequire grant",
+   "default": "Unconfirmed"
+  },
+  {
+   "fieldname": "consent_purpose",
+   "label": "Consent purpose",
+   "fieldtype": "Select",
+   "reqd": 1,
+   "options": "Caregiver viewing\nLocal review\nOther",
+   "default": "Caregiver viewing"
+  },
+  {
+   "fieldname": "consent_scope",
+   "label": "Consent scope",
+   "fieldtype": "Data",
+   "default": "Local"
+  },
+  {
+   "fieldname": "per_visit",
+   "label": "Require a visit-specific decision",
+   "fieldtype": "Check",
+   "default": "1"
+  },
+  {
+   "fieldname": "require_evidence",
+   "label": "Require evidence reference",
+   "fieldtype": "Check",
+   "default": "0"
+  },
+  {
+   "fieldname": "rules_section",
+   "label": "Local severity when a check fails",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "rule_demographics",
+   "label": "Patient demographics",
+   "fieldtype": "Select",
+   "options": "Blocking\nWarning\nInformational\nUnverified\nOff",
+   "default": "Warning"
+  },
+  {
+   "fieldname": "rule_credentials",
+   "label": "Practitioner credentials",
+   "fieldtype": "Select",
+   "options": "Blocking\nWarning\nInformational\nUnverified\nOff",
+   "default": "Blocking"
+  },
+  {
+   "fieldname": "rule_facility",
+   "label": "Facility identification",
+   "fieldtype": "Select",
+   "options": "Blocking\nWarning\nInformational\nUnverified\nOff",
+   "default": "Blocking"
+  },
+  {
+   "fieldname": "rule_encounter",
+   "label": "Encounter information",
+   "fieldtype": "Select",
+   "options": "Blocking\nWarning\nInformational\nUnverified\nOff",
+   "default": "Blocking"
+  },
+  {
+   "fieldname": "rule_diagnosis",
+   "label": "Diagnosis",
+   "fieldtype": "Select",
+   "options": "Blocking\nWarning\nInformational\nUnverified\nOff",
+   "default": "Warning"
+  },
+  {
+   "fieldname": "rule_vitals",
+   "label": "Vital signs",
+   "fieldtype": "Select",
+   "options": "Blocking\nWarning\nInformational\nUnverified\nOff",
+   "default": "Warning"
+  },
+  {
+   "fieldname": "rule_allergies",
+   "label": "Allergies",
+   "fieldtype": "Select",
+   "options": "Blocking\nWarning\nInformational\nUnverified\nOff",
+   "default": "Warning"
+  },
+  {
+   "fieldname": "rule_medications",
+   "label": "Medications",
+   "fieldtype": "Select",
+   "options": "Blocking\nWarning\nInformational\nUnverified\nOff",
+   "default": "Warning"
+  },
+  {
+   "fieldname": "rule_procedures",
+   "label": "Procedures",
+   "fieldtype": "Select",
+   "options": "Blocking\nWarning\nInformational\nUnverified\nOff",
+   "default": "Warning"
+  },
+  {
+   "fieldname": "rule_notes",
+   "label": "Clinical notes",
+   "fieldtype": "Select",
+   "options": "Blocking\nWarning\nInformational\nUnverified\nOff",
+   "default": "Warning"
+  },
+  {
+   "fieldname": "rule_consent",
+   "label": "Consent",
+   "fieldtype": "Select",
+   "options": "Blocking\nWarning\nInformational\nUnverified\nOff",
+   "default": "Unverified"
+  },
+  {
+   "fieldname": "rule_dental",
+   "label": "Dental procedures",
+   "fieldtype": "Select",
+   "options": "Blocking\nWarning\nInformational\nUnverified\nOff",
+   "default": "Unverified"
+  },
+  {
+   "fieldname": "adapter_section",
+   "fieldtype": "Section Break",
+   "label": "Optional dental integration"
+  },
+  {
+   "fieldname": "enable_dental_adapter",
+   "fieldtype": "Check",
+   "label": "Enable local dental adapter",
+   "default": "0"
   }
  ],
  "field_order": [
   "company",
   "license_no",
-  "authority"
+  "authority",
+  "facility_label",
+  "consent_policy",
+  "consent_mode",
+  "consent_purpose",
+  "consent_scope",
+  "per_visit",
+  "require_evidence",
+  "rules_section",
+  "rule_demographics",
+  "rule_credentials",
+  "rule_facility",
+  "rule_encounter",
+  "rule_diagnosis",
+  "rule_vitals",
+  "rule_allergies",
+  "rule_medications",
+  "rule_procedures",
+  "rule_notes",
+  "rule_consent",
+  "rule_dental",
+  "adapter_section",
+  "enable_dental_adapter"
  ],
  "allow_rename": 0,
  "name": "Riayati Facility Mapping",
  "module": "Riayati",
  "owner": "Administrator",
- "modified": "2026-12-19 00:00:00.000000"
+ "modified": "2026-12-19 20:10:00.000000",
+ "search_fields": "facility_label"
 }
