@@ -29,6 +29,7 @@ def resolve(f, settings):
         configured(f.name) and settings.simulation_enabled and settings.demo_enabled and synthetic_facility(f)
     )
     acl.authorize(f.name, kind=acl.VISIT)
+    check("Physician" in frappe.get_roles())
     pin = frappe._dict(frappe.conf.riayati_training)
     check(f.consent_mode == "Require grant" and f.per_visit and f.consent_purpose == "Caregiver viewing")
     v = acl.linked(acl.VISIT, pin.visit, f.name, lock=True)

@@ -2,7 +2,7 @@
  "name": "Riayati",
  "app": "riayati_integration",
  "owner": "Administrator",
- "modified": "2026-12-19 22:22:00.000000",
+ "modified": "2026-12-20 00:01:00.000000",
  "doctype": "Sidebar",
  "title": "Riayati",
  "module": "Riayati",
@@ -128,6 +128,12 @@
    "link_to": "Riayati Simulation Settings",
    "type": "Link",
    "link_type": "DocType"
+  },
+  {
+   "label": "Clinical Viewer",
+   "link_to": "riayati-clinical-viewer",
+   "type": "Link",
+   "link_type": "Page"
   }
  ],
  "standard": 1

@@ -2,7 +2,9 @@
 
 [العربية](README_AR.md) · [Requirements register](REQUIREMENTS.md) · [Security](SECURITY.md) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md)
 
-**0.4.0 · offline clinical results and HL7 simulation for Frappe Healthcare v16.** Read the [simulation guide](HL7.md) and [versioned field register](MESSAGE_SPEC.md). Use the [six-message demonstration guide](DEMO.md) for a walkthrough.
+**0.5.0 · offline clinical results and HL7 simulation for Frappe Healthcare v16.** Read the [simulation guide](HL7.md) and [versioned field register](MESSAGE_SPEC.md). Use the [six-message demonstration guide](DEMO.md) for a walkthrough.
+
+[Local Clinical Viewer](VIEWER.md) uses an optional in-memory SAML exercise and a simulated record indicator. No external authentication.
 
 [Clinical results](CLINICAL.md) includes a synthetic ORU R01 heart-rate exercise with version history. Other clinical sections use internal training models. Use the isolated site setup only.
 
@@ -10,10 +12,10 @@ The application includes the earlier readiness checks. It builds on [0.1.0](http
 
 ## Install or upgrade locally
 
-Use a MariaDB Bench with Python 3.14, Frappe, ERPNext and Healthcare v16. The development environment uses Frappe 16.63.2, ERPNext 16.62.0 and Healthcare 16.9.0. The following command selects the 0.4.0 release.
+Use a MariaDB Bench with Python 3.14, Frappe, ERPNext and Healthcare v16. The development environment uses Frappe 16.63.2, ERPNext 16.62.0 and Healthcare 16.9.0. The following command selects the 0.5.0 release.
 
 ```sh
-bench get-app --branch v0.4.0 https://github.com/nagigithup/riayati_integration.git
+bench get-app --branch v0.5.0 https://github.com/nagigithup/riayati_integration.git
 ```
 
 If the app already exists, back up the site and preserve local changes before updating the checkout to the release tag.

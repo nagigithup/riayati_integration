@@ -500,3 +500,29 @@ Only the heart rate uses ORU R01. Other sections are internal examples.,يستخ
 Document version {0},إصدار المستند {0}
 Preliminary preview,معاينة أولية
 Generate and simulate · {0},إنشاء ومحاكاة · {0}
+Clinical Viewer,العارض السريري
+Viewer,العارض
+Launch,تشغيل
+View,عرض
+Close,إغلاق
+Enable local viewer,تفعيل العارض المحلي
+Local certificate mode,نمط الشهادة المحلية
+Disabled,معطّل
+Ephemeral training,تدريب بشهادة مؤقتة
+Training certificate lifetime in minutes,صلاحية شهادة التدريب بالدقائق
+Viewer lifetime in seconds,مدة جلسة العارض بالثواني
+Simulated additional sources,عدد المصادر الإضافية في المحاكاة
+Review local viewer settings and optional dependencies.,راجع إعدادات العارض المحلي والمكتبات الاختيارية.
+No external login or record lookup.,لا يوجد دخول خارجي أو استعلام عن سجلات خارجية.
+"Viewer access is unavailable. Check the session, training settings and consent.",يتعذر فتح العارض. تحقق من الجلسة وإعدادات التدريب والموافقة.
+Simulated Record Indicator · other sources: {0},مؤشر السجل المحاكى · مصادر أخرى: {0}
+Close viewer,إغلاق العارض
+Clinical documents,المستندات السريرية
+Encounter history,سجل الزيارات
+Assessments and allergies,التقييمات والحساسية
+Vital signs and laboratory,العلامات الحيوية والمختبر
+Medication and treatment history,سجل الأدوية والعلاج
+History is limited to this training visit. Dental content is an internal example.,يقتصر السجل على هذه الزيارة التدريبية. محتوى الأسنان مثال داخلي.
+Open the training encounter,فتح الزيارة التدريبية
+"Verify the assigned practitioner, consent and local SAML session.",تحقق من الممارس المعيّن والموافقة وجلسة SAML المحلية.
+Launch local viewer,فتح العارض المحلي

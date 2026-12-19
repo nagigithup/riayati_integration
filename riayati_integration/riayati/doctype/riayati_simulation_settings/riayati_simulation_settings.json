@@ -31,6 +31,37 @@
    "fieldtype": "Int",
    "default": "30",
    "non_negative": 1
+  },
+  {
+   "fieldname": "viewer_enabled",
+   "label": "Enable local viewer",
+   "fieldtype": "Check",
+   "default": "0"
+  },
+  {
+   "fieldname": "certificate_mode",
+   "label": "Local certificate mode",
+   "fieldtype": "Select",
+   "default": "Disabled",
+   "options": "Disabled\nEphemeral training"
+  },
+  {
+   "fieldname": "certificate_minutes",
+   "label": "Training certificate lifetime in minutes",
+   "fieldtype": "Int",
+   "default": "10"
+  },
+  {
+   "fieldname": "viewer_seconds",
+   "label": "Viewer lifetime in seconds",
+   "fieldtype": "Int",
+   "default": "120"
+  },
+  {
+   "fieldname": "simulated_sources",
+   "label": "Simulated additional sources",
+   "fieldtype": "Int",
+   "default": "0"
   }
  ],
  "permissions": [
@@ -44,8 +75,13 @@
   "simulation_enabled",
   "demo_enabled",
   "retry_limit",
-  "backoff_seconds"
+  "backoff_seconds",
+  "viewer_enabled",
+  "certificate_mode",
+  "certificate_minutes",
+  "viewer_seconds",
+  "simulated_sources"
  ],
  "owner": "Administrator",
- "modified": "2026-12-19 22:22:00.000000"
+ "modified": "2026-12-20 00:01:00.000000"
 }

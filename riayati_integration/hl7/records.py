@@ -47,6 +47,12 @@ class Settings(Scoped):
             policy(self)
         else:
             self.demo_enabled = 0
+        if not self.demo_enabled:
+            self.viewer_enabled = 0
+        if self.viewer_enabled:
+            from ..viewer.api import enabled
+
+            require(enabled(self), _("Review local viewer settings and optional dependencies."))
 
 
 class Profile(Scoped):

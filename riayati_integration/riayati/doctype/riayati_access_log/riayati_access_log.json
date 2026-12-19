@@ -25,7 +25,7 @@
    "label": "Action",
    "fieldtype": "Select",
    "in_list_view": 1,
-   "options": "Permission\nRequest\nRead\nWrite\nUpdate\nCreate\nList\nPreview\nSelect\nDelete\nShare\nAttach\nLink\nFindings\nReadiness\nDental"
+   "options": "Permission\nRequest\nRead\nWrite\nUpdate\nCreate\nList\nPreview\nSelect\nDelete\nShare\nAttach\nLink\nFindings\nReadiness\nDental\nViewer\nLaunch\nView\nClose"
   },
   {
    "fieldname": "decision",
@@ -77,5 +77,5 @@
   "recorded_at"
  ],
  "owner": "Administrator",
- "modified": "2026-12-19 20:10:00.000000"
+ "modified": "2026-12-20 00:01:30.000000"
 }

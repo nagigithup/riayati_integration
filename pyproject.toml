@@ -16,3 +16,6 @@ healthcare = ">=16.0.0,<17.0.0"
 
 [tool.ruff]
 line-length = 110
+
+[project.optional-dependencies]
+viewer = ["pysaml2>=7.5.5,<8", "signxml>=4.5.1,<5"]

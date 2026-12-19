@@ -1,0 +1,40 @@
+.ri-viewer {
+	padding: clamp(10px, 2vw, 28px);
+	max-width: 1220px;
+	margin-inline: auto;
+	overflow-wrap: anywhere;
+}
+.ri-viewer .rv-notice, .ri-viewer header.rv-block {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+.ri-viewer .rv-notice {
+	border-inline-start: 4px solid var(--teal-600);
+	background: var(--control-bg);
+	padding: 14px;
+	margin-block-end: 1rem;
+	border-radius: var(--border-radius);
+}
+.ri-viewer .rv-block {
+	border: 1px solid var(--border-color);
+	background: var(--card-bg);
+	border-radius: var(--border-radius-lg);
+	padding: 18px;
+	margin-block-end: 14px;
+	min-width: 0;
+}
+.ri-viewer .rv-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(370px, 100%), 1fr));
+	gap: 0 14px;
+}
+.ri-viewer .rv-item {
+	padding-block: 10px;
+	border-block-start: 1px solid var(--border-color);
+}
+.ri-viewer bdi, .ri-viewer button { margin-inline-end: 10px; }
+.ri-viewer button { min-height: 38px; margin-top: 6px; }
+.ri-viewer .rv-block h5 { color: var(--teal-700, var(--text-color)); }

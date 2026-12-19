@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.0 · 2026-12-20
+
+- Added a disabled-by-default training viewer with an optional in-process SAML exchange, expiring synthetic certificates, replay checks and simulated Record Indicator.
+- Restricted every viewer read to the pinned practitioner, training visit, active Desk session, facility grant and consent. Migrate settings and Desk metadata.
+
 ## 0.4.0 · 2026-12-19
 
 - Added a separate synthetic-only clinical training gate, scoped Healthcare fixture, twelve internal sections and three result revisions.

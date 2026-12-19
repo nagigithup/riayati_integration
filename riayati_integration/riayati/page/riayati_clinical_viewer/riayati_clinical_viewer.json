@@ -1,0 +1,16 @@
+{
+ "doctype": "Page",
+ "title": "Clinical Viewer",
+ "name": "riayati-clinical-viewer",
+ "page_name": "riayati-clinical-viewer",
+ "module": "Riayati",
+ "roles": [
+  {
+   "role": "Riayati Manager"
+  }
+ ],
+ "standard": "Yes",
+ "system_page": 0,
+ "owner": "Administrator",
+ "modified": "2026-12-20 00:01:00.000000"
+}

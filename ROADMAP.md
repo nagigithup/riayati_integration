@@ -20,6 +20,10 @@ The [offline message engine](HL7.md) exercises two documented outpatient events 
 
 The [clinical exercise](CLINICAL.md) generates a bounded vital ORU. Laboratory, imaging and other document models remain local while ordering, reporting and template profiles are confirmed.
 
+## 0.5.0 · Local viewer
+
+[Local viewer](VIEWER.md) tests short-lived, signed training assertions and an explicitly simulated record indicator. External authentication and record retrieval remain out of scope.
+
 ## Decisions before any connectivity
 
 Confirm the facility profile, applicable security controls, consent and exception procedures, identity correction and reversal rules, accepted editions and terminology rights. Resolve dental numbering and clinical requirements. Establish audit review, retention and independent protection. Assess loading on high-volume cohorts and obtain operational sign-off.
