@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.1 · 2026-12-19
+
+- Added optional encounter review and dental reason filters to the bilingual dashboard and findings report. A readable empty visit, a restricted source and an unavailable adapter have distinct results.
+- Added UNS as a system option and a separate approval check for dental numbering. Missing or overlapping references stay unassessed. No tooth numbers are converted and no terminology is bundled.
+- Scoped review to the current visit and the provider’s source permissions. Denied provider reads are audited without chart content.
+- Existing 0.2.0 sites should migrate the app metadata and clear the Desk cache. The dental provider remains optional.
+
 ## 0.2.0 · 2026-12-19
 
 - Added seven DocTypes for facility access, encounter assignment, patient consent, access logging, identity history, code systems and versioned mappings.

@@ -72,7 +72,13 @@ frappe.pages["riayati-dashboard"].on_page_load = function (wrapper) {
 			frappe.set_route("query-report", "Riayati Readiness", filters)
 		);
 		const open = (extra) =>
-			frappe.set_route("query-report", "Riayati Findings", { ...filters, ...extra });
+			frappe.set_route("query-report", "Riayati Findings", {
+				...filters,
+				severity: "",
+				area: "",
+				dental_reason: "",
+				...extra,
+			});
 		const metrics = element(output, "section", "", "rv-metrics");
 		function metric(label, done, total, hint) {
 			const panel = element(metrics, "article", "", "rv-panel");
@@ -113,7 +119,13 @@ frappe.pages["riayati-dashboard"].on_page_load = function (wrapper) {
 			...coverage(["diagnosis", "medications", "procedures"]),
 			__("Mapped checks among assessed checks")
 		);
-		metric(__("Dental coding"), ...coverage(["dental"]), __("Mapped checks among assessed checks"));
+		const dental = data.dental;
+		metric(
+			__("Dental coding"),
+			count(dental, "mapped"),
+			count(dental, "expected"),
+			__("Mapped findings and procedures in accessible charts")
+		);
 		metric(
 			__("Consent"),
 			count(data.areas.consent, "Pass"),
@@ -134,6 +146,41 @@ frappe.pages["riayati-dashboard"].on_page_load = function (wrapper) {
 		}
 		group(__("Outstanding issues by severity"), levels, data.severity, true);
 		group(__("Consent status by encounter"), consent, data.consent, false);
+		const chart = element(output, "section", "", "rv-panel rv-dental");
+		const bar = element(chart, "div", "", "rv-intro");
+		element(bar, "h4", __("Dental readiness"));
+		if (data.drill)
+			element(bar, "button", __("Review dental findings"), "btn btn-default btn-sm").on("click", () =>
+				open({ area: "dental", dental_reason: "", severity: "" })
+			);
+		const totals = element(chart, "div", "", "rv-dental-totals");
+		for (const [key, label] of Object.entries({
+			assessed: __("Assessed dental encounters"),
+			unassessed: __("Unassessed dental encounters"),
+			inapplicable: __("Not applicable"),
+		})) {
+			const item = element(totals, "div", "");
+			element(item, "span", label, "text-muted");
+			element(item, "strong", number.format(count(dental, key)), "rv-number");
+		}
+		const list = element(chart, "div", "", "rv-dental-reasons");
+		for (const [key, label] of Object.entries(data.dental_labels)) {
+			const total = count(dental, key);
+			if (!total && ["disabled", "error", "status"].includes(key)) continue;
+			const canOpen = data.drill && total > 0;
+			const line = element(list, canOpen ? "button" : "div", "", "rv-line");
+			element(line, "span", label, canOpen ? "rv-link" : "");
+			element(line, "b", number.format(total));
+			if (canOpen) line.on("click", () => open({ area: "dental", dental_reason: key, severity: "" }));
+		}
+		element(
+			chart,
+			"small",
+			__(
+				"Each reason counts affected encounters once. A visit can have several reasons. Numbering is reviewed separately from code coverage."
+			),
+			"text-muted"
+		);
 		const section = element(output, "section", "", "rv-panel");
 		const heading = element(section, "div", "", "rv-intro");
 		element(heading, "h4", __("Readiness by check"));

@@ -137,3 +137,25 @@
 		padding: 12px;
 	}
 }
+.riayati-review .rv-dental {
+	margin-block-end: 14px;
+}
+.riayati-review .rv-dental-totals,
+.riayati-review .rv-dental-reasons {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+	gap: 8px 24px;
+	margin-block: 14px;
+}
+.riayati-review .rv-dental-totals > div {
+	background: var(--control-bg);
+	padding: 12px;
+	border-radius: var(--border-radius);
+}
+.riayati-review .rv-dental .rv-line {
+	text-align: start;
+	flex-wrap: nowrap;
+}
+.riayati-review .rv-dental .rv-line span {
+	overflow-wrap: anywhere;
+}

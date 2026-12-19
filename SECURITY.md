@@ -1,6 +1,10 @@
 # Security boundaries
 
-0.2.0 is intended for isolated offline development. Use synthetic data only. Isolate mail, integrations, telemetry, workers and backups independently. The app contains no transport. Keep identifiers, evidence references, small cohorts, logs and backups private.
+0.2.1 is intended for isolated offline development. Use synthetic data only. Isolate mail, integrations, telemetry, workers and backups independently. The app contains no transport. Keep identifiers, evidence references, small cohorts, logs and backups private.
+
+## Optional providers
+
+Install only reviewed server-side hooks. Require a single provider that enforces the original chart permissions for every visit. Access to this app cannot replace practitioner assignment. Keep narrative, previous visits and raw provider errors out of review results. Access decisions use opaque record references. A denied provider read records no patient, encounter or chart contents. Confirmed numbering mappings never authorize transmission.
 
 ## Authorization
 

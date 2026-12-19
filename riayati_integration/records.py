@@ -3,6 +3,7 @@ from frappe import _
 from frappe.utils import getdate
 
 from . import access as acl
+from .dental import FDI
 from .base import Scoped, code, fixed, require, stamp, valid_dates
 
 
@@ -119,6 +120,19 @@ class CodeMapping(Scoped):
         valid_dates(self)
         system = acl.linked(acl.SYSTEM, self.code_system, self.facility, lock=True)
         require(system.rights_confirmed, _("Confirm usage rights before entering mappings."))
+        if self.category == "Dental numbering":
+            source = self.source_key or ""
+            require(
+                system.terminology == "UNS" and source.startswith("FDI:") and FDI.fullmatch(source[4:]),
+                _("Choose UNS and use a local key such as FDI:11."),
+            )
+            if self.approved:
+                require(
+                    self.numbering_confirmed and (self.target_code or "").strip(),
+                    _("Confirm the reviewed tooth mapping before approval."),
+                )
+        else:
+            self.numbering_confirmed = 0
         if self.approved:
             require(system.enabled, _("Enable this edition before approving mappings."))
         require(

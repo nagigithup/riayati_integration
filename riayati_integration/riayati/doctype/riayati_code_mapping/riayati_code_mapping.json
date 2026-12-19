@@ -19,7 +19,7 @@
    "fieldtype": "Select",
    "reqd": 1,
    "in_list_view": 1,
-   "options": "Diagnosis\nMedication\nProcedure\nDental procedure\nDental finding\nVital sign\nUnit\nAllergy\nLaboratory\nOther",
+   "options": "Diagnosis\nMedication\nProcedure\nDental procedure\nDental finding\nDental numbering\nVital sign\nUnit\nAllergy\nLaboratory\nOther",
    "default": "Diagnosis"
   },
   {
@@ -47,6 +47,15 @@
    "label": "Mapping version",
    "fieldtype": "Data",
    "reqd": 1
+  },
+  {
+   "fieldname": "numbering_confirmed",
+   "label": "Tooth mapping independently confirmed",
+   "fieldtype": "Check",
+   "depends_on": "eval:doc.category=='Dental numbering'",
+   "default": "0",
+   "no_copy": 1,
+   "description": "Confirm the original FDI tooth and the reviewed UNS target before approval."
   },
   {
    "fieldname": "approved",
@@ -81,10 +90,11 @@
   "code_system",
   "target_code",
   "mapping_version",
+  "numbering_confirmed",
   "approved",
   "valid_from",
   "valid_until"
  ],
  "owner": "Administrator",
- "modified": "2026-12-19 20:10:00.000000"
+ "modified": "2026-12-19 21:00:00.000000"
 }

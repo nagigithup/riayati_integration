@@ -1,6 +1,6 @@
 # Riayati requirements register
 
-Public material reviewed 19 December 2026 for the offline 0.2.0 design. Start with the MOHAP [resource index](https://mohap.gov.ae/en/riayati/resources) and [specifications](https://mohap.gov.ae/en/riayati/resources?page=2). The publication list alone cannot establish the contractual versions or implementation profile for a particular facility. Reconfirm with the onboarding team before any exchange design.
+Public material reviewed 19 December 2026 for the offline 0.2.1 design. Start with the MOHAP [resource index](https://mohap.gov.ae/en/riayati/resources) and [specifications](https://mohap.gov.ae/en/riayati/resources?page=2). The publication list alone cannot establish the contractual versions or implementation profile for a particular facility. Reconfirm with the onboarding team before any exchange design.
 
 **Confirmed** means the named document expressly describes the rule within its scope. **Conditional** requires a specific profile, organization, patient circumstance or event. **Unverified** marks a gap or interpretation requiring an answer. Each implementation choice is a local check. No severity is a MOHAP classification.
 
@@ -37,7 +37,8 @@ Public material reviewed 19 December 2026 for the offline 0.2.0 design. Start wi
 | 15 | Confirmed | T table 103 lists ICD-10-CM, SNOMED CT, CPT, CDT, LOINC and UAE Drug List. A PR1-3 distinguishes dental CDT and other CPT4 procedures. | Support versioned local mappings without shipping terminology. Confirm commercial rights and which profiles apply. |
 | 16 | Unverified | T table 103 refers to historical ICD-10-CM 2018, CPT4 Jan 2018 and CDT 2011–12. O OMP RXO-1.1 references DOH Drug Code. | Obtain current editions, permitted crosswalks and applicable drug identifiers for each workflow. Never infer currency from a publication date. |
 | 17 | Conditional | O ORU §4.7.1 describes LOINC observations and measurement units. C §6 describes vital signs. | Check observation presence locally. Confirm accepted units, precision, code bindings and whether UCUM applies. |
-| 18 | Unverified | T table 103 uses UNS tooth numbering. It does not establish acceptance of local FDI numbers, surface values or treatment stages. | Keep FDI inside the adapter. Obtain an approved conversion, surface vocabulary, primary dentition rules and required dental events. |
+| 18 | Confirmed | T table 103 p 13 lists UNS for dental numbering. A PR1-3.3 and C §6 procedure entries specify CDT in their dental contexts. | Preserve native FDI and check for a separately approved UNS reference when requested. Validate the applicable procedure mapping. No conversion or exchange runs. |
+| 18a | Unverified | T table 103 does not supply a verified FDI crosswalk, accepted surface vocabulary, primary dentition conversion or treatment-state rules for this facility. | Require independent confirmation before counting a numbering reference. This local control does not establish official acceptance. Reconfirm the applicable profile and terminology edition. |
 | 19 | Unverified | The public resource list does not determine this installation’s onboarding package. | Obtain written profile versions, security assessment, test environment approval and acceptance criteria before planning any transport. |
 
 No external specification, clinical payload, terminology workbook or proprietary code list is distributed here. Review the register whenever an official revision, facility profile or local policy changes.

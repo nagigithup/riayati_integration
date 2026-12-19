@@ -457,6 +457,81 @@ class PhaseTwo(unittest.TestCase):
         with self.assertRaises(frappe.ValidationError):
             m.update(dict(target_code="EDIT")).save()
 
+    def test_dental_numbering(self):
+        self.a.update(dict(enable_dental_adapter=1, rule_dental="Warning")).save()
+        self.mapping(self.system(), "Dental procedure", "PROC")
+        system = self.system(terminology="UNS")
+        row = dict(
+            facility=self.key,
+            encounter=self.v.name,
+            patient=self.p.name,
+            practitioner=self.hp.name,
+            numbering_system="FDI",
+            numbering_target="UNS",
+            tooth="85",
+            status="Planned",
+            procedure="PROC",
+        )
+        hooks = frappe.get_hooks
+        with (
+            patch.object(
+                frappe,
+                "get_hooks",
+                side_effect=lambda key=None, *a, **kw: ["riayati_integration.dental.fixture"]
+                if key == "riayati_dental_adapter"
+                else hooks(key, *a, **kw),
+            ),
+            patch.object(dental, "fixture", create=True, return_value=[row]),
+        ):
+            self.assertEqual(self.dash()["dental"]["numbering"], 1)
+            with self.assertRaises(frappe.ValidationError):
+                self.mapping(system, "Dental numbering", "FDI:85")
+            with self.assertRaises(frappe.ValidationError):
+                self.mapping(system, "Dental numbering", "FDI:86", numbering_confirmed=1)
+            self.mapping(
+                system, "Dental numbering", "FDI:85", numbering_confirmed=1, valid_until=add_days(today(), -1)
+            )
+            self.assertEqual(self.states()["dental"], "Unassessed")
+            for version in ("2", "3"):
+                self.mapping(
+                    system,
+                    "Dental numbering",
+                    "FDI:85",
+                    mapping_version=version,
+                    numbering_confirmed=1,
+                    valid_from=today(),
+                    valid_until=today(),
+                )
+                expected = "Pass" if version == "2" else "Unassessed"
+                self.assertEqual(self.states()["dental"], expected)
+            self.assertEqual(row["tooth"], "85")
+
+    def test_dental_counts_and_scope(self):
+        row = dict(
+            facility=self.key,
+            encounter=self.v.name,
+            patient=self.p.name,
+            practitioner=self.hp.name,
+            numbering_system="FDI",
+            tooth="11",
+            status="Existing Finding",
+        )
+
+        def inspect(rows, recorded=False):
+            return dental._inspect(rows, self.a, self.v, lambda *args: True, recorded)
+
+        self.assertEqual(inspect([]).state, "Unassessed")
+        self.assertEqual(inspect([], recorded=True).state, "Missing")
+        assessment = inspect([row, row | dict(status="Completed"), row | dict(status="Cancelled")])
+        self.assertEqual(assessment.issues, {"finding", "procedure"})
+        self.assertEqual((assessment.mapped, assessment.expected), (0, 2))
+        self.assertEqual(assessment.state, "Unassessed")
+        for field in ("encounter", "patient", "practitioner", "facility"):
+            with self.subTest(field=field):
+                batch = inspect([row | dict(finding="KEY"), row | {field: "Other"}])
+                self.assertEqual(batch.issues, {"source"})
+                self.assertEqual((batch.mapped, batch.expected), (0, 0))
+
     def test_dentition(self):
         self.a.update(dict(enable_dental_adapter=1, rule_dental="Warning")).save()
         self.assertEqual(self.states()["dental"], "Unassessed")

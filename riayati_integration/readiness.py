@@ -186,11 +186,12 @@ class Scope:
 
     def _codes(self):
         rows = frappe.db.sql(
-            """SELECT m.category,m.source_key,m.valid_from,m.valid_until,
+            """SELECT m.category,m.source_key,m.valid_from,m.valid_until,s.terminology,
                 s.valid_from AS since,s.valid_until AS until_date
             FROM `tabRiayati Code Mapping` m JOIN `tabRiayati Code System` s ON s.name=m.code_system
             WHERE s.facility=m.facility AND m.facility=%s AND s.enabled=1 AND s.rights_confirmed=1
-            AND m.approved=1 AND COALESCE(TRIM(m.target_code),'')!=''""",
+            AND m.approved=1 AND COALESCE(TRIM(m.target_code),'')!=''
+            AND (m.category!='Dental numbering' OR (m.numbering_confirmed=1 AND s.terminology='UNS'))""",
             self.key,
             as_dict=True,
         )
@@ -199,19 +200,23 @@ class Scope:
             index[(row.category, row.source_key)].append(row)
         return index
 
+    def matches(self, category, key, day, terminology=None):
+        return sum(
+            1
+            for r in self.codes.get((category, key), ())
+            if (terminology is None or r.terminology == terminology)
+            and (not r.valid_from or r.valid_from <= day)
+            and (not r.since or r.since <= day)
+            and (not r.valid_until or r.valid_until >= day)
+            and (not r.until_date or r.until_date >= day)
+        )
+
     def coding(self, keys, day):
         if not keys:
             return "Unassessed"
         missing = False
-        for key in keys:
-            matches = sum(
-                1
-                for r in self.codes.get(key, ())
-                if (not r.valid_from or r.valid_from <= day)
-                and (not r.since or r.since <= day)
-                and (not r.valid_until or r.valid_until >= day)
-                and (not r.until_date or r.until_date >= day)
-            )
+        for category, key in keys:
+            matches = self.matches(category, key, day)
             if matches > 1:
                 return "Unverified"
             if not matches:
@@ -247,7 +252,11 @@ class Scope:
             return "Missing", status
         return "Pass", status
 
-    def encounters(self):
+    def encounters(self, encounter=None):
+        where, params = self.where, self.params.copy()
+        if encounter is not None:
+            where += " AND e.name=%(encounter)s"
+            params["encounter"] = encounter
         return frappe.db.sql(
             f"""SELECT e.name,e.encounter_date,e.patient,e.practitioner,e.docstatus,
             m.name AS mapping, COALESCE(TRIM(m.visit_id),'')!='' AS has_visit_id,m.allergy_review,m.allergy_keys,m.medication_review,m.procedure_review,m.dental_review,
@@ -265,8 +274,8 @@ class Scope:
             LEFT JOIN `tabHealthcare Practitioner` hp ON hp.name=e.practitioner
             LEFT JOIN `tabUser` u ON u.name=hp.user_id
             LEFT JOIN `tabPatient` pt ON pt.name=e.patient
-            WHERE {self.where} ORDER BY e.encounter_date DESC,e.name""",
-            self.params,
+            WHERE {where} ORDER BY e.encounter_date DESC,e.name""",
+            params,
             as_dict=True,
         )
 
@@ -294,10 +303,16 @@ class Scope:
             and active(row.valid_from, row.valid_until, today())
         )
         result["consent"], status = self.consent(row)
+        dental_check = dental.Assessment(issues={"source"})
+        if f.rule_dental == "Off":
+            dental_check = dental.Assessment(issues={"disabled"})
+        elif row.dental_review == "Not applicable":
+            dental_check = dental.Assessment("Not applicable")
+        result["dental"] = dental_check.state
         # Clinical observations require source read access. Missing privileges
         # cannot be interpreted as a negative clinical finding.
         if not consistent or not row.encounter_date or not self.can_read(row):
-            return result, status
+            return result, status, dental_check
         audit.decision("Readiness", acl.VISIT, True, self.key, row.mapping)
         encounter = frappe.get_doc("Patient Encounter", row.name)
         if (encounter.patient, encounter.practitioner, encounter.company) != (
@@ -306,7 +321,7 @@ class Scope:
             f.company,
         ):
             result["encounter"] = "Missing"
-            return result, status
+            return result, status, dental_check
         day = getdate(row.encounter_date)
         dx = [("Diagnosis", r.diagnosis) for r in encounter.diagnosis]
         result["diagnosis"] = self.coding(dx, day) if dx else "Missing"
@@ -369,21 +384,26 @@ class Scope:
             result["vitals"] = check(
                 any(any(value and str(value).strip() for value in v.values()) for v in vital)
             )
-        if row.dental_review == "Not applicable":
-            result["dental"] = "Not applicable"
-        elif f.rule_dental != "Off":
-            state, keys = dental.read(f, encounter)
-            if state == "Invalid":
-                result["dental"] = "Missing"
-            elif state == "Available":
-                result["dental"] = (
-                    self.coding(keys, day)
-                    if keys
-                    else ("Missing" if row.dental_review == "Recorded" else "Unassessed")
-                )
-            else:
-                result["dental"] = state
-        return result, status
+        if f.rule_dental != "Off" and row.dental_review != "Not applicable":
+            dental_check = dental.read(
+                f,
+                encounter,
+                lambda category, key, system: self.matches(category, key, day, system) == 1,
+                recorded=row.dental_review == "Recorded",
+            )
+            result["dental"] = dental_check.state
+        return result, status, dental_check
+
+    def classify(self, area, state):
+        policy = self.facility.get("rule_" + area) or "Unverified"
+        if policy == "Off":
+            return "Unassessed", None
+        if state == "Unverified":
+            return state, "Unverified"
+        if state == "Missing":
+            level = policy if policy in SEVERITIES else "Unverified"
+            return ("Unverified" if level == "Unverified" else state), level
+        return state, None
 
     def can_read(self, row):
         return (
@@ -402,6 +422,8 @@ class Scope:
         stats = {area: Counter() for area in AREAS}
         severity = Counter()
         consent = Counter()
+        dental_totals = Counter()
+        messages = dental.reasons()
         findings = []
         names = labels()
         help_text = guidance()
@@ -409,30 +431,25 @@ class Scope:
         for row in encounters:
             if self.detail and not self.can_read(row):
                 continue
-            states, status = self.evaluate(row)
+            states, status, dental_check = self.evaluate(row)
+            dental_check.count(dental_totals)
             consent[status] += 1
             for area, state in states.items():
-                policy = self.facility.get("rule_" + area) or "Unverified"
-                if policy == "Off":
-                    state = "Unassessed"
-                level = None
-                if state == "Unverified":
-                    level = "Unverified"
-                elif state == "Missing":
-                    level = policy if policy in SEVERITIES else "Unverified"
-                    if level == "Unverified":
-                        state = "Unverified"
+                state, level = self.classify(area, state)
                 stats[area][state] += 1
                 if level:
                     severity[level] += 1
                 if self.detail and state not in ("Pass", "Not applicable"):
                     hint = help_text[area]
-                    if state == "Unassessed":
+                    if area == "dental":
+                        hint = dental_check.guidance(messages) or hint
+                    elif state == "Unassessed":
                         hint = _("Check rule settings, source access and available visit evidence.")
                     findings.append(
                         dict(
                             area=area,
                             category=names[area],
+                            dental_reasons=sorted(dental_check.issues) if area == "dental" else [],
                             guidance=hint,
                             severity=level or "Unassessed",
                             encounter=row.name,
@@ -458,8 +475,88 @@ class Scope:
                         encounter=issue.encounter,
                     )
                 )
-        return dict(areas=stats, severity=severity, consent=consent, encounters=len(encounters)), findings
+        return dict(
+            areas=stats,
+            severity=severity,
+            consent=consent,
+            encounters=len(encounters),
+            dental=dental_totals,
+            dental_labels={k: v[0] for k, v in messages.items()},
+        ), findings
 
 
 def check(condition):
     return "Pass" if condition else "Missing"
+
+
+def dental_facility(visit, requested=None):
+    """Resolve routing on the server. No default facility fallback for a chart."""
+    managed = acl.grants(manage=True)
+    if not managed or (requested is not None and requested not in managed):
+        return None
+    if not frappe.get_single(acl.SETTINGS).review_enabled or visit.docstatus == 2:
+        return None
+    if not (
+        visit.has_permission("read")
+        and frappe.has_permission("Patient", "read", doc=visit.patient)
+        and frappe.has_permission("Healthcare Practitioner", "read", doc=visit.practitioner)
+    ):
+        return None
+    allowed = [requested] if requested else list(managed)
+    candidates = frappe.get_list(
+        acl.FACILITY,
+        filters={
+            "company": visit.company,
+            "name": ["in", allowed],
+            "enable_dental_adapter": 1,
+        },
+        fields=["name", "rule_dental"],
+        limit=0,
+    )
+    for facility in candidates:
+        if facility.rule_dental == "Off":
+            continue
+        clause, args = acl.encounter_condition(facility.name, visit.company)
+        args["encounter"] = visit.name
+        if not frappe.db.sql(
+            f"""SELECT 1 FROM `tabPatient Encounter` e
+            WHERE e.name=%(encounter)s AND e.docstatus<2 AND {clause}""",
+            args,
+        ):
+            continue
+        mapping = frappe.db.get_value(acl.VISIT, {"encounter": visit.name, "facility": facility.name}, "name")
+        if mapping and not frappe.has_permission(acl.VISIT, "read", doc=mapping):
+            return None
+        audit.decision("Dental", acl.VISIT, True, facility.name, mapping)
+        return facility.name
+    return None
+
+
+def encounter_review(facility, encounter):
+    """Non-whitelisted single-visit service for an authorized chart provider."""
+    scope, _message = context({"facility": facility}, detail=True)
+    if not scope or not isinstance(encounter, str) or not encounter:
+        acl.deny(acl.VISIT, "Dental")
+    rows = scope.encounters(encounter=encounter)
+    if len(rows) != 1 or not scope.can_read(rows[0]):
+        acl.deny(acl.VISIT, "Dental")
+    visit = acl.linked("Patient Encounter", encounter)
+    if dental_facility(visit, facility) != facility:
+        acl.deny(acl.VISIT, "Dental")
+    scope.codes = scope._codes()
+    states, consent, assessment = scope.evaluate(rows[0])
+    titles, hints = labels(), guidance()
+    checks = []
+    for area, raw in states.items():
+        state, level = scope.classify(area, raw)
+        hint = ""
+        if state not in ("Pass", "Not applicable"):
+            hint = hints[area]
+            if scope.facility.get("rule_" + area) == "Off":
+                hint = _("This check is disabled at this facility.")
+            elif area == "dental":
+                hint = assessment.guidance(dental.reasons()) or hint
+            elif state == "Unassessed" and not rows[0].mapping:
+                hint = _("Link this visit to its facility identity and practitioner first.")
+        checks.append(dict(area=area, label=titles[area], state=state, severity=level, guidance=hint))
+    return dict(checks=checks, consent=consent, mapped=assessment.mapped, expected=assessment.expected)

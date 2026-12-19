@@ -2,14 +2,14 @@
 
 [العربية](README_AR.md) · [Requirements register](REQUIREMENTS.md) · [Security](SECURITY.md) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md)
 
-**0.2.0 provides offline readiness checks for Frappe Healthcare v16.** It builds on [0.1.0](https://github.com/nagigithup/riayati_integration/tree/1d4407d4dfd2b36f8acdadf61959b33163e94a45). Use only synthetic records in isolated development. This unofficial app has no MOHAP affiliation, certification, submissions, live lookup, SSO or messaging. Its internal checks cannot establish legal or clinical compliance.
+**0.2.1 provides offline readiness checks for Frappe Healthcare v16.** It builds on [0.1.0](https://github.com/nagigithup/riayati_integration/tree/1d4407d4dfd2b36f8acdadf61959b33163e94a45). Use only synthetic records in isolated development. This unofficial app has no MOHAP affiliation, certification, submissions, live lookup, SSO or messaging. Its internal checks cannot establish legal or clinical compliance.
 
 ## Install or upgrade locally
 
 Use a MariaDB Bench with Python 3.14, Frappe, ERPNext and Healthcare v16. The development environment uses Frappe 16.63.2, ERPNext 16.62.0 and Healthcare 16.9.0. For a new local bench, fetch this release from the bench root.
 
 ```sh
-bench get-app --branch v0.2.0 https://github.com/nagigithup/riayati_integration.git
+bench get-app --branch v0.2.1 https://github.com/nagigithup/riayati_integration.git
 ```
 
 If the app already exists, back up the site and preserve local changes before updating the checkout to the release tag.
@@ -74,11 +74,19 @@ Create a **Riayati Code System** per facility, publisher, terminology and editio
 | Allergies | Visit attestation of none known or local allergy keys, one per line, mapped under Allergy. No patient-wide allergy lookup. |
 | Consent and dental | Current policy result and optional adapter output, including dental finding and procedure keys |
 
-Choose **Blocking**, **Warning**, **Informational**, **Unverified** or **Off** per facility and area. Blocking affects review only. Unverified includes unresolved policy or ambiguous evidence. Unassessed includes disabled checks, unavailable sources and insufficient evidence. Missing visible evidence can trigger a review. Unknown consent is shown separately. Counts combine generated findings with open manual issues, so one encounter can contribute several findings. A standalone issue uses its creation date. Undated cohorts include mapped people without visits. Coding coverage counts passed checks among passed and missing checks for diagnosis, medication and procedure, with dental separate. Unassessed, unverified and inapplicable checks remain visible outside that denominator.
+Choose **Blocking**, **Warning**, **Informational**, **Unverified** or **Off** per facility and area. Blocking affects review only. Unverified includes unresolved policy or ambiguous evidence. Unassessed includes disabled checks, unavailable sources and insufficient evidence. Missing visible evidence can trigger a review. Unknown consent is shown separately. Counts combine generated findings with open manual issues, so one encounter can contribute several findings. A standalone issue uses its creation date. Undated cohorts include mapped people without visits. Clinical coverage counts passed checks among passed and missing checks for diagnosis, medication and procedure. Dental coverage counts mapped finding and procedure references in accessible charts. The separate numbering check requires explicit confirmation when the provider requests UNS. See the [dental setup and counting rules](DENTAL.md). Unassessed, unverified and inapplicable checks remain visible outside that denominator.
 
 `access.py` and `hooks.py` implement document, list, link and service authorization. `base.py`, `rules.py` and `records.py` validate the app's records. `readiness.py` computes results on demand for reports and `api.py`. The local `preview.check_visit` helper retains its default-facility restriction. `audit.py` writes decisions and changes to **Riayati Access Log**. No scheduled jobs or Healthcare save hooks run. See [the adapter contract](DENTAL.md) and [requirements register](REQUIREMENTS.md).
 
+## Optional dental review in 0.2.1
+
+Existing 0.2.0 sites can migrate in place. Update the local provider separately if you need per-encounter review. A site without a provider can use the rest of the app. Keep review disabled until you have checked facility routing, chart permissions and mapping rights. See [setup, mapping examples and the provider contract](DENTAL.md).
+
+For an authorized clinician, a compatible chart can show **Riayati Readiness** on a saved encounter. The dialog checks that visit only. Save draft chart edits first. The dashboard counts visits separately from coding references. A visit can have complete procedure coding and still lack a confirmed tooth mapping. Click a reason to review the permitted encounters.
+
 ## Verification and limits
+
+For 0.2.1 we tested the consumer alone, with a local provider and with its switches disabled. Two migrations from a synthetic 0.2.0 site preserved the original fields of 88 records across 11 tables. Tests included assigned practitioners, revoked grants, submitted visits, mapping dates and overlapping versions. We reconciled the dashboard with the source entries and checked English and Arabic on desktop and mobile.
 
 Version 0.2.0 was exercised on isolated MariaDB sites with synthetic records. Checks covered fresh installation, repeated migration from 0.1.0, original record preservation, all 13 DocType permission models, role and facility boundaries, twelve clinical checks, English and Arabic Desk routes and narrow screens. See [reproducible checks](CONTRIBUTING.md). Use only native FDI input or a provider-confirmed conversion with explicit provenance. Undeclared numbering and unconfirmed conversions stay unassessed. No automatic conversion runs.
 

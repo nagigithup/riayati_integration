@@ -284,3 +284,41 @@ Review the encounter comment and visible linked clinical notes.,راجع تعل�
 "Review tooth, surface, treatment status and dental mappings.",راجع السن والسطح وحالة العلاج وربط رموز الأسنان.
 "Check rule settings, source access and available visit evidence.",تحقق من إعدادات القاعدة وإمكانية الوصول للمصدر والأدلة المتاحة للزيارة.
 Review the open manual issue.,راجع الملاحظة اليدوية المفتوحة.
+Dental numbering,ترقيم الأسنان
+UNS,نظام ترقيم الأسنان الشامل (UNS)
+Tooth mapping independently confirmed,تم التحقق بشكل مستقل من ربط السن
+Confirm the original FDI tooth and the reviewed UNS target before approval.,تحقق من رقم السن الأصلي بنظام FDI والرقم المقابل الذي تمت مراجعته بنظام UNS قبل الاعتماد.
+Choose UNS and use a local key such as FDI:11.,اختر نظام UNS واستخدم مفتاحاً محلياً مثل FDI:11.
+Confirm the reviewed tooth mapping before approval.,أكّد مراجعة ربط السن قبل الاعتماد.
+Missing procedure codes,رموز الإجراءات الناقصة
+Check the procedure key and its approved mapping on the visit date.,تحقق من مفتاح الإجراء وربطه المعتمد في تاريخ الزيارة.
+Missing finding codes,رموز الملاحظات الناقصة
+Check the finding key and its approved mapping on the visit date.,تحقق من مفتاح الملاحظة وربطها المعتمد في تاريخ الزيارة.
+Missing or invalid tooth information,معلومات السن الناقصة أو غير الصالحة
+Review the original FDI tooth number and dentition.,راجع رقم السن الأصلي بنظام FDI ونوع الأسنان الدائمة أو اللبنية.
+Invalid tooth surfaces,أسطح الأسنان غير الصالحة
+Select a supported tooth surface or leave it blank when inapplicable.,اختر سطحاً مدعوماً للسن أو اتركه فارغاً إذا لم ينطبق.
+Missing numbering mappings,روابط ترقيم الأسنان الناقصة
+Verify numbering provenance and an approved tooth mapping. Do not infer a conversion.,تحقّق من مصدر الترقيم والربط المعتمد للسن. لا تفترض تحويلاً بين النظامين.
+Invalid treatment status,حالة علاج غير صالحة
+Check the treatment status in the source chart.,راجع حالة العلاج في مخطط الأسنان الأصلي.
+Empty dental visits,زيارات أسنان بلا سجلات نشطة
+No active entries were returned. Review applicability and the visit record.,لا توجد سجلات نشطة. راجع مدى انطباق الفحص وسجل الزيارة.
+Adapter unavailable,موائم الأسنان غير متاح
+Check the facility switch and local adapter registration.,تحقق من تفعيل الموائم في المنشأة وتسجيله محلياً.
+Dental source unavailable,مصدر بيانات الأسنان غير متاح
+Check the visit links and assigned practitioner access.,تحقق من روابط الزيارة وصلاحيات الممارس المعيّن.
+Adapter needs review,موائم الأسنان يحتاج إلى مراجعة
+Check the provider configuration and returned fields.,تحقق من إعدادات المزوّد والحقول التي يعيدها.
+Dental check disabled,فحص الأسنان معطّل
+Review the facility dental rule.,راجع قاعدة فحص الأسنان في المنشأة.
+This check is disabled at this facility.,هذا الفحص معطّل في هذه المنشأة.
+Link this visit to its facility identity and practitioner first.,اربط هذه الزيارة أولاً بهوية المريض وممارسه في المنشأة.
+Dental review reason,سبب مراجعة الأسنان
+All dental reasons,جميع أسباب مراجعة الأسنان
+Mapped findings and procedures in accessible charts,الملاحظات والإجراءات المرتبطة بالرموز في المخططات المتاحة
+Dental readiness,جاهزية طب الأسنان
+Review dental findings,مراجعة نتائج فحص الأسنان
+Assessed dental encounters,زيارات الأسنان المقيّمة
+Unassessed dental encounters,زيارات الأسنان غير المقيّمة
+Each reason counts affected encounters once. A visit can have several reasons. Numbering is reviewed separately from code coverage.,تُحسب كل زيارة مرة واحدة لكل سبب وقد تشمل عدة أسباب. يُراجع الترقيم بصورة منفصلة عن تغطية الرموز.

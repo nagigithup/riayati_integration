@@ -8,6 +8,10 @@ The offline foundation provides six mapping and configuration documents, manual 
 
 Phase 2 adds facility grants and shared-company routing, consent history, access logging, identity events, versioned coding, twelve local checks, a dental extension point and a bilingual dashboard. Review the [requirements register](REQUIREMENTS.md), permission changes and [acceptance checklist](CONTRIBUTING.md) when upgrading. Synthetic verification covers fresh installation, upgrade, repeated migrations, permission boundaries and English and Arabic Desk screens.
 
+## 0.2.1 · Phase 3A · Offline dental review
+
+The optional provider contract supports a single saved visit, practitioner and facility authorization, local coding keys and independently confirmed numbering references. Dashboard reasons distinguish empty visits, unavailable providers and restricted sources. The original FDI number stays in the chart. The [setup guide](DENTAL.md) describes the checks and their limits.
+
 ## Decisions before any connectivity
 
 Confirm the facility profile, applicable security controls, consent and exception procedures, identity correction and reversal rules, accepted editions and terminology rights. Resolve dental numbering and clinical requirements. Establish audit review, retention and independent protection. Assess loading on high-volume cohorts and obtain operational sign-off.

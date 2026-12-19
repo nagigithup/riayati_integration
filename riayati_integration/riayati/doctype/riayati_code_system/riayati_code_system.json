@@ -19,7 +19,7 @@
    "fieldtype": "Select",
    "reqd": 1,
    "in_list_view": 1,
-   "options": "ICD\nICD-10-CM\nCPT\nCDT\nLOINC\nSNOMED CT\nUCUM\nUAE Drug List\nDOH Drug Code\nMedication identifier\nOther",
+   "options": "ICD\nICD-10-CM\nCPT\nCDT\nLOINC\nSNOMED CT\nUCUM\nUNS\nUAE Drug List\nDOH Drug Code\nMedication identifier\nOther",
    "default": "ICD"
   },
   {
@@ -78,5 +78,5 @@
   "valid_until"
  ],
  "owner": "Administrator",
- "modified": "2026-12-19 20:10:00.000000"
+ "modified": "2026-12-19 21:00:00.000000"
 }
