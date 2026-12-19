@@ -12,7 +12,7 @@ frappe.pages["riayati-clinical-viewer"].on_page_load = function (wrapper) {
 	add(notice, "strong", __("LOCAL DEMONSTRATION — SYNTHETIC DATA"));
 	add(notice, "small", __("No external login or record lookup."));
 	const content = add(root, "section", "").attr("aria-live", "polite");
-	let epoch = 0, timer, facility;
+	let epoch = 0, timer, facility, series = 1;
 	function clear() {
 		clearTimeout(timer);
 		content.empty();
@@ -26,7 +26,7 @@ frappe.pages["riayati-clinical-viewer"].on_page_load = function (wrapper) {
 		const ticket = ++epoch;
 		content.empty();
 		try {
-			const data = await api("read", { facility, version });
+			const data = await api("read", { facility, series, version });
 			if (ticket !== epoch) return;
 			clearTimeout(timer);
 			if (!data.remaining) return denied();
@@ -72,6 +72,8 @@ frappe.pages["riayati-clinical-viewer"].on_page_load = function (wrapper) {
 		} catch { if (ticket === epoch) denied(); }
 	}
 	wrapper.load_viewer = async () => {
+		series = Number(frappe.route_options?.series || 1);
+		frappe.route_options = null;
 		const ticket = clear();
 		try {
 			const access = await api("available");

@@ -10,6 +10,10 @@
 
 The application includes the earlier readiness checks. It builds on [0.1.0](https://github.com/nagigithup/riayati_integration/tree/1d4407d4dfd2b36f8acdadf61959b33163e94a45). Use only synthetic records in isolated development. This unofficial app has no MOHAP affiliation, certification, submissions, live lookup, SSO or external messaging. Its internal checks cannot establish legal or clinical compliance.
 
+## Riayati Integration for Frappe Healthcare · Nagi Albashra
+
+[Architecture and profile matrix](ARCHITECTURE.md) · [Installation](INSTALLATION.md) · [15-step Demo Center](DEMO.md) · [Onboarding checklist](ONBOARDING.md) · [Verification](VERIFICATION.md) · [Changes](CHANGELOG.md)
+
 ## Install or upgrade locally
 
 Use a MariaDB Bench with Python 3.14, Frappe, ERPNext and Healthcare v16. The development environment uses Frappe 16.63.2, ERPNext 16.62.0 and Healthcare 16.9.0. The following command selects the 0.5.0 release.

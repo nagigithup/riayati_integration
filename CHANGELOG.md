@@ -4,6 +4,7 @@
 
 - Added a disabled-by-default training viewer with an optional in-process SAML exchange, expiring synthetic certificates, replay checks and simulated Record Indicator.
 - Restricted every viewer read to the pinned practitioner, training visit, active Desk session, facility grant and consent. Migrate settings and Desk metadata.
+- Added a restricted bilingual Demo Center with guided registration, result versions, retry recovery and authorized history. Added installation, architecture and onboarding materials.
 
 ## 0.4.0 · 2026-12-19
 

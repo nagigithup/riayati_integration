@@ -10,6 +10,8 @@ from clinical_checks import TrainingSite
 from frappe.sessions import hash_sid
 from integration import run
 from riayati_integration import access as acl
+from riayati_integration import demo
+from riayati_integration.hl7 import service
 from riayati_integration.viewer import api, protocol
 
 
@@ -89,6 +91,30 @@ class Viewer(TrainingSite):
         self.assertNotIn("Assertion", str(response))
         api.close(self.facility)
         self.assertRaises(frappe.PermissionError, api.read, self.facility)
+
+    def test_viewer_access_does_not_grant_presenter_access(self):
+        api.launch(self.facility)
+        with patch.dict(
+            frappe.conf,
+            riayati_demo_reset=1,
+            riayati_demo_operator=self.user,
+            riayati_demo_facility=self.facility,
+        ):
+            self.assertRaises(frappe.PermissionError, demo.overview)
+            self.assertRaises(frappe.PermissionError, demo.language, "ar")
+            self.assertRaises(frappe.PermissionError, service.reset_demo, self.facility, 0)
+            self.assertRaises(
+                frappe.PermissionError, service.draft, self.facility, "A04", "guided", "success", 9999
+            )
+
+    def test_patient_binding_and_desk_session(self):
+        api.launch(self.facility)
+        with patch.dict(self.pin, patient="SIM-OTHER"):
+            self.assertRaises(frappe.PermissionError, api.read, self.facility)
+        with patch.dict(frappe.session, sid=uuid4().hex):
+            self.assertRaises(frappe.PermissionError, api.read, self.facility)
+        self.assertEqual(api.read(self.facility)["document"]["visit"], "SIMVISIT01")
+        api.close(self.facility)
 
     def test_session_expiry(self):
         api.launch(self.facility)

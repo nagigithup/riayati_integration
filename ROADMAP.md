@@ -28,4 +28,4 @@ The [clinical exercise](CLINICAL.md) generates a bounded vital ORU. Laboratory, 
 
 Confirm the facility profile, applicable security controls, consent and exception procedures, identity correction and reversal rules, accepted editions and terminology rights. Resolve dental numbering and clinical requirements. Establish audit review, retention and independent protection. Assess loading on high-volume cohorts and obtain operational sign-off.
 
-If separately authorized, plan an isolated synthetic sandbox with agreed interface versions, acknowledgements, failure handling and replay safeguards. No transport, SSO or live connection is included.
+If separately authorized, plan an isolated synthetic sandbox with agreed interface versions, acknowledgements, failure handling and replay safeguards. External SSO and message transport remain out of scope. The [Demo Center](DEMO.md) runs locally.

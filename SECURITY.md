@@ -1,6 +1,10 @@
 # Security boundaries
 
-Version 0.3.0 is for isolated offline simulation. Use synthetic data only. Isolate mail, integrations, telemetry, workers and backups independently. The app contains no transport. Keep identifiers, evidence references, small cohorts, logs and backups private.
+[العربية](SECURITY_AR.md) · [Viewer threat boundaries](VIEWER.md) · [Architecture](ARCHITECTURE.md)
+
+Keep the training binding and presenter account private. Never trust the temporary local certificate outside its generating process. Do not cache, log or share viewer sessions. Reset Demo retains every historical run. Remove the isolated environment under an agreed retention policy when the exercise ends.
+
+Version 0.5.0 is for isolated offline simulation. Use synthetic data only. Isolate mail, integrations, telemetry, workers and backups independently. The app contains no transport. Keep identifiers, evidence references, small cohorts, logs and backups private.
 
 ## Simulation
 

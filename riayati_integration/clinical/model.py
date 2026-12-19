@@ -70,17 +70,7 @@ def build(doc: Report, series: int, control: str, at: datetime):
     if out.findings:
         return out
     # Share the bounded synthetic demographics and PV1 encoder. No ADT-only segments.
-    base = replace(
-        synthetic.snapshot(doc.facility, "A04", "standard", series, "success"),
-        identifier=IDENTIFIER,
-        visit=doc.visit,
-        consent_visit=doc.visit,
-        mrn=doc.mrn,
-        visit_mrn=doc.mrn,
-        provider=doc.provider,
-        visit_provider=doc.provider,
-        admitted=doc.admitted,
-    )
+    base = admission(doc, series)
     shared = adt.build(base, control, at)
     if shared.findings:
         return shared
@@ -126,3 +116,17 @@ def build(doc: Report, series: int, control: str, at: datetime):
         ]
     )
     return out
+
+
+def admission(doc: Report, series: int):
+    return replace(
+        synthetic.snapshot(doc.facility, "A04", "standard", series, "success"),
+        identifier=IDENTIFIER,
+        visit=doc.visit,
+        consent_visit=doc.visit,
+        mrn=doc.mrn,
+        visit_mrn=doc.mrn,
+        provider=doc.provider,
+        visit_provider=doc.provider,
+        admitted=doc.admitted,
+    )

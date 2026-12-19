@@ -101,6 +101,14 @@ def revision(event):
     return model.REVISION if event == "R01" else adt.REVISION
 
 
+def cases(event):
+    if event == "R01":
+        return model.CASES
+    if event == "A04":
+        return (*synthetic.CASES, "guided")
+    return synthetic.CASES
+
+
 def render(doc, source, settings, *, lock=False):
     result = adt.Result()
     profile = profile_for(source, doc.event_code, lock=lock)
@@ -108,10 +116,7 @@ def render(doc, source, settings, *, lock=False):
         result.issue("MSH-9", "profile")
     if not synthetic_facility(source):
         result.issue("MSH-4", "facility")
-    if (
-        doc.case_key not in (model.CASES if doc.event_code == "R01" else synthetic.CASES)
-        or doc.sim_scenario not in ack.SCENARIOS
-    ):
+    if doc.case_key not in cases(doc.event_code) or doc.sim_scenario not in ack.SCENARIOS:
         result.issue("MSH-9", "profile")
     if doc.case_key != "standard" and not settings.demo_enabled:
         result.issue("MSH-9", "demo")
@@ -121,6 +126,12 @@ def render(doc, source, settings, *, lock=False):
     if doc.event_code == "R01":
         report = context.resolve(source, settings)[model.CASES.index(doc.case_key)]
         result = model.build(report, doc.series_no, doc.control_id, at)
+    elif doc.case_key == "guided":
+        if not can_reset(source, settings):
+            acl.deny(acl.MESSAGE)
+        result = adt.build(
+            model.admission(context.resolve(source, settings)[0], doc.series_no), doc.control_id, at
+        )
     else:
         snapshot = synthetic.snapshot(
             source.license_no, doc.event_code, doc.case_key, doc.series_no, doc.sim_scenario
@@ -165,7 +176,7 @@ def record(doc, operation, state, *, outcome="", code="", findings=None, due=Non
 def create(source, settings, event, case, scenario, series, *, reserved=False):
     require(event in PROFILES, _("MSH-9 · Enable the matching 4.2 profile for this facility."))
     require(
-        case in (model.CASES if event == "R01" else synthetic.CASES)
+        case in cases(event)
         and scenario in ack.SCENARIOS
         and isinstance(series, int)
         and (10000 <= series <= 2147483647 if reserved else 1 <= series <= 9999),
@@ -174,6 +185,14 @@ def create(source, settings, event, case, scenario, series, *, reserved=False):
     require(synthetic_facility(source), _("Select a synthetic facility with a SIM- license."))
     if case != "standard" and not settings.demo_enabled:
         acl.deny(acl.MESSAGE, "Create")
+    if case == "guided":
+        if (
+            not can_reset(source, settings)
+            or scenario != "success"
+            or series != 19999 - latest_run(source.name, lock=True)
+        ):
+            acl.deny(acl.MESSAGE)
+        context.resolve(source, settings)
     if event == "R01":
         context.resolve(source, settings)
         require(scenario == "success", _("Use the clinical exercise for result revisions."))

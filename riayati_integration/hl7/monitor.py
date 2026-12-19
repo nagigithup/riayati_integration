@@ -48,6 +48,7 @@ def reasons():
 
 def cases():
     return {
+        "guided": _("Guided check-in"),
         "pulse_preliminary": _("Preliminary heart rate"),
         "pulse_final": _("Final heart rate"),
         "pulse_corrected": _("Corrected heart rate"),

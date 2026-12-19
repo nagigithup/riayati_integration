@@ -40,3 +40,14 @@ cd sites
 The runner creates synthetic fixtures, blocks non-loopback socket connections during the test run, suppresses email and queued jobs, and rolls back each case. Keep the site disposable even with rollback. Independent audit decisions can survive rollback. Verify the workspace, settings and reports for all three roles. Check the disabled state before enabling local review.
 
 Use only synthetic examples in issues, tests and pull requests. Exclude dumps, screenshots of real systems, credentials, external specifications and proprietary terminology. Submit original or appropriately licensed code under the repository's MIT license. Describe the change, its effect on permissions and report scope, and the checks performed.
+
+## Clinical and viewer checks
+
+Use a new disposable site with the clinical training binding absent. Reserve the persistent presenter site for demonstration. Run the following with the dedicated bench interpreter from its sites directory. The viewer suite requires the optional viewer dependencies. Run the two parser checks in a separate environment with python-hl7 0.6.1 and HL7apy 1.3.5.
+
+```sh
+../env/bin/python ../apps/riayati_integration/tests/clinical_checks.py riayati-qa.localhost -v
+../env/bin/python ../apps/riayati_integration/tests/viewer_checks.py riayati-qa.localhost -v
+```
+
+From the app checkout run `python tests/independent_hl7.py` and `python tests/independent_oru.py` with both parsers and the checkout on the Python path. Repeat the server checks on an isolated site with an approved dental provider installed. Compare permissions, fixture records and prior ledger steps across two migrations. Review the [guided demonstration](DEMO.md) in both languages and at mobile width. Check that an unauthorized viewer cannot launch, that revocation prevents reads and that the viewer receives the selected series.

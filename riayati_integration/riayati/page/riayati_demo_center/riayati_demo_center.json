@@ -1,0 +1,16 @@
+{
+ "doctype": "Page",
+ "title": "Demo Center",
+ "name": "riayati-demo-center",
+ "page_name": "riayati-demo-center",
+ "module": "Riayati",
+ "roles": [
+  {
+   "role": "Riayati Manager"
+  }
+ ],
+ "standard": "Yes",
+ "system_page": 0,
+ "owner": "Administrator",
+ "modified": "2026-12-20 00:06:00.000000"
+}

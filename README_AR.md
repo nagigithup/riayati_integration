@@ -10,6 +10,10 @@
 
 يحتفظ التطبيق بفحوص الجاهزية المحلية السابقة. وهو مبني على الإصدار [0.1.0](https://github.com/nagigithup/riayati_integration/tree/1d4407d4dfd2b36f8acdadf61959b33163e94a45). استخدم بيانات اصطناعية حصراً في بيئة تطوير معزولة. هذا التطبيق مستقل وغير معتمد من وزارة الصحة ووقاية المجتمع. لا يرسل البيانات ولا يتصل برعايتي ولا يدعم الدخول الموحد أو تبادل الرسائل خارج الموقع. نتائج المراجعة الداخلية لا تثبت الامتثال القانوني أو السريري.
 
+## Riayati Integration for Frappe Healthcare · Nagi Albashra
+
+[البنية التقنية](ARCHITECTURE_AR.md) · [التثبيت](INSTALLATION_AR.md) · [مركز العرض](DEMO_AR.md) · [طلب الانضمام](ONBOARDING_AR.md) · [التحقق](VERIFICATION_AR.md) · [التغييرات](CHANGELOG_AR.md) · [الأمان](SECURITY_AR.md) · [المتطلبات](REQUIREMENTS_AR.md) · [الخطة](ROADMAP_AR.md)
+
 ## التثبيت والترقية محلياً
 
 يتطلب التطبيق MariaDB وPython 3.14 والإصدار 16 من Frappe وERPNext وHealthcare. بيئة التطوير تستخدم Frappe 16.63.2 وERPNext 16.62.0 وHealthcare 16.9.0. يجلب الأمر التالي الإصدار 0.5.0.

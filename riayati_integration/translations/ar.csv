@@ -526,3 +526,49 @@ History is limited to this training visit. Dental content is an internal example
 Open the training encounter,فتح الزيارة التدريبية
 "Verify the assigned practitioner, consent and local SAML session.",تحقق من الممارس المعيّن والموافقة وجلسة SAML المحلية.
 Launch local viewer,فتح العارض المحلي
+Demo Center,مركز العرض
+Overview,نظرة عامة
+Review six simulated messages. The guided registration and clinical revisions use a separate series.,راجع ست رسائل محاكية. يستخدم التسجيل الموجّه وإصدارات النتائج سلسلة مستقلة.
+Patient registration,تسجيل المريض
+Inspect the synthetic patient created during setup. No patient search is used.,راجع سجل المريض الاصطناعي الذي أُنشئ أثناء الإعداد. لا يُستخدم بحث عن المرضى.
+The training identity was verified locally. No external identity lookup is performed.,جرت مراجعة هوية التدريب محلياً دون استعلام خارجي.
+Patient consent,موافقة المريض
+A current grant for this visit is required. Withdrawal stops access to the exercise.,تتطلب الزيارة موافقة سارية. يتوقف الوصول إلى التمرين عند سحبها.
+GP encounter,زيارة الطبيب العام
+The preloaded consultation belongs to the assigned practitioner and facility.,ترتبط الاستشارة المُعدّة مسبقاً بالممارس والمنشأة المحددين.
+Clinical assessment,التقييم السريري
+Review the internal assessments and the linked heart rate. DG1-6 remains blocked.,راجع التقييمات الداخلية وقياس معدل القلب المرتبط بالزيارة. يبقى الحقل DG1-6 محظوراً.
+Dental treatment,علاج الأسنان
+The planned FDI example belongs to the internal model. No numbering conversion is performed.,مثال العلاج المخطط بترقيم FDI جزء من النموذج الداخلي. لا يجري تحويل للأرقام.
+Laboratory results,نتائج المختبر
+Generate result revisions in order. The laboratory example stays internal. Only heart rate goes into the simulated ORU.,أنشئ إصدارات النتائج بالترتيب. يبقى مثال المختبر داخلياً وتُدرج قراءة القلب فقط في رسالة ORU المحاكية.
+Generate HL7,إنشاء رسالة HL7
+Create an A04 draft for the training visit. No message leaves this site.,أنشئ مسودة A04 لزيارة التدريب. لا تغادر أي رسالة هذا الموقع.
+Validate contents,التحقق من المحتوى
+"Validate the draft, then inspect the T processing mode, MRN and visit identifier.",تحقق من المسودة ثم راجع وضع الاختبار T ورقم الملف ومعرّف الزيارة.
+Simulate acceptance,محاكاة القبول
+Queue the validated message and run one local acknowledgement.,أضف الرسالة المتحقق منها إلى قائمة الانتظار ثم نفّذ إقراراً محلياً واحداً.
+Rejection and correction,الرفض والتصحيح
+AR is terminal. Compare the failed identity check with the complete guided registration. The separate A08 corrects a name.,الرفض AR نهائي. قارن فشل التحقق من الهوية بالتسجيل الموجّه المكتمل. تصحح رسالة A08 المنفصلة الاسم.
+Timeout and retry,انتهاء المهلة وإعادة المحاولة
+"After the delay, requeue the passport example and simulate once. Both attempts remain visible.",بعد انتهاء المهلة أعد إدراج مثال جواز السفر ثم نفّذ المحاكاة مرة واحدة. تبقى المحاولتان ظاهرتين.
+Open the local viewer and launch the short-lived training session. Use Back to return here.,افتح العارض المحلي وابدأ جلسة التدريب المؤقتة. استخدم رجوع للعودة إلى هنا.
+Activity history,سجل النشاط
+Review the authorized message steps for this run. Full access logs remain restricted to administrators.,راجع خطوات الرسائل المصرح بها لهذه الجولة. تقتصر سجلات الوصول الكاملة على المسؤولين.
+The isolated demonstration is unavailable. Check your session and grant.,العرض المعزول غير متاح. تحقق من الجلسة والتفويض.
+Guided check-in,التسجيل الموجّه
+Offline training · No external delivery or certification,تدريب دون اتصال · لا إرسال خارجي أو اعتماد رسمي
+English,الإنجليزية
+Arabic,العربية
+Walkthrough,خطوات العرض
+Step {0} of {1},الخطوة {0} من {1}
+Guided series {0},السلسلة الموجّهة {0}
+Local medical record number,رقم الملف الطبي المحلي
+Verification,التحقق
+Local training only,تدريب محلي فقط
+Purpose,الغرض
+Visit,الزيارة
+Dental adapter,موائم الأسنان
+Configured · review separately,مُعدّ · راجعه بشكل منفصل
+Unavailable,غير متاح
+Start a supported demonstration series.,ابدأ سلسلة عرض مدعومة.
