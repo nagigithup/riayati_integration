@@ -50,11 +50,14 @@ class Report:
     code: str
     edition: str
 
-    def validate(self):
+    def validate(self, source=None):
         issues = adt.Result()
         if self.version not in (1, 2, 3) or self.status != STATES[self.version - 1]:
             issues.issue("OBX-11", "revision")
-        if (self.visit, self.mrn, self.provider) != (VISIT, MRN, PROVIDER):
+        expected = (VISIT, MRN, PROVIDER) if source is None else (source.visit, source.mrn, source.provider)
+        if (self.visit, self.mrn, self.provider) != expected or (
+            source and (source.facility, source.admitted) != (self.facility, self.admitted)
+        ):
             issues.issue("PV1-19", "relationship")
         if self.code != "8867-4" or not self.edition:
             issues.issue("OBX-3", "terminology")
@@ -65,12 +68,12 @@ class Report:
         return issues
 
 
-def build(doc: Report, series: int, control: str, at: datetime):
-    out = doc.validate()
+def build(doc: Report, series: int, control: str, at: datetime, *, source: adt.Snapshot | None = None):
+    out = doc.validate(source)
     if out.findings:
         return out
     # Share the bounded synthetic demographics and PV1 encoder. No ADT-only segments.
-    base = admission(doc, series)
+    base = source if source else admission(doc, series)
     shared = adt.build(base, control, at)
     if shared.findings:
         return shared

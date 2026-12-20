@@ -1,6 +1,6 @@
 # Riayati Integration for Frappe Healthcare
 
-**Nagi Albashra · Technical architecture · v0.5.0**
+**Nagi Albashra · Technical architecture · v0.5.1**
 
 [العربية](ARCHITECTURE_AR.md) · [Installation](INSTALLATION.md) · [Security](SECURITY.md) · [Onboarding](ONBOARDING.md)
 
@@ -43,7 +43,7 @@ There is no external destination. The readiness dashboard reviews records on dem
 | Simulator | Simulation Settings, Message Profile, Message, Message Attempt | Hold configuration, queue state, control IDs, fingerprints and ordered steps. |
 | Native Healthcare | Patient, Healthcare Practitioner, Patient Encounter, Vital Signs | Read the pinned fixture under source permissions. Provisioning is an explicit one-time console action. |
 
-All 17 app DocTypes use the Riayati prefix. Host permissions still apply. Managers cannot use an integration grant to read a restricted chart. A reviewer can review allowed aggregate information. A provisioning administrator manages settings and access logs. The built-in framework Administrator retains privileged functions. The viewer and demo add a named account restriction.
+All 18 app DocTypes use the Riayati prefix. Host permissions still apply. Managers cannot use an integration grant to read a restricted chart. A reviewer can review allowed aggregate information. A provisioning administrator manages settings and access logs. The built-in framework Administrator retains privileged functions. The viewer and demo add a named account restriction.
 
 ## Profile matrix
 
@@ -61,3 +61,5 @@ All 17 app DocTypes use the Riayati prefix. Host permissions still apply. Manage
 A draft must validate before queueing. A validation failure cannot produce wire content. Only queued messages can simulate a response. AA accepts locally. AE and AR reject permanently. Temporary failures permit bounded manual retry after backoff. Mismatched or malformed replies fail closed. Cancellation terminates pending work. Locks, request keys, sequence checks and unique indexes protect concurrent attempts. A failed transaction cannot leave a partial ledger step.
 
 Use [the profile matrix](MESSAGE_SPEC.md), [clinical register](CLINICAL.md), [viewer design](VIEWER.md) and [dental contract](DENTAL.md) to evaluate the exact scope. The [verification guide](CONTRIBUTING.md) describes repeatable checks.
+
+The private Demo Run ledger binds the current journey to the authenticated session. Earlier native records and message histories remain available for authorized administration. See [training setup](INTERACTIVE_SETUP.md).

@@ -572,3 +572,111 @@ Dental adapter,موائم الأسنان
 Configured · review separately,مُعدّ · راجعه بشكل منفصل
 Unavailable,غير متاح
 Start a supported demonstration series.,ابدأ سلسلة عرض مدعومة.
+A04 registration · A08 update · R01 heart rate only,تسجيل A04 · تحديث A08 · معدل القلب فقط في R01
+Add a fictional tablet to the encounter prescription. No dispensing or billing.,أضف قرصاً افتراضياً إلى وصفة الزيارة دون صرف أو فوترة.
+Add prescription,إضافة وصفة
+Appointment,الموعد
+Arabic training name,اسم تدريبي بالعربية
+Attach a generated training number to this MRN. There is no identity lookup.,اربط رقماً تدريبياً مولّداً برقم الملف دون إجراء استعلام عن الهوية.
+Book appointment,حجز موعد
+Change patient language,تغيير لغة المريض
+Chart adapter unavailable. Dental information remains unassessed.,موائم مخطط الأسنان غير متاح. تبقى معلومات الأسنان دون تقييم.
+"Check OBX-5 against the submitted pulse. Simulate a timeout, wait for backoff and retry once.",قارن OBX-5 بالنبض المسجّل. حاكِ انتهاء المهلة ثم انتظر وأعد المحاولة مرة واحدة.
+Check the updated PID-15 language in A08 and simulate acceptance.,راجع تحديث اللغة في الحقل PID-15 لرسالة A08 وحاكِ القبول.
+Choose a generated identity. No existing patient is selectable.,اختر هوية مولّدة. لا يمكن اختيار مريض موجود.
+Clinical Procedure,إجراء سريري
+Clinical procedure,إجراء سريري
+Compare the corrected name and new control ID. The MRN and visit stay the same.,قارن الاسم المصحح ومعرّف الرسالة الجديد. يبقى رقم الملف والزيارة كما هما.
+"Confirm a second visit grant, save a planned occlusal sealant and verify the FDI tooth through the chart adapter.",أكّد الموافقة للزيارة الثانية واحفظ علاجاً وقائياً مخططاً للسطح الإطباقي وتحقق من رقم السن بنظام FDI عبر موائم المخطط.
+Continue without a chart,المتابعة دون مخطط
+Correct given name,تصحيح الاسم الأول
+Correct registration,تصحيح التسجيل
+Corrected registration,التسجيل المصحّح
+Create GP visit and grant consent,إنشاء زيارة طبيب عام ومنح الموافقة
+Create dental visit and grant consent,إنشاء زيارة أسنان ومنح الموافقة
+Current training records · Local review only,سجلات التدريب الحالية · مراجعة محلية فقط
+Demographic update,تحديث بيانات المريض
+Dental encounter,زيارة الأسنان
+"Diagnosis, prescription, procedure, laboratory and dental mappings are pending. No FDI conversion.",لا يزال ربط التشخيص والوصفة والإجراء والمختبر والأسنان قيد التأكيد. لا يُحوّل ترقيم FDI.
+English training name,اسم تدريبي بالإنجليزية
+FDI 16 · Permanent,FDI 16 · سن دائم
+FDI 55 · Primary,FDI 55 · سن لبني
+Grant local consent,منح الموافقة المحلية
+Interactive Demo,العرض التفاعلي
+Interactive heart rate,معدل القلب التفاعلي
+Interactive registration,التسجيل التفاعلي
+Journey complete,اكتملت الرحلة
+Journey step,خطوة الرحلة
+"Journey unavailable. Check the local session, assignment, source permissions and consent.",الرحلة غير متاحة. راجع الجلسة والتعيين وصلاحيات المصدر والموافقة.
+Lab Test,فحص مخبري
+Laboratory result,نتيجة المختبر
+Link the consultation to this booking and confirm visit-specific consent.,اربط الاستشارة بهذا الحجز وأكّد الموافقة الخاصة بالزيارة.
+Local records only,سجلات محلية فقط
+Message activity history,سجل نشاط الرسائل
+New patient,مريض جديد
+No training appointment slot is available.,لا يتوفر موعد تدريبي.
+Occlusal,إطباقي
+Only this training journey is shown. Dental entries require source access.,تظهر هذه الرحلة التدريبية فقط. تتطلب بيانات الأسنان صلاحية الوصول إلى المصدر.
+Open the viewer for this patient and inspect every message attempt below.,افتح عارض هذا المريض وراجع جميع محاولات الرسائل أدناه.
+Order a fictional analyte and submit a score. Laboratory HL7 mapping remains pending.,اطلب فحصاً افتراضياً واعتمد الدرجة. لا يزال ربط المختبر برسائل HL7 قيد التأكيد.
+Patient Appointment,موعد المريض
+Patient Encounter,زيارة المريض
+Pending,قيد الانتظار
+Planned,مخطط
+Preferred language update,تحديث اللغة المفضلة
+Prescription,الوصفة
+Print language,لغة الطباعة
+Record a local assessment. DG1-6 remains blocked.,سجّل تقييماً محلياً. يظل الحقل DG1-6 محظوراً.
+Record a local caregiver viewing grant. Confirm consent separately for each visit.,سجّل موافقة محلية لعرض مقدم الرعاية وأكّد الموافقة لكل زيارة على حدة.
+Record diagnosis,تسجيل التشخيص
+Record synthetic ID,تسجيل الهوية الاصطناعية
+Refresh the training journey before continuing.,حدّث الرحلة التدريبية قبل المتابعة.
+Register synthetic patient,تسجيل مريض اصطناعي
+Register to see the linked records here.,سجّل المريض لعرض السجلات المرتبطة هنا.
+Reserve the next training slot. The patient can arrive early for the demonstration.,احجز أقرب موعد تدريبي. يمكن للمريض الحضور مبكراً لأغراض العرض.
+Riayati Demo Run,جولة عرض رعايتي
+Scheduled,مجدول
+Score,درجة
+Start a new training journey? Existing records and history are retained.,هل تريد بدء رحلة تدريبية جديدة؟ تبقى السجلات والتاريخ محفوظين.
+Submit result,اعتماد النتيجة
+Submit the patient's pulse in beats per minute. This observation supplies the ORU.,اعتمد نبض المريض بالنبضات في الدقيقة. تُستخدم هذه الملاحظة في رسالة ORU.
+Submit vital signs,اعتماد العلامات الحيوية
+Supported offline messages,الرسائل المدعومة دون اتصال
+Switch the patient's print language between English and Arabic to demonstrate A08.,بدّل لغة طباعة المريض بين الإنجليزية والعربية لعرض رسالة A08.
+Synthetic Emirates ID,هوية إماراتية اصطناعية
+The rejected A04 remains terminal. Apply the training name correction on this patient.,يبقى رفض A04 نهائياً. طبّق تصحيح الاسم التدريبي على هذا المريض.
+Training fatigue,إرهاق تدريبي
+Training record,سجل التدريب
+Training record references,مراجع سجلات التدريب
+Training review,مراجعة تدريبية
+Validate and preview A04 before queueing. The first response is a scripted rejection.,تحقق من A04 وعاينها قبل إدراجها في الطابور. يحاكي الرد الأول الرفض.
+Vital Signs,العلامات الحيوية
+"Submit, start and complete the training procedure linked to this order.",اعتمد الإجراء التدريبي المرتبط بهذا الطلب ثم ابدأه وأكمله.
+Complete procedure,إكمال الإجراء
+Completed,مكتمل
+Customer {0} created and linked to Patient,تم إنشاء العميل {0} وربطه بالمريض
+Training Clinic,عيادة التدريب
+Presentation session,جلسة العرض
+GP submission,اعتماد زيارة الطبيب العام
+Dental submission,اعتماد زيارة الأسنان
+Submitted,معتمد
+Optional clinical finalization,الاعتماد السريري الاختياري
+Submit completed encounters through Healthcare. Submitted charts become read-only.,اعتمد الزيارات المكتملة عبر نظام الرعاية الصحية. تصبح المخططات المعتمدة للقراءة فقط.
+Submit encounters,اعتماد الزيارات
+Submit the completed training encounters now?,هل تريد اعتماد الزيارات التدريبية المكتملة الآن؟
+Clinical encounters submitted,تم اعتماد الزيارات السريرية
+Receptionist,موظف الاستقبال
+General Practitioner,الطبيب العام
+Dentist,طبيب الأسنان
+Complete and submit GP encounter,إكمال زيارة الطبيب العام واعتمادها
+Save plan and submit dental encounter,حفظ الخطة واعتماد زيارة الأسنان
+Submitted encounters,الزيارات المعتمدة
+Verify the completed visits and record consent for each before viewing or simulating messages.,تحقق من الزيارات المكتملة وسجّل الموافقة لكل زيارة قبل العرض أو محاكاة الرسائل.
+Confirm visit consent,تأكيد الموافقة على الزيارات
+Task complete. Ask the manager to refresh the journey.,اكتملت المهمة. اطلب من المدير تحديث الرحلة.
+Enter the single-use handoff code from the manager for this presentation.,أدخل رمز تسليم المهمة الذي أعطاك إياه المدير لهذا العرض. يُستخدم مرة واحدة.
+Handoff code,رمز تسليم المهمة
+"Record training review, tablet, examination and laboratory score 6. Select pulse before submitting.",سجّل التقييم التدريبي والقرص والفحص ونتيجة المختبر ٦. اختر النبض قبل الاعتماد.
+Share only with the assigned training user. The handoff expires after 30 minutes.,شارك الرمز مع مستخدم التدريب المكلّف فقط. تنتهي صلاحيته بعد ٣٠ دقيقة.
+Pending visit consent,بانتظار موافقة الزيارة
+Include current practice messages,تضمين رسائل التدريب للجولة الحالية

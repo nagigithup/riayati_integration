@@ -166,7 +166,7 @@ class Simulation(unittest.TestCase):
         self.assertEqual(monitor.timeline(self.f, name), original)
         self.assertEqual(service.change(self.f, name, 1, "validate"), "Ready")
         self.assertRaises(frappe.ValidationError, service.change, self.f, name, 1, "cancel")
-        for kind in acl.LEDGER:
+        for kind in (acl.MESSAGE, acl.ATTEMPT):
             doc = frappe.get_doc(
                 kind, name if kind == acl.MESSAGE else frappe.db.get_value(kind, {"message": name}, "name")
             )

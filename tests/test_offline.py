@@ -26,11 +26,13 @@ class Offline(unittest.TestCase):
 
     def test_metadata(self):
         docs = [json.loads(p.read_text()) for p in Path("riayati_integration").rglob("*.json")]
-        self.assertEqual(sum(d["doctype"] == "DocType" for d in docs), 17)
+        self.assertEqual(sum(d["doctype"] == "DocType" for d in docs), 18)
         for doc in docs:
             if doc["doctype"] == "DocType":
                 self.assertEqual(doc["field_order"], [x["fieldname"] for x in doc["fields"]])
                 self.assertFalse(any(p.get("delete") or p.get("export") for p in doc["permissions"]))
+                if doc["name"] == "Riayati Demo Run":
+                    self.assertEqual(doc["permissions"], [{"role": "Riayati Administrator", "read": 1}])
 
     def test_local_digits(self):
         self.assertEqual(normalize("Emirates ID", "٧٨٤-٢٠٠٠-٠٠٠٠٠٠٠-٠"), "784200000000000")

@@ -45,6 +45,7 @@ _protected = (
     "Riayati Message Profile",
     "Riayati Message",
     "Riayati Message Attempt",
+    "Riayati Demo Run",
     "Riayati Code System",
     "Riayati Code Mapping",
 )

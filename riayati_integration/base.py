@@ -71,7 +71,10 @@ class Scoped(Document):
                     acl.deny(self.doctype, "Create")
                 acl.authorize(self.name, kind=self.doctype, action="Write")
         else:
-            acl.authorize(self.get("facility"), kind=self.doctype, action="Write")
+            # Only the private, context-guarded training ledger accepts staff handoffs.
+            acl.authorize(
+                self.get("facility"), manage=self.doctype != acl.RUN, kind=self.doctype, action="Write"
+            )
         fixed(self, "facility")
         if self.doctype in {acl.CONSENT, acl.ASSIGNMENT, acl.EVENT, acl.LOG} and not self.is_new():
             acl.deny(self.doctype, "Write")
@@ -82,7 +85,7 @@ class Scoped(Document):
         facility = self.get("facility")
         if facility:
             if self.doctype not in (acl.ASSIGNMENT, acl.GRANT):
-                acl.authorize(facility, kind=self.doctype, action="Write")
+                acl.authorize(facility, manage=self.doctype != acl.RUN, kind=self.doctype, action="Write")
             for df in self.meta.fields:
                 name = self.get(df.fieldname)
                 if df.fieldtype == "Link" and name and df.options in acl.SCOPED:

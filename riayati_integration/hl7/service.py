@@ -11,6 +11,7 @@ from frappe.utils import get_datetime, now_datetime, today
 
 from .. import access as acl
 from .. import audit
+from ..interactive import messages as interactive
 from ..base import require
 from . import ack, adt, synthetic
 from ..clinical import context, model
@@ -78,6 +79,17 @@ def message_for(source, name, *, lock=False):
     doc = frappe.get_doc(acl.MESSAGE, name, for_update=lock)
     if doc.facility != source.name or not doc.has_permission("read"):
         acl.deny(acl.MESSAGE)
+    if doc.case_key in interactive.CASES:
+        from ..interactive.api import latest, gate
+
+        if latest(gate()[0]) != doc.series_no:
+            acl.deny(acl.MESSAGE)
+    if frappe.local.site == "riayati-demo.localhost" and frappe.conf.get("riayati_demo_reset") == 1:
+        active = latest_run(source.name)
+        if (doc.series_no >= 10000 and doc.series_no != active) or (
+            (doc.case_key == "guided" or doc.event_code == "R01") and doc.series_no != 19999 - active
+        ):
+            acl.deny(acl.MESSAGE)
     return doc
 
 
@@ -116,14 +128,17 @@ def render(doc, source, settings, *, lock=False):
         result.issue("MSH-9", "profile")
     if not synthetic_facility(source):
         result.issue("MSH-4", "facility")
-    if doc.case_key not in cases(doc.event_code) or doc.sim_scenario not in ack.SCENARIOS:
+    exercise = doc.case_key in interactive.CASES
+    if (not exercise and doc.case_key not in cases(doc.event_code)) or doc.sim_scenario not in ack.SCENARIOS:
         result.issue("MSH-9", "profile")
     if doc.case_key != "standard" and not settings.demo_enabled:
         result.issue("MSH-9", "demo")
     if result.findings:
         return result
     at = datetime.fromisoformat(doc.generated_utc)
-    if doc.event_code == "R01":
+    if exercise:
+        result = interactive.render(doc, source, at)
+    elif doc.event_code == "R01":
         report = context.resolve(source, settings)[model.CASES.index(doc.case_key)]
         result = model.build(report, doc.series_no, doc.control_id, at)
     elif doc.case_key == "guided":
@@ -173,10 +188,10 @@ def record(doc, operation, state, *, outcome="", code="", findings=None, due=Non
     persist(step)
 
 
-def create(source, settings, event, case, scenario, series, *, reserved=False):
+def create(source, settings, event, case, scenario, series, *, reserved=False, journey=False):
     require(event in PROFILES, _("MSH-9 · Enable the matching 4.2 profile for this facility."))
     require(
-        case in cases(event)
+        (interactive.CASES.get(case) == (event, scenario) if journey else case in cases(event))
         and scenario in ack.SCENARIOS
         and isinstance(series, int)
         and (10000 <= series <= 2147483647 if reserved else 1 <= series <= 9999),
@@ -193,7 +208,7 @@ def create(source, settings, event, case, scenario, series, *, reserved=False):
         ):
             acl.deny(acl.MESSAGE)
         context.resolve(source, settings)
-    if event == "R01":
+    if event == "R01" and not journey:
         context.resolve(source, settings)
         require(scenario == "success", _("Use the clinical exercise for result revisions."))
         pos = model.CASES.index(case)
@@ -306,6 +321,8 @@ def draft(facility: str, event: str, case: str, scenario: str, series: int):
 def change(facility: str, message: str, step: int, operation: str):
     source, settings = scope(facility, lock=True, action="Write")
     doc = message_for(source, message, lock=True)
+    if doc.case_key in interactive.CASES:
+        acl.deny(acl.MESSAGE, "Write")
     require(doc.step_no == step, _("The message changed. Refresh the timeline."))
     transition(doc, source, settings, operation)
     return doc.status
@@ -364,6 +381,26 @@ def can_reset(source, settings):
 
 
 def latest_run(facility, *, lock=False):
+    from ..interactive.api import session_ref
+
+    return (
+        frappe.db.get_value(
+            acl.RUN,
+            dict(
+                facility=facility,
+                owner=frappe.session.user,
+                session_ref=session_ref(),
+                series_no=[">=", 10000],
+            ),
+            "series_no",
+            order_by="series_no desc",
+            for_update=lock,
+        )
+        or 0
+    )
+
+
+def allocated(facility, *, lock=False):
     return (
         frappe.db.get_value(
             acl.MESSAGE,
@@ -384,4 +421,19 @@ def reset_demo(facility: str, previous: int):
         acl.deny(acl.MESSAGE, "Create")
     current = latest_run(facility, lock=True)
     require(current == previous, _("The demonstration changed. Refresh the monitor."))
-    return batch(source, settings, max(9999, current) + 1, reserved=True)
+    return start_guided(source, settings)
+
+
+def start_guided(source, settings):
+    from ..interactive.api import session_ref
+
+    if not can_reset(source, settings):
+        acl.deny(acl.RUN)
+    number = max(9999, allocated(source.name, lock=True)) + 1
+    require(number <= 19998)
+    run = frappe.new_doc(acl.RUN)
+    run.update(
+        dict(facility=source.name, series_no=number, stage=0, session_ref=session_ref(), bindings="{}")
+    )
+    persist(run)
+    return batch(source, settings, number, reserved=True)

@@ -24,6 +24,10 @@ The [clinical exercise](CLINICAL.md) generates a bounded vital ORU. Laboratory, 
 
 [Local viewer](VIEWER.md) tests short-lived, signed training assertions and an explicitly simulated record indicator. External authentication and record retrieval remain out of scope.
 
+## 0.5.1 · Interactive clinical journey
+
+Synthetic native encounters, optional submission, four-account handoffs and per-session run isolation. See [the presentation](INTERACTIVE_DEMO.md).
+
 ## Decisions before any connectivity
 
 Confirm the facility profile, applicable security controls, consent and exception procedures, identity correction and reversal rules, accepted editions and terminology rights. Resolve dental numbering and clinical requirements. Establish audit review, retention and independent protection. Assess loading on high-volume cohorts and obtain operational sign-off.

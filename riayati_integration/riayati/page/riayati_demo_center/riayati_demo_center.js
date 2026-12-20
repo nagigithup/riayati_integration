@@ -77,6 +77,12 @@ frappe.pages["riayati-demo-center"].on_page_load = function (wrapper) {
 		add(heading, "div", __("Offline training · No external delivery or certification"), "text-muted");
 		const tools = add(top, "div", "", "rd-actions");
 		const ar = frappe.boot.lang === "ar";
+		if (data.interactive && location.hostname === "riayati-demo.localhost") {
+			button(tools, __("Interactive Demo"), () => window.open(
+				"http://riayati-journey.localhost:18991/desk/riayati/riayati-interactive",
+				"_blank", "noopener,noreferrer"
+			), "btn-primary");
+		}
 		button(tools, ar ? __("English") : __("Arabic"), () => submit("demo.language", { locale: ar ? "en" : "ar" }));
 		button(tools, __("Reset Demo"), () =>
 			frappe.confirm(__("Start a new six-message run? Previous runs remain in history."), () => {

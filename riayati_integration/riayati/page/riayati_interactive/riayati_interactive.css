@@ -1,0 +1,23 @@
+.ri-journey { max-width: 1240px; margin: auto; padding: clamp(8px, 2vw, 25px); overflow-wrap: anywhere; }
+.ri-journey .ij-flex { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.ri-journey .ij-banner { padding-block: 8px 22px; }
+.ri-journey .ij-banner strong, .ri-journey .ij-task strong { color: var(--teal-700, #09695d); }
+.ri-journey .ij-layout { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.ri-journey .ij-card { border: 1px solid var(--border-color); border-radius: 13px; padding: clamp(14px, 2vw, 24px); margin-bottom: 16px; background: var(--card-bg); }
+.ri-journey .ij-task { border-top: 4px solid var(--teal-600, #138276); }
+.ri-journey .ij-controls, .ri-journey .ij-links { justify-content: flex-start; margin-top: 17px; }
+.ri-journey select { width: auto; max-width: 100%; }
+.ri-journey button { white-space: normal; height: auto; min-height: 34px; padding: 7px 12px; }
+.ri-journey progress { margin-block: 15px; width: 100%; height: 7px; accent-color: var(--teal-600, #138276); }
+.ri-journey .ij-row { border-top: 1px solid var(--border-color); padding-block: 9px; }
+.ri-journey .ij-row span { color: var(--text-muted); }
+.ri-journey bdi { font-weight: 550; }
+.ri-journey summary { cursor: pointer; font-weight: 600; padding-bottom: 10px; }
+.ri-journey .ij-event .ij-preview { margin: 0 10px 8px; }
+@media (max-width: 840px) {
+	.ri-journey .ij-layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
+	.ri-journey .ij-controls > *, .ri-journey button { min-height: 40px; }
+	.ri-journey .ij-controls > * { flex: 1 1 auto; }
+}
+.ri-journey .ij-code { display:block; font: 1.05rem monospace; letter-spacing: .03em; padding: 12px; margin-block: 14px; background: var(--subtle-fg); user-select: all; }
+.ri-journey .ij-ticket { max-width: 28em; }

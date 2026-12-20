@@ -1,8 +1,10 @@
 # تكامل رعايتي
 
+[رحلة المريض](INTERACTIVE_DEMO_AR.md) · [إعداد التدريب وتوزيع الأدوار](INTERACTIVE_SETUP_AR.md)
+
 [English](README.md) · [سجل المتطلبات والمصادر](REQUIREMENTS.md) · [الأمان](SECURITY.md) · [خطة العمل](ROADMAP.md) · [دليل المساهمة](CONTRIBUTING.md)
 
-**الإصدار 0.5.0 · محاكاة HL7 دون اتصال**. راجع [دليل التشغيل بالعربية](HL7_AR.md) و[سجل المواصفات](MESSAGE_SPEC.md). اتبع [دليل عرض الرسائل الست](DEMO_AR.md) لتجربة دورة الرسالة.
+**الإصدار 0.5.1 · محاكاة HL7 دون اتصال**. راجع [دليل التشغيل بالعربية](HL7_AR.md) و[سجل المواصفات](MESSAGE_SPEC.md). اتبع [دليل عرض الرسائل الست](DEMO_AR.md) لتجربة دورة الرسالة.
 
 يدعم [العارض السريري](VIEWER_AR.md) محاكاة محلية اختيارية للدخول الموحد ومؤشر السجل دون مصادقة خارجية.
 
@@ -16,10 +18,10 @@
 
 ## التثبيت والترقية محلياً
 
-يتطلب التطبيق MariaDB وPython 3.14 والإصدار 16 من Frappe وERPNext وHealthcare. بيئة التطوير تستخدم Frappe 16.63.2 وERPNext 16.62.0 وHealthcare 16.9.0. يجلب الأمر التالي الإصدار 0.5.0.
+يتطلب التطبيق MariaDB وPython 3.14 والإصدار 16 من Frappe وERPNext وHealthcare. بيئة التطوير تستخدم Frappe 16.63.2 وERPNext 16.62.0 وHealthcare 16.9.0. يجلب الأمر التالي الإصدار 0.5.1.
 
 ```sh
-bench get-app --branch v0.5.0 https://github.com/nagigithup/riayati_integration.git
+bench get-app --branch v0.5.1 https://github.com/nagigithup/riayati_integration.git
 ```
 
 إذا كان التطبيق موجوداً بالفعل، فاحفظ نسخة احتياطية من الموقع وتغييراتك المحلية قبل الانتقال إلى وسم الإصدار.

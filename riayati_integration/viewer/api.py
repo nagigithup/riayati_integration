@@ -46,18 +46,29 @@ def session_key():
     return current
 
 
-def authorized(facility):
+def authorized(facility, journey=0):
     frappe.local.response_headers["Cache-Control"] = "no-store"
     current = session_key()
     source, settings = service.scope(facility, lock=True, action="Viewer")
     if not enabled(settings):
         acl.deny(acl.VISIT, "Viewer")
-    report = context.resolve(source, settings)[0]
-    pin = frappe.conf.riayati_training
+    if journey:
+        from ..interactive.api import current as training_context
+
+        f, _, config, run, refs, docs = training_context(journey)
+        if not refs.gp_visit or f.name != facility:
+            acl.deny(acl.VISIT, "Viewer")
+        pin = dict(patient=refs.patient, encounter=refs.gp, practitioner=config.practitioner)
+        provider, mrn = docs.mapping.license_no, docs.identity.mrn
+    else:
+        report = context.resolve(source, settings)[0]
+        pin = frappe.conf.riayati_training
+        provider, mrn = report.provider, report.mrn
     binding = service.digest(
         json.dumps(
             [
                 current,
+                journey,
                 frappe.session.user,
                 facility,
                 pin["patient"],
@@ -69,7 +80,7 @@ def authorized(facility):
             ]
         )
     )
-    return protocol.Principal(report.provider, source.license_no, report.mrn, binding), settings
+    return protocol.Principal(provider, source.license_no, mrn, binding), settings
 
 
 def storage(namespace, value):
@@ -88,8 +99,14 @@ def session_data(principal):
 
 
 @frappe.whitelist(methods=["POST"])
-def available():
+def available(journey: int = 0):
     frappe.local.response_headers["Cache-Control"] = "no-store"
+    if journey:
+        facility = (frappe.conf.get("riayati_journey") or {}).get("facility")
+        if not facility:
+            return {"available": False}
+        authorized(facility, journey)
+        return {"available": True, "facility": facility}
     pin = frappe.conf.get("riayati_training") or {}
     facility = pin.get("facility")
     if not facility or not context.configured(facility) or not enabled(frappe.get_single(acl.SIMULATION)):
@@ -99,8 +116,8 @@ def available():
 
 
 @frappe.whitelist(methods=["POST"])
-def launch(facility: str):
-    principal, settings = authorized(facility)
+def launch(facility: str, journey: int = 0):
+    principal, settings = authorized(facility, journey)
     try:
         exchange = protocol.issue(
             principal, datetime.now(UTC), settings.viewer_seconds, settings.certificate_minutes
@@ -119,15 +136,25 @@ def launch(facility: str):
 
 
 @frappe.whitelist(methods=["POST"])
-def read(facility: str, series: int = 1, version: int = 0):
-    principal, settings = authorized(facility)
+def read(facility: str, series: int = 1, version: int = 0, journey: int = 0):
+    principal, settings = authorized(facility, journey)
     expires = session_data(principal)
-    result = clinical.review(facility, series, version)
+    if journey:
+        from ..interactive.api import current, document
+
+        if series != journey or version:
+            acl.deny(acl.VISIT, "Viewer")
+        f, _, pin, _, refs, docs = current(journey)
+        result = document(f, pin, refs, docs)
+        day = docs.gp.encounter_date
+    else:
+        result = clinical.review(facility, series, version)
+        day = frappe.conf.riayati_training["day"]
     session_data(principal)
     audit.decision("View", acl.VISIT, True, facility)
     return dict(
         document=result,
-        day=frappe.conf.riayati_training["day"],
+        day=day,
         expires=expires,
         remaining=max(0, int(expires - datetime.now(UTC).timestamp())),
         indicator=dict(flag=bool(settings.simulated_sources), num_sources=settings.simulated_sources),
@@ -135,7 +162,7 @@ def read(facility: str, series: int = 1, version: int = 0):
 
 
 @frappe.whitelist(methods=["POST"])
-def close(facility: str):
-    principal, _settings = authorized(facility)
+def close(facility: str, journey: int = 0):
+    principal, _settings = authorized(facility, journey)
     frappe.cache.delete(storage("viewer", principal.binding))
     audit.decision("Close", acl.VISIT, True, facility)

@@ -48,6 +48,10 @@ def reasons():
 
 def cases():
     return {
+        "interactive_first": _("Interactive registration"),
+        "interactive_corrected": _("Corrected registration"),
+        "interactive_update": _("Preferred language update"),
+        "interactive_result": _("Interactive heart rate"),
         "guided": _("Guided check-in"),
         "pulse_preliminary": _("Preliminary heart rate"),
         "pulse_final": _("Final heart rate"),
@@ -104,6 +108,8 @@ def setup():
     return {
         "enabled": True,
         "demo": demo,
+        "presentation": frappe.conf.get("riayati_interactive_demo") == 1
+        or (frappe.local.site == "riayati-demo.localhost" and frappe.conf.get("riayati_demo_reset") == 1),
         "facilities": [
             {"value": f.name, "label": f.facility_label or f.name}
             for f in facilities
@@ -135,8 +141,14 @@ def overview(
         ["creation", ">=", datetime.combine(first, time.min)],
         ["creation", "<", datetime.combine(last + timedelta(days=1), time.min)],
     ]
-    if demo_only and series:
-        filters.append(["series_no", "=", series])
+    if frappe.conf.get("riayati_interactive_demo") == 1:
+        from ..interactive.api import current
+
+        run = current()[3]
+        filters.append(["series_no", "=", run.series_no])
+        filters.append(["case_key", "like", "interactive_%"])
+    elif reset:
+        filters.append(["series_no", "in", [series] if demo_only or not series else [series, 19999 - series]])
     if event:
         require(event in PROFILES, _("Unsupported message profile."))
         filters.append(["event_code", "=", event])
@@ -215,7 +227,7 @@ def timeline(facility: str, message: str):
         "steps": steps,
         "step": doc.step_no,
         "control_id": doc.control_id,
-        "actions": ACTIONS.get(doc.status, ()),
+        "actions": () if doc.case_key.startswith("interactive_") else ACTIONS.get(doc.status, ()),
         "event": doc.event_code,
         "scenario": outcomes.get(doc.sim_scenario),
         "limit": settings.retry_limit,

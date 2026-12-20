@@ -9,7 +9,7 @@ Use an isolated v16 Bench with Python 3.14, MariaDB, Redis, Frappe, ERPNext and 
 
 ```sh
 SITE=riayati-demo.localhost
-bench get-app --branch v0.5.0 https://github.com/nagigithup/riayati_integration.git
+bench get-app --branch v0.5.1 https://github.com/nagigithup/riayati_integration.git
 bench --site "$SITE" backup --with-files
 bench --site "$SITE" install-app riayati_integration
 bench --site "$SITE" migrate
@@ -20,7 +20,7 @@ bench --site "$SITE" list-apps
 
 If the checkout already exists, use the reviewed tag in that checkout instead of fetching the app again. Migration affects every installed app on that site. Preserve the database, files and private configuration together. For rollback restore the saved checkout, database and files in another isolated environment before retiring the failed copy.
 
-3. Verify 17 DocTypes and disabled switches. Create an example facility with a synthetic company, unique authority and SIM- license. Add a named Manager and explicit grant. Set up the ordinary review separately as needed.
+3. Verify 18 DocTypes and disabled switches. Create an example facility with a synthetic company, unique authority and SIM- license. Add a named Manager and explicit grant. Set up the ordinary review separately as needed.
 4. Follow [ADT configuration](HL7.md) and [clinical provisioning](CLINICAL.md). The viewer uses the optional extra. With a compatible dedicated environment run `env/bin/python -m pip install -e 'apps/riayati_integration[viewer]'` and verify dependency resolution. Restart the dedicated processes. Follow the [viewer configuration](VIEWER.md).
-5. [Restrict demo reset](DEMO.md#restricting-reset) and run the first six-message batch via the administrative console as the named operator using `riayati_integration.hl7.service.reset_demo(facility, 0)` in a new transaction, then commit. Alternatively use Reset Demo from the Message Monitor. The [Demo Center](DEMO.md) requires that first run.
+5. [Restrict reset](DEMO.md#restricting-reset). The first Demo Center visit in each authorized login starts its own batch. A reset creates another batch in that session.
 6. Validate login, role and patient scope, review generated examples and confirm the absence of external traffic. Never transfer the site's flags, bindings, files, signing material or databases to a clinical system.

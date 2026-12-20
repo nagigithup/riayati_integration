@@ -7,12 +7,12 @@ frappe.pages["riayati-clinical-viewer"].on_page_load = function (wrapper) {
 		$(document.createElement(tag)).addClass(cls).text(value).appendTo(parent);
 	const button = (parent, label, action, style = "btn-default") =>
 		add(parent, "button", label, "btn btn-sm " + style).attr("type", "button").on("click", action);
-	const api = (method, args = {}) => frappe.xcall("riayati_integration.viewer.api." + method, args);
+	const api = (method, args = {}) => frappe.xcall("riayati_integration.viewer.api." + method, { ...args, journey });
 	const notice = add(root, "div", "", "rv-notice");
 	add(notice, "strong", __("LOCAL DEMONSTRATION — SYNTHETIC DATA"));
 	add(notice, "small", __("No external login or record lookup."));
 	const content = add(root, "section", "").attr("aria-live", "polite");
-	let epoch = 0, timer, facility, series = 1;
+	let epoch = 0, timer, facility, series = 1, journey = 0;
 	function clear() {
 		clearTimeout(timer);
 		content.empty();
@@ -33,7 +33,7 @@ frappe.pages["riayati-clinical-viewer"].on_page_load = function (wrapper) {
 			timer = setTimeout(() => wrapper.load_viewer(), data.remaining * 1000);
 			const summary = add(content, "header", "", "rv-block");
 			const info = add(summary, "div", "");
-			add(info, "h3", __("Synthetic outpatient"));
+			add(info, "h3", data.document.patient || __("Synthetic outpatient"));
 			add(info, "p", [data.document.mrn, data.document.visit, data.day].join(" · ")).attr("dir", "ltr");
 			add(info, "small", __("Simulated Record Indicator · other sources: {0}", [data.indicator.num_sources]));
 			button(summary, __("Close viewer"), async () => {
@@ -46,7 +46,8 @@ frappe.pages["riayati-clinical-viewer"].on_page_load = function (wrapper) {
 			});
 			const history = add(content, "section", "", "rv-block");
 			add(history, "h5", __("Clinical documents"));
-			if (!data.document.versions.length) add(history, "p", __("Preliminary preview"));
+			if (data.document.interactive) add(history, "p", __("Current training records · Local review only"));
+			else if (!data.document.versions.length) add(history, "p", __("Preliminary preview"));
 			for (const v of data.document.versions) {
 				button(history, v.version + " · " + v.status, () => display(v.version),
 					v.version === data.document.selected ? "btn-primary" : "btn-default");
@@ -68,11 +69,14 @@ frappe.pages["riayati-clinical-viewer"].on_page_load = function (wrapper) {
 						add(item, "bdi", value, "text-muted");
 				}
 			}
-			add(content, "p", __("History is limited to this training visit. Dental content is an internal example."), "text-muted");
+			add(content, "p", data.document.interactive ? __("Only this training journey is shown. Dental entries require source access.") : __("History is limited to this training visit. Dental content is an internal example."), "text-muted");
 		} catch { if (ticket === epoch) denied(); }
 	}
-	wrapper.load_viewer = async () => {
-		series = Number(frappe.route_options?.series || 1);
+	wrapper.load_viewer = async (route = false) => {
+		if (route) {
+			journey = Number(frappe.route_options?.journey || 0);
+			series = journey || Number(frappe.route_options?.series || 1);
+		}
 		frappe.route_options = null;
 		const ticket = clear();
 		try {
@@ -94,4 +98,4 @@ frappe.pages["riayati-clinical-viewer"].on_page_load = function (wrapper) {
 	};
 	$(wrapper).on("hide", clear);
 };
-frappe.pages["riayati-clinical-viewer"].on_page_show = (wrapper) => wrapper.load_viewer();
+frappe.pages["riayati-clinical-viewer"].on_page_show = (wrapper) => wrapper.load_viewer(true);

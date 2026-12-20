@@ -246,12 +246,12 @@ frappe.pages["riayati-message-monitor"].on_page_load = function (wrapper) {
 			if (ticket === selection) panel.text(unavailable());
 		}
 	}
-	async function clinical(key) {
+	async function clinical(key, run) {
 		const view = new frappe.ui.Dialog({
 			title: __("Clinical results"),
 			size: "large",
 			fields: [
-				{ fieldname: "series", fieldtype: "Int", label: __("Synthetic series"), default: 1 },
+				{ fieldname: "series", fieldtype: "Int", label: __("Synthetic series"), default: run ? 19999 - run : 1, read_only: Boolean(run) },
 				{ fieldname: "body", fieldtype: "HTML" },
 			],
 		});
@@ -318,7 +318,7 @@ frappe.pages["riayati-message-monitor"].on_page_load = function (wrapper) {
 				if (ticket === request) body.text(unavailable());
 			}
 		};
-		await view.set_value("series", 1);
+		await view.set_value("series", run ? 19999 - run : 1);
 		view.fields_dict.series.df.onchange = () => load();
 		view.onhide = () => {
 			request++;
@@ -333,14 +333,14 @@ frappe.pages["riayati-message-monitor"].on_page_load = function (wrapper) {
 	}
 	function render(data, selected) {
 		output.empty();
-		if (data.clinical)
-			button(tools, __("Clinical results"), () => clinical(current()), "rs-demo-tools btn-default");
+		if (data.clinical && (!data.reset_allowed || data.active_run))
+			button(tools, __("Clinical results"), () => clinical(current(), data.active_run), "rs-demo-tools btn-default");
 		if (data.reset_allowed) {
 			const key = current();
 			const id = generation;
 			const controls = add(tools, "div", "", "rs-actions rs-demo-tools");
 			if (data.active_run && event.get_value() !== "R01")
-				button(controls, demoOnly ? __("Show all runs") : __("Current demo"), () => {
+				button(controls, demoOnly ? __("Include current practice messages") : __("Current demo"), () => {
 					demoOnly = !demoOnly;
 					refresh();
 				});
@@ -450,8 +450,10 @@ frappe.pages["riayati-message-monitor"].on_page_load = function (wrapper) {
 			);
 			if (id !== generation) return;
 			ready = true;
-			button(tools, operations.create, () => compose(false), "btn-primary");
-			if (config.demo) button(tools, __("Run demonstration"), () => compose(true));
+			if (!config.presentation) {
+				button(tools, operations.create, () => compose(false), "btn-primary");
+				if (config.demo) button(tools, __("Run demonstration"), () => compose(true));
+			}
 			await refresh();
 		} catch {
 			if (id === generation) output.text(unavailable());

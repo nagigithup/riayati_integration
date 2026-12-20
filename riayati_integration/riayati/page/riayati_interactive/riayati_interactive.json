@@ -1,0 +1,19 @@
+{
+ "doctype": "Page",
+ "title": "Interactive Demo",
+ "name": "riayati-interactive",
+ "page_name": "riayati-interactive",
+ "module": "Riayati",
+ "roles": [
+  {
+   "role": "Riayati Manager"
+  },
+  {
+   "role": "Riayati Reviewer"
+  }
+ ],
+ "standard": "Yes",
+ "system_page": 0,
+ "owner": "Administrator",
+ "modified": "2026-12-20 11:12:00.000000"
+}

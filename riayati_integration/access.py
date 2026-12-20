@@ -26,9 +26,11 @@ SIMULATION = "Riayati Simulation Settings"
 PROFILE = "Riayati Message Profile"
 MESSAGE = "Riayati Message"
 ATTEMPT = "Riayati Message Attempt"
-LEDGER = {MESSAGE, ATTEMPT}
+RUN = "Riayati Demo Run"
+LEDGER = {MESSAGE, ATTEMPT, RUN}
 ADMIN_ONLY = {GRANT, SETTINGS, LOG, SIMULATION}
 SCOPED = {
+    RUN,
     PROFILE,
     MESSAGE,
     ATTEMPT,
@@ -91,6 +93,8 @@ def _allowed(doc, ptype, user):
         return True
     if ptype in ("share", "delete", "export", "print", "email", "import", "submit", "cancel", "amend"):
         return False
+    if kind == RUN:
+        return False
     if kind in ADMIN_ONLY:
         return administrator(user) and (kind != LOG or ptype in (None, "read", "select"))
     if kind == FACILITY:
@@ -131,6 +135,8 @@ def has_permission(doc, ptype=None, user=None, **kwargs):
 
 
 def query(user=None, doctype=None):
+    if doctype == RUN:
+        return "1=0"
     user = user or frappe.session.user
     if doctype not in PROTECTED:
         return "1=0"

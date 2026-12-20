@@ -153,6 +153,8 @@ class TestIntegration(unittest.TestCase):
             practitioner=doc.name,
             appointment_type=visit_type.name,
         )
+        if frappe.db.count("Riayati Facility Mapping", {"company": self.a.company}) > 1:
+            insert("Riayati Encounter Assignment", facility=self.a.name, encounter=visit.name)
         source = visit.modified
         fields = dict(facility=self.a.name, encounter=visit.name, visit_id="TEST-V", provider=mapping.name)
         for row, error in ((wrong, frappe.ValidationError), (other, frappe.PermissionError)):

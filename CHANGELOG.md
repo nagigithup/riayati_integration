@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.1 · 2026-12-20
+
+- Added a 17-step interactive synthetic journey, optional native encounter submission and a four-account team exercise.
+- Scoped guided and interactive runs to authenticated sessions. Reset preserves native records and audit history.
+- Migrate the private Riayati Demo Run DocType and interactive page. All simulation remains offline. DG1-6 stays blocked.
+
 ## 0.5.0 · 2026-12-20
 
 - Added a disabled-by-default training viewer with an optional in-process SAML exchange, expiring synthetic certificates, replay checks and simulated Record Indicator.

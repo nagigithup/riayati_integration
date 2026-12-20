@@ -1,5 +1,7 @@
 # Presenting the offline message lifecycle
 
+[Interactive patient journey](INTERACTIVE_DEMO.md) · [Separate site setup](INTERACTIVE_SETUP.md)
+
 [العربية](DEMO_AR.md) · [Setup and permissions](HL7.md) · [Field register](MESSAGE_SPEC.md)
 
 This demonstration uses generated examples on an isolated local site. It has no live connection or official certification. An AA acknowledgement here is a scripted response. It proves nothing about an external receiver.
@@ -30,7 +32,7 @@ Steps 2–7 use the preprovisioned visit. They do not create patients, chart ent
 
 Sign in with the named demo Manager and open **Riayati Message Monitor** in Desk. Check **OFFLINE SIMULATION MODE**, the training facility and the creation dates. Use a private browser window for screen sharing. Keep the password, browser diagnostics and site configuration off screen.
 
-The dedicated demo may already show the recovered state. Select **Reset Demo** and confirm to begin a new run with a pending retry. The action selects today's dates and clears event and status filters. It keeps every previous message, attempt and access decision. **Show all runs** includes earlier series within the date filters. **Current demo** selects the newest reserved series. If requested to refresh after a concurrent reset, reload before continuing.
+The dedicated demo may already show the recovered state. Select **Reset Demo** and confirm to begin a new run with a pending retry. The action selects today's dates and clears event and status filters. It keeps every previous message, attempt and access decision. **Include current practice messages** adds this session’s guided registration and clinical results. **Current demo** selects the newest reserved series. If requested to refresh after a concurrent reset, reload before continuing.
 
 | Point in the demonstration | Total | Accepted | Rejected | Validation failed | Queued | Retry pending | Retries |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -45,10 +47,12 @@ The dedicated demo may already show the recovered state. Select **Reset Demo** a
 3. Filter to **Validation Failed**. Open **Missing identity** and **Missing practitioner license**. Read the PID-3 and PV1-7 findings. Neither case has a sendable preview. To illustrate correction, choose a complete fixture in a new series. Clear the status filter.
 4. Open the visit with kin, allergy and procedure. Its local validation succeeded. The simulator then returned AR. The rejection is terminal and has no retry action.
 5. Open the **Passport example**. The first attempt timed out. Wait until the displayed time, then select **Requeue retry**. Show the queued count. Select **Simulate once** to generate AA. The six timeline entries retain the timeout and the same control ID. Compare the totals above.
-6. For a separate exercise, choose **Create draft** and an unused series from 1 to 9999. Select **Validate**, **Queue** and **Simulate once**. Use a malformed or mismatched reply to show Failed, or an application error for AE. Create a second draft and **Cancel** it to show Cancelled. A temporary failure allows bounded manual retries. No timer advances the queue. Reusing identical inputs opens the original record.
+6. On a separate isolated simulation site without the presentation flags, choose **Create draft** and an unused series from 1 to 9999. Select **Validate**, **Queue** and **Simulate once**. Use a malformed or mismatched reply to show Failed, or an application error for AE. Create a second draft and **Cancel** it to show Cancelled. A temporary failure allows bounded manual retries. No timer advances the queue. Reusing identical inputs opens the original record.
 
 The case with a diagnosis deliberately stops at DG1-6. The published type length conflicts with its examples. Keep the field unresolved. Do not shorten it or assign a guessed code. End by hiding previews and signing out.
 
 ## Restricting reset
 
 Follow the [isolated setup](HL7.md) first. Only the exact site name `riayati-demo.localhost` can expose reset. Its private site configuration must set integer `riayati_demo_reset` to 1, `riayati_demo_operator` to the named Manager account and `riayati_demo_facility` to the synthetic facility document name. Keep these settings out of shared bench configuration. Enable both profiles and use at least one retry. Revoking the grant or disabling either demo switch removes access. Reserved series start at 10000. The guided walkthrough supports runs 10000–19998 and pairs each run with training series 19999 minus the run number. Keep those series free for the presenter. Earlier series remain subject to the site's retention controls. On other isolated sites **Run demonstration** with a new ordinary series provides the same scenarios without reset.
+
+Each authenticated login starts a separate guided run. Tabs sharing a login share a run. Use separate browser profiles for concurrent presentations. Reset retains earlier history.

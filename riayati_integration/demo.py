@@ -35,6 +35,9 @@ def overview():
     source, settings = scope()
     facility = source.name
     current = service.latest_run(facility, lock=True)
+    if not current:
+        service.start_guided(source, settings)
+        current = service.latest_run(facility, lock=True)
     require(10000 <= current <= 19998, _("Start a supported demonstration series."))
     series = 19999 - current
     review = clinical.review(facility, series)
@@ -82,6 +85,7 @@ def overview():
     return dict(
         facility=facility,
         run=current,
+        interactive=frappe.conf.get("riayati_interactive_link") == 1,
         series=series,
         review=review,
         practice=target,
